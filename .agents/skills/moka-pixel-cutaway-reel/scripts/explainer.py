@@ -39,13 +39,13 @@ def run_explainer(kind, title, sub, theme, chapters, captions, artwork):
             image = base.copy()
             draw = ImageDraw.Draw(image)
             artwork(image, draw, i, phase)
-            text(image, chapters[i], 92, 1493, 49, accent, True)
+            text(image, chapters[i], 92, 1481, 49, accent, True)
             for y,line in enumerate(captions[i],1):
-                text(image, line, 92, 1549+(y-1)*52, 36, ink)
+                text(image, line, 92, 1545+(y-1)*49, 36, ink)
             for j in range(len(chapters)):
                 d = ImageDraw.Draw(image)
                 x = 88 + j*310
-                d.rounded_rectangle((x,1642,x+282,1651), radius=4, fill=accent if j<=i else panel)
+                d.rounded_rectangle((x,1658,x+282,1667), radius=4, fill=accent if j<=i else panel)
             return image
 
         encode(args.output, frame, duration, audio)

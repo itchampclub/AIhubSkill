@@ -58,7 +58,7 @@ def main():
             positions=[(x,y) for x,y in POSITIONS]
             x,y=POSITIONS[hidden]
             dot(d,x,y+3,31,BALL,"#364638",4)
-            positions[hidden]=(x,y-194*min(1,max(0,(START-t)/.65)))
+            positions[hidden]=(x,y-145*min(1,max(0,(START-t)/.65)))
         elif t<motion_end:
             progress=(t-START)/SWAP
             k=int(progress)
@@ -78,7 +78,7 @@ def main():
             if reveal:
                 x,y=POSITIONS[answer]
                 dot(d,x,y+3,31,BALL,"#293931",5)
-                positions[answer]=(x,y-188*min(1,(t-REVEAL)*5))
+                positions[answer]=(x,y-145*min(1,(t-REVEAL)*5))
         for x,y in sorted(positions,key=lambda pair:pair[1]):
             cup(d,x,y)
         if t<START or t>=motion_end:
