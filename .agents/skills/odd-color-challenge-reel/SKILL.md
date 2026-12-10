@@ -1,0 +1,19 @@
+---
+name: odd-color-challenge-reel
+description: Make vertical odd-one-out color puzzle videos with exactly 20 randomized levels. Each level has one different-colored dot, a shrinking countdown bar, and an answer reveal. Increase the grid from 4×4 to 9×9 and reduce the measured CIEDE2000 color difference as the video progresses. Use for spot-the-color, color perception, or visual challenge Reels.
+---
+
+# Odd Color Challenge Reel
+
+Run [the renderer](scripts/render.py) from the installed skill folder. Install FFmpeg with `libx264`, Python 3.10+, Pillow 10.1+, NumPy, and scikit-image. The renderer produces an original 1080×1920 MP4 at 30 fps with procedural cues and no voiceover.
+
+```bash
+python3 -m pip install "pillow>=10.1" numpy scikit-image
+python3 scripts/render.py --output challenge.mp4 --handle "@yourhandle"
+```
+
+- Omit `--seed` for a fresh set of colors and answer positions. Supply the reported seed to reproduce the same boards.
+- Every video has 20 levels. Each grants 2 seconds to spot the odd dot, then shows an outlined answer for 0.5 seconds. The progress bar has no numeric timestamps. Each palette changes one HSL component and reports the resulting ΔE after rounding the RGB values.
+- Use `--manifest challenge.json` to record all board sizes, RGB colors, answer cells and timing for verification. Keep the manifest out of viewer-facing posts unless the user wants an answer key.
+- Pass the user's requested handle or their workspace default via `--handle`. Omit it when neither is available. Use `--mute` if the user wants silent output. Use an original layout and original audio.
+- Before delivery, verify 20 levels, 1080×1920 at 30 fps, and inspect the first, middle and last board in both phases. Treat ΔE as a difference between encoded design colors before video compression, and avoid presenting the challenge as a clinical vision test.
