@@ -1,0 +1,58 @@
+# ติดตั้ง AIhubSkill
+
+ดาวน์โหลดผ่าน **Code → Download ZIP** บน GitHub แล้วแตกไฟล์ หรือคัดลอก URL จากเมนู **Code** เพื่อ clone เปิด Terminal ในโฟลเดอร์ที่มี `README.md` และใช้ Python 3.9 ขึ้นไป
+
+## ติดตั้งบนเครื่อง
+
+```bash
+python3 scripts/manage_skills.py list
+python3 scripts/manage_skills.py install codex --project /path/to/project --skill stardust-particle-image
+```
+
+เปลี่ยน `codex` เป็นคำสั่งในตาราง หากต้องการติดตั้งทั้งชุดให้เอา `--skill stardust-particle-image` ออก หากต้องการติดตั้งสำหรับบัญชีบนเครื่องให้ใช้ `--user` แทน `--project /path/to/project` โปรแกรมจะหยุดเมื่อพบสกิลชื่อเดียวกันที่ปลายทาง
+
+| แอป | คำสั่งในตัวติดตั้ง | โฟลเดอร์ในโปรเจกต์ | วิธีเรียก |
+| --- | --- | --- | --- |
+| OpenAI Codex | `codex` | `.agents/skills/` | พิมพ์ `$stardust-particle-image` หรือระบุชื่อในโจทย์ |
+| Claude Code | `claude` | `.claude/skills/` | พิมพ์ `/stardust-particle-image` หรือระบุชื่อในโจทย์ |
+| Google Gemini CLI | `gemini` | `.gemini/skills/` | ตรวจด้วย `/skills list` แล้วระบุชื่อในโจทย์ |
+| Google Antigravity | `antigravity` | `.agents/skills/` | พิมพ์ `/stardust-particle-image` หรือระบุชื่อในโจทย์ |
+| Cursor | `cursor` | `.cursor/skills/` | ระบุชื่อสกิลใน Agent |
+| GitHub Copilot | `copilot` | `.github/skills/` | ระบุชื่อสกิลใน Agent ที่รองรับ Agent Skills |
+
+หากเปิด repo นี้เป็นโปรเจกต์โดยตรง Codex, Gemini CLI และ Antigravity สามารถค้นหาสกิลใน `.agents/skills/` ได้ สำหรับติดตั้งเอง ให้คัดลอกทั้งโฟลเดอร์ของสกิลตามตาราง แล้วเปิดเซสชันใหม่ บน Windows ใช้ `py -3` แทน `python3` ได้หากติดตั้ง Python Launcher
+
+คู่มือทางการ [Codex](https://learn.chatgpt.com/docs/build-skills) · [Claude Code](https://code.claude.com/docs/en/skills) · [Gemini CLI](https://geminicli.com/docs/cli/skills/) · [Antigravity](https://antigravity.google/docs/skills/) · [Cursor](https://cursor.com/blog/agent-best-practices) · [GitHub Copilot](https://docs.github.com/en/copilot/concepts/customizations/agent-skills)
+
+## ใช้บนเว็บ
+
+**Claude.ai** สร้าง ZIP แยกต่อสกิลด้วยคำสั่งด้านล่าง เปิดความสามารถสร้างและแก้ไขไฟล์ตามที่บัญชีรองรับ จากนั้นเข้า **Customize → Skills** และใช้เมนูอัปโหลดสกิล ZIP มีโฟลเดอร์ของสกิลอยู่ที่ชั้นบนสุด ดู [คู่มือ Claude.ai](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills)
+
+```bash
+python3 scripts/manage_skills.py zip --output dist --skill stardust-particle-image
+```
+
+**ChatGPT** หากบัญชีมีหน้า **Plugins → Skills** ให้เลือก **Add → Upload from your computer** และเลือกแพ็กเกจของสกิลตามชนิดไฟล์ที่หน้าจอรองรับ หรือสร้างผ่านตัวแก้ไขแล้วนำเนื้อหาจาก `SKILL.md` ไปใส่ ฟีเจอร์นี้ขึ้นอยู่กับแพ็กเกจและการตั้งค่าของเวิร์กสเปซ ดู [คู่มือ ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
+
+**แชตทั่วไป** แนบหรือวางเนื้อหา `SKILL.md` พร้อมไฟล์ใน `references/` หรือ `assets/` ที่โจทย์ต้องใช้ แล้วบอกให้ AI ทำตามขั้นตอน วิธีนี้เหมาะกับการทำสคริปต์ สตอรีบอร์ด และโค้ด การสร้าง MP4 ต้องใช้สภาพแวดล้อมที่รันเครื่องมือด้านล่างได้
+
+## เครื่องมือสำหรับเรนเดอร์
+
+- ติดตั้ง [FFmpeg](https://ffmpeg.org/download.html) เพื่อเข้ารหัส MP4 และตรวจไฟล์ด้วย `ffprobe` บน macOS ใช้ `brew install ffmpeg` ได้
+- สำหรับสกิลที่ใช้ [HyperFrames](https://github.com/heygen-com/hyperframes) ให้ติดตั้ง Node.js ตามที่ HyperFrames ระบุ แล้วรัน `npx hyperframes doctor` หากขาดเบราว์เซอร์สำหรับเรนเดอร์ให้ใช้ `npx hyperframes browser ensure`
+- สำหรับ Stardust และ Orbit ใช้ `python3 -m pip install opencv-python-headless numpy pillow` ใน virtual environment สกิลเปียโนหรือ MIDI ต้องเพิ่ม `mido` ส่วนสกิล ASCII และสคริปต์เสียงบางตัวต้องใช้ `scipy`
+- สำหรับเปียโน ติดตั้ง [FluidSynth](https://www.fluidsynth.org/) แล้วดาวน์โหลด [Salamander Grand Piano .sf2](https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html) ตั้งค่า `PIANO_SOUNDFONT` ให้ชี้ไปที่ไฟล์ที่แตกแล้ว
+- สำหรับสกิลเล่าเรื่องที่ใช้เสียงพากย์ ตั้ง `GEMINI_API_KEY` ของคุณในสภาพแวดล้อมที่ทำงาน แล้วใช้ Gemini TTS ตามรุ่นที่สกิลระบุ การเลือก Claude หรือ Codex เพื่อทำวิดีโอแยกจากการเลือกบริการสร้างเสียง
+
+ลองเรนเดอร์ Stardust จากรูปของคุณในโฟลเดอร์ repo
+
+```bash
+python3 .agents/skills/stardust-particle-image/scripts/render_particle_image.py \
+  --image "photo.jpg" --output "stardust.mp4" --aspect 16:9
+```
+
+## ถ้าสกิลไม่ขึ้นหรือเรนเดอร์ไม่ได้
+
+- ตรวจว่า `SKILL.md` อยู่ใต้โฟลเดอร์ชื่อสกิลหนึ่งชั้น และเปิดเซสชันใหม่
+- ถ้า Python หา `cv2` ไม่เจอ ให้ติดตั้งแพ็กเกจด้วย Python ตัวเดียวกับที่ใช้รัน
+- สำหรับเว็บที่เรียกเครื่องมือไม่ได้ ให้สร้างไฟล์โปรเจกต์บนเว็บแล้วดาวน์โหลดมารันบนเครื่องที่ติดตั้งเครื่องมือไว้
