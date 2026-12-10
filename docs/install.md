@@ -42,6 +42,7 @@ python3 scripts/manage_skills.py zip --output dist --skill stardust-particle-ima
 - สำหรับสกิลที่ใช้ [HyperFrames](https://github.com/heygen-com/hyperframes) ให้ติดตั้ง Node.js ตามที่ HyperFrames ระบุ แล้วรัน `npx hyperframes doctor` หากขาดเบราว์เซอร์สำหรับเรนเดอร์ให้ใช้ `npx hyperframes browser ensure`
 - สำหรับ Stardust และ Orbit ใช้ `python3 -m pip install opencv-python-headless numpy pillow` ใน virtual environment สกิลเปียโนหรือ MIDI ต้องเพิ่ม `mido` ส่วนสกิล ASCII และสคริปต์เสียงบางตัวต้องใช้ `scipy`
 - สำหรับเปียโน ติดตั้ง [FluidSynth](https://www.fluidsynth.org/) แล้วดาวน์โหลด [Salamander Grand Piano .sf2](https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html) ตั้งค่า `PIANO_SOUNDFONT` ให้ชี้ไปที่ไฟล์ที่แตกแล้ว
+- สำหรับเกมสายตาและคลิปภาษาไทยชุดใหม่ ให้ติดตั้ง Pango (`pango-view`), Fontconfig, Pillow, NumPy และฟอนต์ Noto Sans Thai หรือ Thonburi เกมหาจุดสีต่างใช้ scikit-image เพิ่ม ตั้ง `REEL_THAI_FONT` เป็นชื่อฟอนต์ได้
 - สำหรับสกิลเล่าเรื่องที่ใช้เสียงพากย์ ตั้ง `GEMINI_API_KEY` ของคุณในสภาพแวดล้อมที่ทำงาน แล้วใช้ Gemini TTS ตามรุ่นที่สกิลระบุ การเลือก Claude หรือ Codex เพื่อทำวิดีโอแยกจากการเลือกบริการสร้างเสียง
 
 ลองเรนเดอร์ Stardust จากรูปของคุณในโฟลเดอร์ repo

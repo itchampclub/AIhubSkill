@@ -14,8 +14,10 @@ import tempfile
 import wave
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 from skimage.color import deltaE_ciede2000, rgb2lab
+
+from reelkit import text
 
 W, H, FPS, LEVELS = 1080, 1920, 30, 20
 PLAY, REVEAL, END = 60, 15, 45
@@ -69,40 +71,25 @@ def make_boards(seed):
     return boards
 
 
-def font(size, heavy=False):
-    names = ("DejaVuSans-Bold.ttf", "Arial Bold.ttf") if heavy else ("DejaVuSans.ttf", "Arial.ttf")
-    for name in names:
-        for path in (name, "/System/Library/Fonts/Supplemental/" + name):
-            try:
-                return ImageFont.truetype(path, size)
-            except OSError:
-                continue
-    return ImageFont.load_default(size=size)
-
-
-SMALL, REGULAR, BOLD, TITLE, NUM = (font(30), font(38), font(30, True),
-                                    font(95, True), font(124, True))
-
-
-def stage(draw, handle):
+def stage(image, draw, handle):
     draw.rounded_rectangle((70, 142, 1010, 1712), radius=48, outline=LINE, width=2)
-    draw.text((116, 194), "COLOR CHALLENGE", font=BOLD, fill=LIME)
+    text(image, "เกมท้าสายตา", 116, 188, 38, LIME, True)
     draw.line((116, 251, 964, 251), fill=LINE, width=2)
     if handle:
-        draw.text((540, 1765), handle, font=SMALL, fill=MUTED, anchor="mt")
+        text(image, handle, 540, 1700, 33, MUTED, align="center")
 
 
 def level_frame(board, index, handle):
     image = Image.new("RGB", (W, H), BG)
     draw = ImageDraw.Draw(image)
-    stage(draw, handle)
-    draw.text((111, 281), "SPOT THE", font=TITLE, fill=INK)
-    draw.text((111, 377), "ODD DOT", font=TITLE, fill=INK)
+    stage(image, draw, handle)
+    text(image, "หาจุด", 111, 267, 99, INK, True, limit=610)
+    text(image, "สีต่าง", 111, 359, 99, INK, True, limit=610)
     draw.rounded_rectangle((737, 291, 960, 475), radius=30, fill=PANEL)
-    draw.text((848, 320), "LEVEL", font=BOLD, fill=MUTED, anchor="mt")
-    draw.text((848, 356), f"{index + 1:02} / 20", font=REGULAR, fill=INK, anchor="mt")
-    draw.text((116, 529), f"{board.size} × {board.size} GRID", font=BOLD, fill=MUTED)
-    draw.text((960, 529), f"ΔE {board.delta:.1f}", font=BOLD, fill=MUTED, anchor="rt")
+    text(image, "เลเวล", 848, 317, 35, MUTED, True, "center")
+    text(image, f"{index + 1:02} / 20", 848, 367, 40, INK, True, "center")
+    text(image, f"ตาราง {board.size} × {board.size}", 116, 524, 35, MUTED, True)
+    text(image, f"ΔE {board.delta:.1f}", 960, 524, 35, MUTED, True, "right")
     draw.rounded_rectangle((107, 597, 973, 1463), radius=44, fill=FIELD, outline=LINE, width=2)
 
     step = 768 / board.size
@@ -126,7 +113,7 @@ def level_frame(board, index, handle):
 def countdown_frame(base, remaining):
     image = base.copy()
     draw = ImageDraw.Draw(image)
-    draw.text((116, 1503), "FIND THE DIFFERENT SHADE", font=BOLD, fill=INK)
+    text(image, "จุดไหนมีสีต่างจากเพื่อน?", 116, 1488, 42, INK, True)
     draw.rounded_rectangle((116, 1566, 964, 1584), radius=9, fill=LINE)
     draw.rounded_rectangle((116, 1566, 116 + max(1, round(848 * remaining)), 1584),
                            radius=9, fill=LIME)
@@ -139,7 +126,7 @@ def answer_frame(base, center):
     x, y, radius = center
     r = radius * 1.18
     draw.ellipse((x-r, y-r, x+r, y+r), outline=INK, width=5)
-    draw.text((116, 1503), "ANSWER REVEALED", font=BOLD, fill=LIME)
+    text(image, "เฉลยอยู่ในวงสีขาว", 116, 1488, 42, LIME, True)
     draw.rounded_rectangle((116, 1566, 964, 1584), radius=9, fill=LINE)
     return image
 
@@ -147,11 +134,11 @@ def answer_frame(base, center):
 def outro(handle):
     image = Image.new("RGB", (W, H), BG)
     draw = ImageDraw.Draw(image)
-    stage(draw, handle)
-    draw.text((540, 513), "CHALLENGE COMPLETE", font=BOLD, fill=LIME, anchor="mt")
-    draw.text((540, 704), "20 / 20", font=NUM, fill=INK, anchor="mt")
+    stage(image, draw, handle)
+    text(image, "เล่นครบแล้ว", 540, 493, 51, LIME, True, "center")
+    text(image, "20 / 20", 540, 687, 124, INK, True, "center")
     draw.line((235, 932, 845, 932), fill=LINE, width=2)
-    draw.text((540, 1024), "How many did you spot?", font=REGULAR, fill=INK, anchor="mt")
+    text(image, "หาจุดสีต่างเจอกี่เลเวล?", 540, 1000, 48, INK, False, "center")
     return image
 
 

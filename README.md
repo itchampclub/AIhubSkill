@@ -1,6 +1,6 @@
 # AIhubSkill
 
-18 สกิลสำหรับให้ AI ช่วยทำวิดีโอจากหัวข้อ รูปภาพ เสียง หรือ MIDI มีทั้งคลิปอธิบาย การ์ตูน แอนิเมชัน และเปียโน รองรับโจทย์ภาษาไทยและอังกฤษ
+24 สกิลสำหรับให้ AI ช่วยทำวิดีโอจากหัวข้อ รูปภาพ เสียง หรือ MIDI มีทั้งคลิปอธิบาย การ์ตูน แอนิเมชัน และเปียโน รองรับโจทย์ภาษาไทยและอังกฤษ
 
 **เริ่มจาก [คู่มือติดตั้ง](docs/install.md)** สำหรับ Codex, Claude Code, Claude.ai, Gemini CLI, Antigravity, Cursor, GitHub Copilot และ ChatGPT
 
@@ -13,7 +13,9 @@
 | เล่าประวัติศาสตร์และภูมิศาสตร์ไทย | [Thai Geo Story](.agents/skills/thai-geo-story-reel) |
 | การ์ตูนและลิปซิงก์ | [Chibi Doodle](.agents/skills/chibi-doodle-comedy-reel), [Cultural Cartoon](.agents/skills/cultural-cartoon-reel), [Vocal Lip-Sync](.agents/skills/vocal-lipsync-reel) |
 | ภาพเคลื่อนไหวและงานสร้างสรรค์จากโค้ด | [Stardust Particle](.agents/skills/stardust-particle-image), [Ink Neon Cinemagraph](.agents/skills/ink-neon-cinemagraph-reel), [ASCII Code Art](.agents/skills/ascii-code-art-reel), [Live-Code Cozy](.agents/skills/live-code-cozy-reel) |
-| เกมหาจุดสีต่าง 20 เลเวล | [Odd Color Challenge](.agents/skills/odd-color-challenge-reel) |
+| เกมสายตาและความจำ | [หาจุดสีต่าง 20 เลเวล](.agents/skills/odd-color-challenge-reel), [นกตัวไหนไม่ขยับ](.agents/skills/still-bird-puzzle-reel), [สลับแก้วตามลูกบอล](.agents/skills/cup-shuffle-challenge-reel), [เกมจำคำภาษาไทย](.agents/skills/thai-word-memory-reel) |
+| คลิปอธิบายกลไกพร้อมเสียงพากย์ไทย | [ฮาร์ดดิสก์กับเอสเอสดี](.agents/skills/storage-read-comparison-reel), [หม้อโมก้าภาพพิกเซล](.agents/skills/moka-pixel-cutaway-reel) |
+| ทดสอบหูฟัง | [กลองรอบศีรษะ 9 ตำแหน่ง](.agents/skills/spatial-drum-challenge-reel) |
 | เปียโนและภาพตามจังหวะโน้ต | [Orbit Melody](.agents/skills/orbit-melody-reel), [Piano Aurora Highway](.agents/skills/piano-aurora-highway-reel), [Piano Neon Pedal](.agents/skills/piano-neon-ped-reel), [Piano Sheet Virtuoso](.agents/skills/piano-sheet-virtuoso-reel) |
 
 ## ลองสั่งงาน

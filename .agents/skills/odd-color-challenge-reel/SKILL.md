@@ -5,7 +5,7 @@ description: Make vertical odd-one-out color puzzle videos with exactly 20 rando
 
 # Odd Color Challenge Reel
 
-Run [the renderer](scripts/render.py) from the installed skill folder. Install FFmpeg with `libx264`, Python 3.10+, Pillow 10.1+, NumPy, and scikit-image. The renderer produces an original 1080×1920 MP4 at 30 fps with procedural cues and no voiceover.
+Run [the renderer](scripts/render.py) from the installed skill folder. Install FFmpeg with `libx264`, Python 3.10+, Pillow 10.1+, NumPy, and scikit-image. Install Fontconfig, Pango (`pango-view`), and Noto Sans Thai or Thonburi. Set `REEL_THAI_FONT` to a font family when needed. The renderer uses Thai text and produces an original 1080×1920 MP4 at 30 fps with procedural cues and no voiceover.
 
 ```bash
 python3 -m pip install "pillow>=10.1" numpy scikit-image
