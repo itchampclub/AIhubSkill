@@ -78,7 +78,9 @@ def main():
             if reveal:
                 x,y=POSITIONS[answer]
                 dot(d,x,y+3,31,BALL,"#293931",5)
-                positions[answer]=(x,y-145*min(1,(t-REVEAL)*5))
+                lift=min(1,(t-REVEAL)*5)
+                sideways=95 if answer%3<2 else -95
+                positions[answer]=(x+sideways*lift,y-145*lift)
         for x,y in sorted(positions,key=lambda pair:pair[1]):
             cup(d,x,y)
         if t<START or t>=motion_end:
