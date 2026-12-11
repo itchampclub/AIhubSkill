@@ -20,11 +20,9 @@
     </div>
     <div class="frame hero">
       <div>
-        <p class="eyebrow">สตูดิโอวิดีโอบนเครื่อง</p>
-        <h1>สร้างคลิปด้วยสกิล</h1>
+        <h1>สร้างคลิปจากสกิล</h1>
         <p>เลือกสกิล แล้วสร้างวิดีโอจากเทมเพลตหรือให้ AI ทำตามโจทย์</p>
       </div>
-      <a href="#catalog" class="hero-link">ดูสกิลทั้งหมด <span aria-hidden="true">↓</span></a>
     </div>
   </header>
 
@@ -34,7 +32,7 @@
     <section id="studio" class="studio">
       <div id="catalog" class="catalog">
         <div class="section-title">
-          <div><h2>คลังสกิล</h2><p id="skill-count"></p></div>
+          <div><h2>คลังสกิล</h2><p id="skill-count" role="status"></p></div>
           <label class="search"><span class="sr-only">ค้นหาสกิล</span><input id="search" type="search" placeholder="ค้นหาสกิล…"></label>
         </div>
         <div id="filters" class="filters" aria-label="หมวดสกิล"></div>
@@ -44,12 +42,12 @@
 
       <aside class="composer">
         <form id="job-form" class="panel">
-          <p class="eyebrow">สร้างคลิป</p>
-          <h2 id="chosen">เลือกสกิล</h2>
+          <button type="button" id="back-to-catalog" class="back-link">← กลับไปที่คลังสกิล</button>
+          <h2 id="chosen" tabindex="-1">เลือกสกิล</h2>
           <p id="chosen-description" class="description"></p>
           <div class="segments" aria-label="โหมดการสร้าง">
-            <button type="button" data-mode="quick" aria-pressed="true">Quick <small>ใช้งานด่วน</small></button>
-            <button type="button" data-mode="advanced" aria-pressed="false">Advanced <small>ตั้งค่าเพิ่ม</small></button>
+            <button type="button" data-mode="quick" aria-pressed="true">ใช้งานด่วน</button>
+            <button type="button" data-mode="advanced" aria-pressed="false">ตั้งค่าเพิ่ม</button>
           </div>
           <div id="job-fields"></div>
           <p id="setup-hint" class="hint" hidden></p>

@@ -1,8 +1,8 @@
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 const categories = {
-  all: ['ทั้งหมด', ''], puzzle: ['เกมและแบบฝึก', '⊞'], explainer: ['อธิบายเรื่อง', '◇'],
-  music: ['เพลงและเสียง', '♫'], art: ['ภาพและแอนิเมชัน', '✧'],
+  all: 'ทั้งหมด', puzzle: 'เกมและแบบฝึก', explainer: 'อธิบายเรื่อง',
+  music: 'เพลงและเสียง', art: 'ภาพและแอนิเมชัน',
 };
 const statuses = { queued: 'รอคิว', running: 'กำลังสร้าง', done: 'เสร็จแล้ว', failed: 'ไม่สำเร็จ', canceled: 'ยกเลิก', interrupted: 'หยุดระหว่างงาน' };
 const paletteLabels = {
@@ -57,7 +57,7 @@ function changePage(page) {
     if (item.dataset.page === page) item.setAttribute('aria-current', 'page');
     else item.removeAttribute('aria-current');
   }
-  $('.hero-link').hidden = page !== 'studio';
+  $('.hero').hidden = page !== 'studio';
   window.scrollTo({ top: 0 });
   if (page === 'history') void loadJobs(true);
   if (page === 'settings') void loadSettings();
@@ -74,13 +74,12 @@ function showCatalog() {
   $('#empty').hidden = visible.length > 0;
   $('#cards').replaceChildren(...visible.map((skill) => {
     const card = button('', () => {
-      choose(skill);
-      if (window.matchMedia('(max-width: 770px)').matches) $('.composer').scrollIntoView({ block: 'start' });
+      if (state.selected?.id !== skill.id) choose(skill);
+      $('#job-form').scrollIntoView({ block: 'start' });
+      $('#chosen').focus({ preventScroll: true });
     }, 'skill-card', { 'aria-pressed': String(state.selected?.id === skill.id) });
-    card.dataset.category = skill.category;
     card.dataset.skill = skill.id;
     card.append(
-      el('span', { text: categories[skill.category]?.[1] || '◇', className: 'skill-icon', 'aria-hidden': 'true' }),
       el('span', {}, [
         el('span', { text: skill.name, className: 'skill-name' }),
         el('span', { text: skill.description, className: 'skill-summary' }),
@@ -91,6 +90,12 @@ function showCatalog() {
   }));
 }
 $('#search').addEventListener('input', () => { if (state.catalog) showCatalog(); });
+$('#back-to-catalog').addEventListener('click', () => {
+  const card = $$('#cards .skill-card').find((item) => item.dataset.skill === state.selected?.id);
+  const target = card || $('#search');
+  target.scrollIntoView({ block: 'center' });
+  target.focus({ preventScroll: true });
+});
 
 function labeled(label, input) {
   return el('label', {}, [document.createTextNode(label), input]);
@@ -431,11 +436,15 @@ function jobCard(job) {
 }
 
 let loadingJobs = false;
+let jobsError = null;
 async function loadJobs(showError = false) {
   if (loadingJobs) return;
   loadingJobs = true;
   try {
     const jobs = await api('/api/jobs');
+    const notice = $('#notice');
+    if (jobsError !== null && notice.textContent === jobsError) notice.hidden = true;
+    jobsError = null;
     const count = jobs.filter((job) => ['queued', 'running'].includes(job.status)).length;
     $('#job-count').hidden = count === 0;
     $('#job-count').textContent = count;
@@ -462,6 +471,7 @@ async function loadJobs(showError = false) {
     for (const card of previous.values()) card.remove();
   } catch (error) {
     if (showError) {
+      jobsError = error.message;
       $('#notice').hidden = false;
       status($('#notice'), error.message, true);
     }
@@ -479,7 +489,7 @@ async function start() {
     setupProviders(state.catalog.providers);
     applySettings(state.settings);
     const target = $('#filters');
-    for (const [id, [label]] of Object.entries(categories)) {
+    for (const [id, label] of Object.entries(categories)) {
       target.append(button(label, (event) => {
         state.category = id;
         for (const item of target.children) item.setAttribute('aria-pressed', String(item === event.currentTarget));
