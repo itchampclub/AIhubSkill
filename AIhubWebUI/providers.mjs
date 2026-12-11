@@ -28,7 +28,6 @@ export async function geminiEnv(config, env) {
 }
 
 const running = new Map();
-const results = new Map();
 
 async function probe(provider) {
   const binary = executable(provider);
@@ -67,13 +66,8 @@ async function probe(provider) {
 }
 
 export function checkProvider(provider) {
-  const saved = results.get(provider);
-  if (saved && Date.now() - saved.at < 8000) return Promise.resolve(saved.result);
   if (!running.has(provider)) {
-    running.set(provider, probe(provider).then((result) => {
-      results.set(provider, { at: Date.now(), result });
-      return result;
-    }).finally(() => running.delete(provider)));
+    running.set(provider, probe(provider).finally(() => running.delete(provider)));
   }
   return running.get(provider);
 }
