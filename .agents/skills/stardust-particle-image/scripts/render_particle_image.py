@@ -247,7 +247,8 @@ def main():
     parser.add_argument('--duration', type=float, default=13.0)
     parser.add_argument('--fps', type=int, default=30)
     parser.add_argument('--particles', type=int, default=18000)
-    parser.add_argument('--handle', default='')
+    parser.add_argument("--handle", default=os.getenv("VIDEO_HANDLE", ""),
+                        help="Creator watermark (default: VIDEO_HANDLE)")
     args = parser.parse_args()
 
     width, height = (1080, 1920) if args.aspect == '9:16' else (1920, 1080)

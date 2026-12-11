@@ -54,7 +54,8 @@ def format_cli(description, seed=False, narration=False):
     import argparse
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--output", required=True, type=Path)
-    parser.add_argument("--handle", default="", help="Optional creator watermark")
+    parser.add_argument("--handle", default=os.getenv("VIDEO_HANDLE", ""),
+                        help="Creator watermark (default: VIDEO_HANDLE)")
     if seed:
         parser.add_argument("--seed", type=int)
     if narration:

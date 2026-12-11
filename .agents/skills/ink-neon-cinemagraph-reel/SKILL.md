@@ -42,7 +42,7 @@ Build a **9:16 vertical (`1080×1920`, `24 fps` output stepped at authentic `12 
    - Neon pulses follow real wires/structures cleanly with tasteful bloom (not obscuring the ink art).
    - Loop start and end blend smoothly, and `ffprobe` + `volumedetect` pass.
 
-Use the creator handle supplied with the request. `@yourhandle` is a placeholder. Omit the watermark if no handle is provided.
+Use the watermark the user specifies in the request, or their own `VIDEO_HANDLE` setting when available. Apply that value to the watermark layer in the generated composition. Leave the watermark blank if the user supplies no value or requests a video without a watermark. `@yourhandle` is an example placeholder.
 
 ## Example prompt
 

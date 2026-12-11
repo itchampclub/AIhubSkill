@@ -45,7 +45,7 @@ Build a **9:16 vertical (`1080×1920`, `30 fps`, `15–28s`)** hand-drawn Chibi 
 3. Run `npx hyperframes lint`, render `tmp/video_silent.mp4`, and mux with mastered audio into `<topic>_chibi_doodle.mp4` (`H.264 yuv420p + AAC 48 kHz +faststart`).
 4. Extract an 8-frame `tmp/storyboard.jpg` and visually inspect every comedic beat (character clarity, prop reveal, readable Thai/English text, zero overlap), and verify specs with `ffprobe` + `volumedetect`.
 
-Use the creator handle supplied with the request. `@yourhandle` is a placeholder. Omit the watermark if no handle is provided.
+Use the watermark the user specifies in the request, or their own `VIDEO_HANDLE` setting when available. Apply that value to the watermark layer in the generated composition. Leave the watermark blank if the user supplies no value or requests a video without a watermark. `@yourhandle` is an example placeholder.
 
 ## Example prompt
 

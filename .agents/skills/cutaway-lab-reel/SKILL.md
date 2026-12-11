@@ -54,7 +54,7 @@ Read `references/diagram-engine.md` for the exact SVG/Canvas2D layout constants,
 3. Generate `index.html` (HyperFrames deterministic seek via `window.__hfSeek` / `hf-seek`) driven by `timeline.json`.
 4. Render `1080×1920 @ 30fps` via `npx hyperframes render`, mux mastered audio (`-15 LUFS`), extract an 8-frame `storyboard.jpg`, and visually verify zero text clipping/overlap and clean readability before finalizing.
 
-Use the creator handle supplied with the request. `@yourhandle` is a placeholder. Omit the watermark if no handle is provided.
+Use the watermark the user specifies in the request, or their own `VIDEO_HANDLE` setting when available. Apply that value to the watermark layer in the generated composition. Leave the watermark blank if the user supplies no value or requests a video without a watermark. `@yourhandle` is an example placeholder.
 
 ## Example prompt
 

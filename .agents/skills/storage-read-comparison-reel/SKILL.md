@@ -10,7 +10,7 @@ description: ภาพอธิบายการอ่านไฟล์ขอ�
 ติดตั้ง Python 3.10+, Pillow, NumPy, FFmpeg, Fontconfig และ Pango (`pango-view`) พร้อมฟอนต์ Noto Sans Thai หรือ Thonburi ใช้ `REEL_THAI_FONT` เลือกฟอนต์ตามชื่อ
 
 ```bash
-python3 scripts/render.py --output example.mp4 --handle "@yourhandle"
+python3 scripts/render.py --output example.mp4
 ```
 
 ใช้ `GEMINI_API_KEY` ของผู้รันเพื่อพากย์ด้วย `gemini-2.5-flash-preview-tts` เสียง Kore โทนเดียวทั้งคลิปและสร้างรวดเดียว โปรแกรมจับช่วงพักเสียงจริงก่อนตัดภาพ และคงเสียงที่ 1.0x หากต้องการคลิปข้อความอย่างเดียวให้ใช้ `--silent`
@@ -19,4 +19,8 @@ python3 scripts/render.py --output example.mp4 --handle "@yourhandle"
 
 [เอกสาร Intel เรื่อง latency ของ HDD และ SSD](https://www.intel.com/content/dam/www/public/us/en/documents/technology-briefs/ssd-dc-s3700-quality-of-service-tech-brief.pdf)
 
-ผลลัพธ์คือ MP4 แนวตั้ง 1080×1920 ที่ 30 fps ตรวจวรรณยุกต์ ขอบตัวอักษร และความตรงกันของจังหวะภาพกับเสียงก่อนส่ง ใช้ลายน้ำจากโจทย์หรือค่าเริ่มต้นของพื้นที่ทำงาน หากไม่มีให้ละ `--handle`
+ผลลัพธ์คือ MP4 แนวตั้ง 1080×1920 ที่ 30 fps ตรวจวรรณยุกต์ ขอบตัวอักษร และความตรงกันของจังหวะภาพกับเสียงก่อนส่ง
+
+## ลายน้ำของผู้สร้าง
+
+ใช้ข้อความลายน้ำที่ผู้สร้างระบุในโจทย์ โดยส่งผ่าน `--handle` ถ้าไม่ได้ส่ง ระบบจะใช้ `VIDEO_HANDLE` ที่ผู้สร้างตั้งไว้ ค่าเริ่มต้นเมื่อไม่ได้ตั้งทั้งสองอย่างคือไม่แสดงลายน้ำ ใช้ `--handle ""` เพื่อปิดลายน้ำเฉพาะงาน

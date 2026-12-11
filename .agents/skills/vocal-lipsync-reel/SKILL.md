@@ -69,7 +69,7 @@ Add `--start <MM:SS>` if the user specifies a section.
 - Extract a 4×2 contact sheet (`storyboard.jpg`) with FFmpeg and visually inspect every panel: check wireframe head sharpness, jaw/tongue movement across frames, readable pitch/vocal-folds/air-pressure HUD, and clean syllable placement.
 - Report the exact **YouTube Sync Window** (e.g., `0:43 – 1:08`) so the user can align the official audio on Instagram Reels or TikTok effortlessly.
 
-Use the creator handle supplied with the request. `@yourhandle` is a placeholder. Omit the watermark if no handle is provided.
+Use the watermark the user specifies in the request, or their own `VIDEO_HANDLE` setting when available. Set `CONFIG.handle` to that value in the copied template. Leave the watermark blank if the user supplies no value or requests a video without a watermark. `@yourhandle` is an example placeholder.
 
 ## Example prompt
 

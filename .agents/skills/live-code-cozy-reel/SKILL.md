@@ -113,3 +113,7 @@ python3 <skill_dir>/scripts/generate_cozy_bgm.py \
 ## Example prompt
 
 ใช้สกิล live-code-cozy-reel ทำคลิปแนวตั้ง 9:16 หัวข้อ ลอยกระทง
+
+## Creator Watermark
+
+Use the watermark the user specifies in the request, or their own `VIDEO_HANDLE` setting when available. Set `CONFIG.handle` to that value in the copied template. Leave the watermark blank if the user supplies no value or requests a video without a watermark. `@yourhandle` is an example placeholder.

@@ -190,7 +190,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--seed", type=int)
-    parser.add_argument("--handle", default="", help="Optional creator watermark")
+    parser.add_argument("--handle", default=os.getenv("VIDEO_HANDLE", ""),
+                        help="Creator watermark (default: VIDEO_HANDLE)")
     parser.add_argument("--manifest", type=Path, help="Optional JSON answer key")
     parser.add_argument("--mute", action="store_true")
     args = parser.parse_args()

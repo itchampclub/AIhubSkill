@@ -85,7 +85,7 @@ Given any short topic (e.g., *สว่านไร้สาย*, *นาฬิ�
    - Verify crisp pixelation (no blurry bilinear smear), readable plaques and Thai/English text, accurate 3D-pinned callouts with no overlap, clear X-ray cutaway interior, and smooth progression across all acts.
 6. Verify final MP4 with `ffprobe` and `volumedetect`. Move all intermediates to `tmp/` so the output root contains the clean final `.mp4`.
 
-Use the creator handle supplied with the request. `@yourhandle` is a placeholder. Omit the watermark if no handle is provided.
+Use the watermark the user specifies in the request, or their own `VIDEO_HANDLE` setting when available. Apply that value to the watermark layer in the generated composition. Leave the watermark blank if the user supplies no value or requests a video without a watermark. `@yourhandle` is an example placeholder.
 
 ## Example prompt
 

@@ -69,3 +69,7 @@ Every frame is a genuine monospace character grid—never blurred sprites or fak
 ## Example prompt
 
 สร้างคลิป ASCII Code Art แนว @code_art.ascii หัวข้อ เทศกาลลอยกระทงและโคมลอยริมน้ำเจ้าพระยา 20 วินาที
+
+## Creator Watermark
+
+Use the watermark the user specifies in the request, or their own `VIDEO_HANDLE` setting when available. Apply that value to the watermark layer in the generated composition. Leave the watermark blank if the user supplies no value or requests a video without a watermark. `@yourhandle` is an example placeholder.

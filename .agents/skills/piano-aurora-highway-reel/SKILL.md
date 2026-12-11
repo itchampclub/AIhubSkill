@@ -25,7 +25,6 @@ Set `SKILL_DIR` to this installed skill folder and install Python `mido`, FluidS
 1. Prepare humanized MIDI (`prepared.mid`), `notes_data.js`, and `index.html`:
    ```bash
    python3 "$SKILL_DIR/scripts/piano_prepare.py" \
-     --handle "${VIDEO_HANDLE:-}" \
      --midi "<path/to/song.mid>" \
      --template "$SKILL_DIR/assets/template.html" \
      --outdir "<workdir>/project" \
@@ -39,4 +38,4 @@ Set `SKILL_DIR` to this installed skill folder and install Python `mido`, FluidS
 
 Read [render commands](references/render-piano.md) for the exact audio, rendering, and mux steps.
 
-Use the creator handle supplied with the request. `@yourhandle` is a placeholder. Omit the watermark if no handle is provided.
+Pass the watermark from the user's request as `--handle`. The script uses `VIDEO_HANDLE` if the flag is omitted. If neither is set, leave the watermark blank. Use `--handle ""` to disable it for one render. `@yourhandle` is an example placeholder.

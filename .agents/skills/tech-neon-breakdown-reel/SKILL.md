@@ -47,7 +47,7 @@ Read `references/visual-system.md` for exact color tokens, Canvas2D primitives, 
 3. Synthesize minimal dark-tech BGM + chapter transition pings (`tmp/audio/bgm.wav`) and master `tmp/audio/final_mix.wav` (`-15 LUFS`).
 4. Build `tmp/project/index.html` registering `window.__timelines[id]` and `window.__hfSeek`, verify `0 error(s)` with `npx hyperframes lint`, render `1080×1920 @ 30fps`, mux audio, extract a multi-frame `storyboard.jpg`, and visually verify zero text clipping/overlap before delivery.
 
-Use the creator handle supplied with the request. `@yourhandle` is a placeholder. Omit the watermark if no handle is provided.
+Use the watermark the user specifies in the request, or their own `VIDEO_HANDLE` setting when available. Apply that value to the watermark layer in the generated composition. Leave the watermark blank if the user supplies no value or requests a video without a watermark. `@yourhandle` is an example placeholder.
 
 ## Example prompt
 

@@ -34,7 +34,7 @@ Set `SKILL_DIR` to this installed skill folder and `PIANO_SOUNDFONT` to a local 
   --output /path/to/output.mp4
 ```
 
-Use the creator handle supplied with the request. `@yourhandle` is a placeholder. Omit the watermark if no handle is provided.
+Pass the watermark from the user's request as `--handle`. The script uses `VIDEO_HANDLE` if the flag is omitted. If neither is set, leave the watermark blank. Use `--handle ""` to disable it for one render. `@yourhandle` is an example placeholder.
 
 ## Example prompt
 

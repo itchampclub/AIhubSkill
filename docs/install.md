@@ -52,6 +52,26 @@ python3 .agents/skills/stardust-particle-image/scripts/render_particle_image.py 
   --image "photo.jpg" --output "stardust.mp4" --aspect 16:9
 ```
 
+<a id="watermark"></a>
+
+## ตั้งลายน้ำของคุณ
+
+**สั่งผ่าน AI** ใส่ `ใส่ลายน้ำ @ชื่อช่องของคุณ` ในข้อความสั่งงาน หรือระบุ `ไม่ใส่ลายน้ำ` สำหรับคลิปที่ต้องการปิดลายน้ำ
+
+**เรนเดอร์ผ่านสคริปต์** ใส่ `--handle` ต่อท้ายคำสั่งเพื่อกำหนดลายน้ำเฉพาะคลิป เช่น
+
+```bash
+python3 .agents/skills/stardust-particle-image/scripts/render_particle_image.py \
+  --image "photo.jpg" --output "stardust.mp4" --handle "@mychannel"
+```
+
+ถ้าต้องการใช้ชื่อเดียวกันกับหลายคลิป ให้ตั้ง `VIDEO_HANDLE` ใน Terminal ก่อนรันสคริปต์
+
+- macOS/Linux ใช้ `export VIDEO_HANDLE="@mychannel"`
+- Windows PowerShell ใช้ `$env:VIDEO_HANDLE = "@mychannel"`
+
+`--handle` มีผลเหนือ `VIDEO_HANDLE` ใช้ `--handle ""` ใน Bash หรือ Zsh หรือใช้ `--handle=` เพื่อปิดลายน้ำเฉพาะคลิป เมื่อไม่ได้ตั้งทั้งสองอย่าง สคริปต์จะเรนเดอร์โดยไม่มีลายน้ำ สำหรับสกิลที่ใช้เทมเพลต HTML โดยตรง ให้ใส่ชื่อใน `CONFIG.handle` ในไฟล์ที่คัดลอกมาทำงาน หรือปล่อยเป็นข้อความว่าง
+
 ## ถ้าสกิลไม่ขึ้นหรือเรนเดอร์ไม่ได้
 
 - ตรวจว่า `SKILL.md` อยู่ใต้โฟลเดอร์ชื่อสกิลหนึ่งชั้น และเปิดเซสชันใหม่

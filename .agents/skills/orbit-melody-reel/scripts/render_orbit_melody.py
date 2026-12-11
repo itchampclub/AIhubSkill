@@ -238,7 +238,8 @@ def main():
     parser.add_argument('--palette', choices=list(PALETTES.keys()), default='rose_gold')
     parser.add_argument('--title', default='can you name this melody?')
     parser.add_argument('--fps', type=int, default=60)
-    parser.add_argument('--handle', default='')
+    parser.add_argument("--handle", default=os.getenv("VIDEO_HANDLE", ""),
+                        help="Creator watermark (default: VIDEO_HANDLE)")
     args = parser.parse_args()
 
     if args.midi_file:

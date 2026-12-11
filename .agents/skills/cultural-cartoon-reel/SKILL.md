@@ -81,7 +81,7 @@ Always analyze the actual music before designing the character, scene, story, or
 - Confirm `1080×1920`, `30 fps`, H.264 + AAC `48 kHz`, and exact duration via `ffprobe`.
 - Extract a 4×2 contact sheet (`storyboard.jpg`) via FFmpeg and visually inspect all 8 frames to verify clean flood-fill sprite cutouts (intact outlines and hair), stable foot-anchor alignment (no vertical jumping), distinct multi-act visual progression, legible lyrics/captions, active particles/equalizer, and zero timestamp range overlays before delivering the final MP4.
 
-Use the creator handle supplied with the request. `@yourhandle` is a placeholder. Omit the watermark if no handle is provided.
+Use the watermark the user specifies in the request, or their own `VIDEO_HANDLE` setting when available. Set `CONFIG.handle` to that value in the copied template. Leave the watermark blank if the user supplies no value or requests a video without a watermark. `@yourhandle` is an example placeholder.
 
 ## Example prompt
 

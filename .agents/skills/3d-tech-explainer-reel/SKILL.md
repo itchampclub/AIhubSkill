@@ -102,3 +102,7 @@ Structure the topic into **4 tight visual acts** (`20–40s` total, ~2.2–2.6 w
 ## Example prompt
 
 ใช้สกิล 3d-tech-explainer-reel ทำคลิปแนวตั้ง 9:16 อธิบายว่า ไมโครโฟนมือถือทำงานยังไง ความยาว 25 วินาที
+
+## Creator Watermark
+
+Use the watermark the user specifies in the request, or their own `VIDEO_HANDLE` setting when available. Set `CONFIG.handle` to that value in the copied template. Leave the watermark blank if the user supplies no value or requests a video without a watermark. `@yourhandle` is an example placeholder.

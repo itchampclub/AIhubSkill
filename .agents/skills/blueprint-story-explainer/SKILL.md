@@ -52,7 +52,7 @@ For 3–5 minute videos, **always generate narration first** so every visual cha
 - Verify every chapter uses the exact same locked Gemini TTS voice/tone with zero overlap or cut-off sentences.
 - Extract a 12-frame `tmp/storyboard.jpg` across the full episode and visually inspect that blueprint grids, white/amber line art, and Thai labels are crisp and uncluttered.
 
-Use the creator handle supplied with the request. `@yourhandle` is a placeholder. Omit the watermark if no handle is provided.
+Use the watermark the user specifies in the request, or their own `VIDEO_HANDLE` setting when available. Apply that value to the watermark layer in the generated composition. Leave the watermark blank if the user supplies no value or requests a video without a watermark. `@yourhandle` is an example placeholder.
 
 ## Example prompt
 

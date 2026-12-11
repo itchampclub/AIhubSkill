@@ -7,6 +7,7 @@ Used by AI Hub Studio built-in skill: piano-hands-reel
 import argparse
 import json
 import math
+import os
 import random
 from pathlib import Path
 import mido
@@ -94,7 +95,8 @@ def main():
     ap.add_argument("--midi", required=True)
     ap.add_argument("--template", required=True)
     ap.add_argument("--outdir", required=True)
-    ap.add_argument("--handle", default="")
+    ap.add_argument("--handle", default=os.getenv("VIDEO_HANDLE", ""),
+                    help="Creator watermark (default: VIDEO_HANDLE)")
     ap.add_argument("--title", default="Concert Grand")
     ap.add_argument("--start", type=float, default=0.0)
     ap.add_argument("--duration", type=float, default=30.0)

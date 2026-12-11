@@ -9,11 +9,15 @@ Run [the renderer](scripts/render.py) from the installed skill folder. Install F
 
 ```bash
 python3 -m pip install "pillow>=10.1" numpy scikit-image
-python3 scripts/render.py --output challenge.mp4 --handle "@yourhandle"
+python3 scripts/render.py --output challenge.mp4
 ```
 
 - Omit `--seed` for a fresh set of colors and answer positions. Supply the reported seed to reproduce the same boards.
 - Every video has 20 levels. Each grants 2 seconds to spot the odd dot, then shows an outlined answer for 0.5 seconds. The progress bar has no numeric timestamps. Each palette changes one HSL component and reports the resulting ΔE after rounding the RGB values.
 - Use `--manifest challenge.json` to record all board sizes, RGB colors, answer cells and timing for verification. Keep the manifest out of viewer-facing posts unless the user wants an answer key.
-- Pass the user's requested handle or their workspace default via `--handle`. Omit it when neither is available. Use `--mute` if the user wants silent output. Use an original layout and original audio.
+- Use `--mute` if the user wants silent output. Use an original layout and original audio.
 - Before delivery, verify 20 levels, 1080×1920 at 30 fps, and inspect the first, middle and last board in both phases. Treat ΔE as a difference between encoded design colors before video compression, and avoid presenting the challenge as a clinical vision test.
+
+## Creator Watermark
+
+Pass the watermark from the user's request as `--handle`. The script uses `VIDEO_HANDLE` if the flag is omitted. If neither is set, leave the watermark blank. Use `--handle ""` to disable it for one render. `@yourhandle` is an example placeholder.

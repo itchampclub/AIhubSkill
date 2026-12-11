@@ -23,7 +23,6 @@ Turns any MIDI piano file into a 9:16 (`1080×1920 · 60fps`) vertical concert p
 1. **Prepare MIDI & Project:**
    ```bash
    python3 "$SKILL_DIR/scripts/piano_prepare.py" \
-     --handle "${VIDEO_HANDLE:-}" \
      --midi "<MIDI_PATH>" \
      --template "$SKILL_DIR/assets/template.html" \
      --outdir "<WORKDIR>/project" \
@@ -60,4 +59,4 @@ Turns any MIDI piano file into a 9:16 (`1080×1920 · 60fps`) vertical concert p
 - Watermark `@yourhandle` subtly in the bottom-right corner; never show raw `00:00` timestamps.
 - Always use the Salamander Yamaha C5 SoundFont (`True Tone`), never raw synth MIDI.
 
-Use the creator handle supplied with the request. `@yourhandle` is a placeholder. Omit the watermark if no handle is provided.
+Pass the watermark from the user's request as `--handle`. The script uses `VIDEO_HANDLE` if the flag is omitted. If neither is set, leave the watermark blank. Use `--handle ""` to disable it for one render. `@yourhandle` is an example placeholder.

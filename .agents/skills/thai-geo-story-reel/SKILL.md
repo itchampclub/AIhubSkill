@@ -64,7 +64,7 @@ Read `references/map-story-engine.md` for GeoJSON embedding, Haversine distance 
 3. Synthesize `1.0x` Gemini 2.5 Flash TTS narration, measure exact timing, mix warm acoustic BGM + subtle map-pin SFX (`-15 LUFS`).
 4. Build `tmp/project/index.html` with embedded simplified GeoJSON polygons, register `window.__timelines` and `window.__hfSeek`, lint (`npx hyperframes lint`), render `1080×1920 @ 30fps`, mux audio, extract `storyboard.jpg`, and visually inspect every act before delivery.
 
-Use the creator handle supplied with the request. `@yourhandle` is a placeholder. Omit the watermark if no handle is provided.
+Use the watermark the user specifies in the request, or their own `VIDEO_HANDLE` setting when available. Apply that value to the watermark layer in the generated composition. Leave the watermark blank if the user supplies no value or requests a video without a watermark. `@yourhandle` is an example placeholder.
 
 ## Example prompt
 

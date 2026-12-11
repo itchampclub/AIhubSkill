@@ -24,7 +24,7 @@ Transform any user-supplied image into a pure, hypnotic **Stardust Particle Asse
 - **Audio:** Built-in dreamy cosmic ambient pad + stardust chimes (`48 kHz stereo AAC`).
 
 ## Command Usage
-Set `SKILL_DIR` to this installed skill folder. Install OpenCV, NumPy and Pillow in the Python environment and place FFmpeg on PATH. Pass `--handle` for optional on-screen credit.
+Set `SKILL_DIR` to this installed skill folder. Install OpenCV, NumPy and Pillow in the Python environment and place FFmpeg on PATH.
 ```bash
 python3 "$SKILL_DIR/scripts/render_particle_image.py" \
   --image "/path/to/input.jpg" \
@@ -35,7 +35,7 @@ python3 "$SKILL_DIR/scripts/render_particle_image.py" \
   --fps 30
 ```
 
-Use the creator handle supplied with the request. `@yourhandle` is a placeholder. Omit the watermark if no handle is provided.
+Pass the watermark from the user's request as `--handle`. The script uses `VIDEO_HANDLE` if the flag is omitted. If neither is set, leave the watermark blank. Use `--handle ""` to disable it for one render. `@yourhandle` is an example placeholder.
 
 ## Example prompt
 
