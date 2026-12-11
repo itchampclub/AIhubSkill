@@ -224,7 +224,7 @@ function updateHint() {
   if (!skill || !state.settings) return;
   const silence = state.mode === 'advanced' && $('#job-form').elements.silent?.checked;
   if (skill.voiced && !silence && !state.settings.geminiKeyConfigured) {
-    target.append('คลิปพร้อมเสียงพากย์ต้องใช้ ', button('Gemini API Key', () => changePage('settings'), ''), ' หรือปิดเสียงพากย์ใน Advanced');
+    target.append('คลิปพร้อมเสียงพากย์ต้องใช้ ', button('Gemini API Key', () => changePage('settings'), ''), ' หรือเลือกทำคลิปแบบไม่ใช้เสียงพากย์ใน “ตั้งค่าเพิ่ม”');
   } else if (['piano', 'orbit'].includes(skill.runner) && !state.settings.soundfontConfigured) {
     target.append('สกิลเปียโนต้องใช้ ', button('ไฟล์ SoundFont (.sf2)', () => changePage('settings'), ''));
   } else if ($('#job-form').elements.provider?.value === 'gemini') {
