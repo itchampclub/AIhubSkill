@@ -5,7 +5,9 @@ from pathlib import Path
 import shutil
 from zipfile import ZIP_DEFLATED, ZipFile
 
-SOURCE = Path(__file__).resolve().parents[1] / ".agents" / "skills"
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = ROOT / ".agents" / "skills"
+NOTICES = {"LICENSE": "AIhubSkill-LICENSE.txt", "THIRD_PARTY_NOTICES.md": "AIhubSkill-NOTICES.md"}
 PROJECT_FOLDERS = {
     "codex": ".agents/skills",
     "claude": ".claude/skills",
@@ -65,11 +67,15 @@ def main():
         skill = SOURCE / name
         if args.command == "install":
             shutil.copytree(skill, target, ignore=shutil.ignore_patterns("__pycache__", ".DS_Store", "*.pyc"))
+            for source, name_in_skill in NOTICES.items():
+                shutil.copyfile(ROOT / source, target / name_in_skill)
         else:
             with ZipFile(target, mode="x", compression=ZIP_DEFLATED) as archive:
                 for path in sorted(skill.rglob("*")):
                     if path.is_file() and not path.name.startswith(".") and "__pycache__" not in path.parts and path.suffix != ".pyc":
                         archive.write(path, path.relative_to(SOURCE))
+                for source, name_in_skill in NOTICES.items():
+                    archive.write(ROOT / source, Path(name) / name_in_skill)
         print(target)
 
 

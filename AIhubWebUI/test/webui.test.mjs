@@ -139,10 +139,10 @@ process.stdin.setEncoding('utf8').on('data', (chunk) => { prompt += chunk; }).on
   assert.equal(media.headers.get('content-range'), 'bytes 0-31/2048');
   assert.equal((await media.arrayBuffer()).byteLength, 32);
   for (const provider of ['codex', 'claude', 'gemini']) {
-    const check = await post('/api/providers/check', { provider });
+    const check = await post('/api/providers/check', { provider, route: 'cli' });
     assert.equal(check.status, 200);
     assert.deepEqual(await check.json(), { status: 'ready' });
-    const [code, aiJob] = await queue({ skill: 'ascii-code-art-reel', prompt: 'แอนิเมชันตัวอย่าง', provider });
+    const [code, aiJob] = await queue({ skill: 'ascii-code-art-reel', prompt: 'แอนิเมชันตัวอย่าง', provider, geminiRoute: 'cli' });
     assert.equal(code, 202);
     await waitFor(async () => (await getJob(aiJob.id)).status === 'done');
   }

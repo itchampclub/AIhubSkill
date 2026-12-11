@@ -1,0 +1,42 @@
+name: Checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  web-and-packages:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: AIhubWebUI/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci --prefix AIhubWebUI
+      - run: npm test --prefix AIhubWebUI
+      - run: python3 scripts/manage_skills.py zip --output dist
+      - name: Verify the skill archives
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          skills = sorted(path.parent.name for path in Path('.agents/skills').glob('*/SKILL.md'))
+          assert skills == sorted(path.stem for path in Path('dist').glob('*.zip'))
+          for skill in skills:
+              with ZipFile(Path('dist') / f'{skill}.zip') as archive:
+                  assert archive.testzip() is None
+                  assert all(f'{skill}/{name}' in archive.namelist() for name in
+                             ('SKILL.md', 'AIhubSkill-LICENSE.txt', 'AIhubSkill-NOTICES.md'))
+          PY
+      - run: python3 -m compileall -q .agents/skills AIhubWebUI/render

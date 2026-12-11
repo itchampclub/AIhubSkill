@@ -123,7 +123,9 @@ function choose(skill) {
   if (runner === 'agent') {
     target.append(labeled('โจทย์คลิป', el('textarea', { name: 'prompt', required: true, maxLength: 6000,
       placeholder: 'เช่น อธิบายว่าสิ่งนี้ทำงานอย่างไร ในคลิปภาษาไทยประมาณ 30 วินาที' })));
-    target.append(labeled('ผู้ช่วย AI', select('provider', Object.entries(state.catalog.providers), state.settings.provider)));
+    const provider = select('provider', Object.entries(state.catalog.providers), state.settings.provider);
+    target.append(labeled('ผู้ช่วย AI', provider));
+    provider.addEventListener('change', updateMode);
   }
   if (skill.input || runner === 'agent') {
     const image = skill.input === 'image';
@@ -164,6 +166,14 @@ function choose(skill) {
   }
   if (runner === 'agent') {
     advanced(target, field('ชื่อโมเดล', 'model', { maxLength: 100, placeholder: 'ใช้ค่าเริ่มต้นของผู้ช่วย AI' }));
+    const route = select('geminiRoute', [
+      ['auto', 'เลือกอัตโนมัติ'], ['storyboard', 'สตอรีบอร์ดและแอนิเมชันในตัว'], ['cli', 'ใช้เทมเพลตผ่าน Gemini CLI'],
+    ]);
+    advanced(target, labeled('วิธีใช้ Gemini', route));
+    route.addEventListener('change', updateMode);
+    const voice = toggle('ใส่เสียงพากย์ในสตอรีบอร์ด Gemini', 'storyboardVoice');
+    voice.querySelector('input').checked = Boolean(skill.narration);
+    advanced(target, voice);
     const network = toggle('ให้ผู้ช่วยใช้แหล่งข้อมูลภายนอกและเรียกเสียงพากย์', 'network');
     network.querySelector('input').checked = Boolean(skill.narration && state.settings.geminiKeyConfigured);
     advanced(target, network);
@@ -186,8 +196,12 @@ function updateMode() {
   for (const item of $$('[data-mode]')) item.setAttribute('aria-pressed', String(item.dataset.mode === state.mode));
   for (const row of $$('[data-advanced]')) {
     const control = row.querySelector('input, select');
-    const custom = control.name !== 'watermark' || $('#job-form').elements.watermarkMode.value === 'custom';
-    row.hidden = state.mode !== 'advanced' || !custom;
+    const fields = $('#job-form').elements;
+    const custom = control.name !== 'watermark' || fields.watermarkMode.value === 'custom';
+    const geminiOnly = ['geminiRoute', 'storyboardVoice'].includes(control.name);
+    const forGemini = !geminiOnly || fields.provider?.value === 'gemini';
+    const forStoryboard = control.name !== 'storyboardVoice' || fields.geminiRoute.value !== 'cli';
+    row.hidden = state.mode !== 'advanced' || !custom || !forGemini || !forStoryboard;
     control.disabled = row.hidden;
     if (control.name === 'watermark') control.required = !row.hidden;
   }
@@ -208,6 +222,8 @@ function updateHint() {
     target.append('คลิปพร้อมเสียงพากย์ต้องใช้ ', button('Gemini API Key', () => changePage('settings'), ''), ' หรือปิดเสียงพากย์ใน Advanced');
   } else if (['piano', 'orbit'].includes(skill.runner) && !state.settings.soundfontConfigured) {
     target.append('สกิลเปียโนต้องใช้ ', button('ไฟล์ SoundFont (.sf2)', () => changePage('settings'), ''));
+  } else if ($('#job-form').elements.provider?.value === 'gemini') {
+    target.append('Gemini ใช้แอนิเมชันสตอรีบอร์ดในตัวเมื่อมี API Key และไม่ได้แนบไฟล์ งานที่แนบไฟล์ใช้ Gemini CLI');
   }
   target.hidden = !target.childNodes.length;
   $('#render').disabled = state.busy;
@@ -232,6 +248,8 @@ $('#job-form').addEventListener('submit', async (event) => {
   }
   const network = form.elements.network;
   if (network && !network.disabled) spec.network = network.checked;
+  const storyboardVoice = form.elements.storyboardVoice;
+  if (storyboardVoice && !storyboardVoice.disabled) spec.storyboardVoice = storyboardVoice.checked;
   if (body.getAll('media').length > 4) return status($('#job-message'), 'แนบไฟล์ได้สูงสุด 4 ไฟล์', true);
   if (body.getAll('media').some((file) => file.size > 40 * 1024 * 1024)) {
     return status($('#job-message'), 'ไฟล์แต่ละไฟล์ต้องไม่เกิน 40 MB', true);
@@ -283,6 +301,7 @@ $('#settings-form').addEventListener('submit', async (event) => {
   try {
     applySettings(await api('/api/settings', { method: 'POST', body }));
     if ($('#job-form').elements.provider) $('#job-form').elements.provider.value = state.settings.provider;
+    updateMode();
     status($('#settings-message'), 'บันทึกแล้ว');
   } catch (error) {
     status($('#settings-message'), error.message, true);
@@ -314,7 +333,7 @@ function setupProviders(providers) {
   const instructions = {
     codex: ['npm install -g @openai/codex', 'codex login', 'เลือกเข้าสู่ระบบด้วยบัญชี ChatGPT'],
     claude: ['ติดตั้ง Claude Code ตามคู่มือ', 'claude auth login', 'เข้าสู่ระบบบัญชี Claude ของคุณ'],
-    gemini: ['npm install -g @google/gemini-cli', 'gemini', 'บันทึก Gemini API Key ในหน้านี้ หรือเปิด Gemini CLI แล้วเลือก Sign in with Google'],
+    gemini: ['Gemini API Key', 'Gemini CLI (เสริม)', 'บันทึกคีย์ในหน้านี้เพื่อสร้างสตอรีบอร์ด ใช้ Gemini CLI หากต้องแนบไฟล์หรือให้ผู้ช่วยสร้างฉากเอง'],
   };
   const docs = {
     codex: 'https://learn.chatgpt.com/docs/cli',

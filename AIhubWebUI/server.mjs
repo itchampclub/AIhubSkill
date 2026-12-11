@@ -163,9 +163,10 @@ const server = createServer(async (req, res) => {
     } else if (req.method === 'GET' && pathname === '/api/tools') {
       json(res, 200, await checkTools(await readSettings()));
     } else if (req.method === 'POST' && pathname === '/api/providers/check') {
-      const { provider } = await jsonBody(req);
+      const { provider, route } = await jsonBody(req);
       if (typeof provider !== 'string' || !Object.hasOwn(providers, provider)) throw settingError('เลือกผู้ช่วย AI ที่ต้องการทดสอบ');
-      json(res, 200, await checkProvider(provider));
+      if (route !== undefined && route !== 'cli') throw settingError('วิธีทดสอบไม่ถูกต้อง');
+      json(res, 200, await checkProvider(provider, route));
     } else if (req.method === 'GET' && pathname === '/api/jobs') {
       json(res, 200, listJobs());
     } else if (req.method === 'POST' && pathname === '/api/jobs') {
@@ -193,7 +194,7 @@ const server = createServer(async (req, res) => {
         else json(res, 409, { error: 'งานนี้จบแล้ว' });
       } else if (action === 'log' && req.method === 'GET') {
         const logPath = join(jobsDir, job.id, 'log.txt');
-        const handle = await open(logPath, constants.O_RDONLY | constants.O_NOFOLLOW).catch(() => null);
+        const handle = await open(logPath, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK).catch(() => null);
         if (!handle) return json(res, 200, { log: '' });
         try {
           const stat = await handle.stat();

@@ -2,9 +2,10 @@ import { spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { cp, lstat, mkdir, readdir, readFile, realpath, writeFile } from 'node:fs/promises';
 import { basename, delimiter, dirname, isAbsolute, join } from 'node:path';
-import { byId, instruments, melodies, palettes, providers, skillsRoot } from './catalog.mjs';
+import { byId, instruments, melodies, palettes, providers, root, skillsRoot } from './catalog.mjs';
 import { executable, processEnv, pythonFor, readSettings, settingError, store, textField, writeJson } from './settings.mjs';
 import { geminiArgs, geminiEnv } from './providers.mjs';
+import { createStoryboard } from './gemini-storyboard.mjs';
 
 export const jobsDir = join(store, 'jobs');
 const ids = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/;
@@ -78,7 +79,19 @@ export function validateJob(body, files, config) {
     result.aspect = option(body.aspect, ['9:16', '16:9', '1:1'], '9:16', 'สัดส่วน');
     result.duration = number(body.duration, undefined, 5, 180, 'ความยาว');
     result.network = typeof body.network === 'boolean' ? body.network : Boolean(key && skill.narration);
-    tool(result.provider);
+    if (result.provider === 'gemini') {
+      const route = option(body.geminiRoute, ['auto', 'storyboard', 'cli'], 'auto', 'วิธีใช้ Gemini');
+      result.storyboard = route === 'storyboard' || (route === 'auto' && Boolean(key) && !files.length);
+      if (result.storyboard) {
+        if (files.length) throw settingError('งานที่แนบไฟล์ต้องเลือก Gemini CLI');
+        if (!key) throw settingError('ตั้ง Gemini API Key สำหรับสร้างสตอรีบอร์ด');
+        tool(pythonFor(config));
+        tool('pango-view');
+        tool('fc-match');
+        result.narration = typeof body.storyboardVoice === 'boolean' ? body.storyboardVoice : Boolean(skill.narration);
+      }
+    }
+    if (!result.storyboard) tool(result.provider);
   }
   if (runner === 'piano' || runner === 'orbit') {
     result.soundfont = config.soundfont || process.env.PIANO_SOUNDFONT || '';
@@ -274,7 +287,7 @@ async function agentRender(options, config, cwd, localSkill, run) {
   ], opts);
 }
 
-async function render(options, config, cwd, run, stage) {
+async function render(options, config, cwd, run, stage, signal) {
   const { skill, watermark, files } = options;
   const localSkill = join(skillsRoot, skill.id);
   const output = join(cwd, 'result.mp4');
@@ -317,6 +330,18 @@ async function render(options, config, cwd, run, stage) {
       '-map', '0:v:0', '-map', '1:a:0', '-af', 'loudnorm=I=-15:TP=-1.5:LRA=11',
       '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-shortest',
       '-movflags', '+faststart', output]);
+  } else if (options.storyboard) {
+    await stage('Gemini กำลังเขียนสตอรีบอร์ด');
+    const key = config.geminiKey || process.env.GEMINI_API_KEY;
+    if (!key) throw new Error('ตั้ง Gemini API Key สำหรับสร้างสตอรีบอร์ด');
+    const duration = Math.min(options.duration || 18, 90);
+    const story = await createStoryboard({ key, model: options.model || undefined, skill,
+      brief: options.prompt, seconds: duration, signal });
+    const data = join(cwd, 'storyboard.json');
+    await writeJson(data, { ...story, duration, aspect: options.aspect, watermark,
+      category: skill.category, narration: options.narration });
+    await stage(options.narration ? 'สร้างเสียง Gemini และจัดฉากตามเสียงจริง' : 'กำลังเรนเดอร์สตอรีบอร์ด');
+    await run(python, [join(root, 'render', 'storyboard.py'), '--storyboard', data, '--output', output]);
   } else {
     await stage(`กำลังทำงานกับ ${providers[options.provider]}`);
     await agentRender(options, config, cwd, localSkill, run);
@@ -345,15 +370,16 @@ async function next() {
     const config = await readSettings();
     secret = config.geminiKey || process.env.GEMINI_API_KEY;
     const cwd = join(jobsDir, job.id, 'work');
-    const voice = (options.skill.voiced && !options.silent) || (options.skill.runner === 'agent' && options.network);
+    const voice = (options.skill.voiced && !options.silent) || options.narration ||
+      (options.skill.runner === 'agent' && options.network && !options.storyboard);
     let env = processEnv(config, { voice, provider: options.provider });
-    if (options.provider === 'gemini') env = await geminiEnv(config, env);
+    if (options.provider === 'gemini' && !options.storyboard) env = await geminiEnv(config, env);
     env.AIHUB_PYTHON = executable(pythonFor(config)) || pythonFor(config);
     if (isAbsolute(env.AIHUB_PYTHON)) env.PATH = dirname(env.AIHUB_PYTHON) + delimiter + env.PATH;
     const stage = (message) => update(job, { status: 'running', message });
     const output = (chunk) => { log = (log + chunk).slice(-16000); };
     const run = (command, args, opts = {}) => runProcess(command, args, { cwd, env, signal: controller.signal, output, ...opts });
-    const path = await render(options, config, cwd, run, stage);
+    const path = await render(options, config, cwd, run, stage, controller.signal);
     const file = await videoFile(job.id).catch(() => { throw new Error('งานไม่สร้างไฟล์ result.mp4 ที่อ่านได้'); });
     const info = JSON.parse(await run('ffprobe', ['-v', 'error', '-show_entries',
       'format=duration,format_name:stream=codec_type,codec_name,width,height', '-of', 'json', path], { output: undefined, timeout: 10000 }));

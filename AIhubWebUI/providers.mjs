@@ -3,6 +3,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
 import { executable, processEnv, readSettings, store, writeJson } from './settings.mjs';
+import { geminiContent } from './gemini-storyboard.mjs';
 
 const execute = promisify(execFile);
 const marker = 'AIHUB_CONNECTION_OK';
@@ -29,12 +30,23 @@ export async function geminiEnv(config, env) {
 
 const running = new Map();
 
-async function probe(provider) {
+async function probe(provider, route) {
+  const config = await readSettings();
+  const key = config.geminiKey || process.env.GEMINI_API_KEY;
+  if (provider === 'gemini' && route !== 'cli' && key) {
+    try {
+      const reply = await geminiContent({ key, prompt });
+      return { status: reply.includes(marker) ? 'ready' : 'failed' };
+    } catch (error) {
+      if (error.status === 429) return { status: 'quota' };
+      if ([400, 401, 403].includes(error.status)) return { status: 'auth' };
+      return { status: error.name === 'TimeoutError' ? 'timeout' : 'failed' };
+    }
+  }
   const binary = executable(provider);
   if (!binary) return { status: 'missing' };
   const cwd = await mkdtemp(join(store, 'provider-check-'));
   try {
-    const config = await readSettings();
     let env = processEnv(config, { provider });
     let args;
     switch (provider) {
@@ -65,9 +77,10 @@ async function probe(provider) {
   }
 }
 
-export function checkProvider(provider) {
-  if (!running.has(provider)) {
-    running.set(provider, probe(provider).finally(() => running.delete(provider)));
+export function checkProvider(provider, route) {
+  const id = `${provider}:${route || 'auto'}`;
+  if (!running.has(id)) {
+    running.set(id, probe(provider, route).finally(() => running.delete(id)));
   }
-  return running.get(provider);
+  return running.get(id);
 }
