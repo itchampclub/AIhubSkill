@@ -84,7 +84,7 @@ def media_duration(path):
                                           "-of", "csv=p=0", str(path)], text=True).strip())
 
 
-def encode(path, frame, duration, audio=None):
+def encode(path, frame, duration, audio=None, *, comment=""):
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.suffix.lower() != ".mp4" or path.exists():
         raise ValueError("Choose a new .mp4 output path")
@@ -98,6 +98,8 @@ def encode(path, frame, duration, audio=None):
         args += ["-vf", "scale=out_color_matrix=bt709,format=yuv420p", "-c:v", "libx264",
                  "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
                  "-preset", "veryfast", "-crf", "17", "-movflags", "+faststart", str(output)]
+        if comment:
+            args[-1:-1] = ["-metadata", f"comment={comment}"]
         with subprocess.Popen(args, stdin=subprocess.PIPE) as process:
             try:
                 for i in range(count):

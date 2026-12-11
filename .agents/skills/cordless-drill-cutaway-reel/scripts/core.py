@@ -84,7 +84,7 @@ def paste_cursor(im, x, y):
     im.paste(sprite, (int(x),int(y)), sprite)
 
 
-def encode(output, frame, duration, track):
+def encode(output, frame, duration, track, *, comment=""):
     import os
     import tempfile
     if output.suffix.lower() != ".mp4" or output.exists():
@@ -104,6 +104,8 @@ def encode(output, frame, duration, track):
                 "-threads", "3", "-filter_threads", "1", "-c:v", "libx264", "-preset", "veryfast",
                 "-crf", "18", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
                 "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(mp4)]
+        if comment:
+            args[-1:-1] = ["-metadata", f"comment={comment}"]
         with subprocess.Popen(args, stdin=subprocess.PIPE) as process:
             try:
                 for index in range(count):

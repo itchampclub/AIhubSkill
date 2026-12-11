@@ -109,7 +109,7 @@ process.stdin.setEncoding('utf8').on('data', (chunk) => { prompt += chunk; }).on
   const getJob = async (id) => (await (await fetch(base + '/api/jobs')).json()).find((job) => job.id === id);
   await waitFor(async () => (await fetch(base)).ok);
   const catalog = await (await fetch(base + '/api/catalog')).json();
-  assert.equal(catalog.skills.length, 38);
+  assert.equal(catalog.skills.length, 39);
   assert.equal(catalog.skills.filter((skill) => skill.runner !== 'agent').length, 26);
   assert.equal((await post('/api/settings', {}, { Origin: 'https://elsewhere.invalid' })).status, 403);
   const wrongHost = await new Promise((resolve, reject) => {

@@ -106,3 +106,9 @@ Structure the topic into **4 tight visual acts** (`20–40s` total, ~2.2–2.6 w
 ## Creator Watermark
 
 Use the watermark the user specifies in the request, or their own `VIDEO_HANDLE` setting when available. Set `CONFIG.handle` to that value in the copied template. Leave the watermark blank if the user supplies no value or requests a video without a watermark. `@yourhandle` is an example placeholder.
+
+## ภาพถ่ายประกอบและการเล่าเสียง
+
+เปิดด้วยชื่อหัวข้อหรือคำถามที่พูดจริง เลือกภาพถ่ายอย่างน้อยหนึ่งภาพที่ช่วยให้เข้าใจตัววัตถุ ชิ้นส่วน สถานที่ หรือหลักฐานของตอนนั้น วางภาพให้ชัดในคลิปช่วงที่เสียงกำลังพูดถึงสิ่งนั้น ตรวจชื่อ รุ่น สถานที่ หรือยุคให้ตรงกับคำบรรยาย แล้วใส่ชื่อผู้ถ่าย สัญญาอนุญาต และบันทึกลิงก์ต้นทางรวมทั้งการครอป/ย่อในเครดิตข้างคลิป แยกป้ายภาพถ่ายและภาพจำลอง หากไม่มีภาพที่ตรงและใช้ได้ ให้แจ้งข้อจำกัดในรายงานส่งงาน
+
+กำกับเสียงพากย์ให้อยู่ในโทน **ชวนสงสัยก่อนเปิดกลไก ใช้จังหวะเว้นก่อนเฉลย และออกเสียงศัพท์เทคนิคชัดเจน** ใช้ Gemini 2.5 Flash TTS แบบเทกเดียว เสียงและคำกำกับเดียวทั้งคลิป ความเร็ว 1× แล้วใช้จุดเริ่มเสียงจริงกำหนดภาพ ตรวจว่าดนตรีกับเอฟเฟกต์ไม่บังคำพากย์

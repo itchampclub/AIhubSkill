@@ -6,6 +6,7 @@ import random
 
 from core import encode, mix
 from mode import MODE, SEEDED
+from photo_card import photo_credit
 from scenes import SCENES
 
 
@@ -22,7 +23,7 @@ def main():
         parser.error("เลขสุ่มต้องไม่ติดลบ")
     rng = random.Random(seed if SEEDED else 0)
     duration, frame, events, fill = SCENES[MODE](rng, args.handle)
-    encode(args.output, frame, duration, mix(duration, events, fill))
+    encode(args.output, frame, duration, mix(duration, events, fill), comment=photo_credit())
     print(f"เรนเดอร์เสร็จ {duration:g} วินาที")
 
 

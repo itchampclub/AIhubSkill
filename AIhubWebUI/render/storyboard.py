@@ -9,7 +9,7 @@ import subprocess
 import sys
 import tempfile
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageOps
 
 SKILL = Path(__file__).resolve().parents[2] / ".agents/skills/moka-pixel-cutaway-reel/scripts"
 sys.path.insert(0, str(SKILL))
@@ -82,18 +82,34 @@ def animated(draw, mid, radius, visual, t, accent, muted):
             draw.ellipse((px-size, py-size, px+size, py+size), fill=accent)
 
 
-def render(story, output, folder):
+def reference_photo(photo, job_dir):
+    if not isinstance(photo, dict) or photo.get("file") not in ("reference-photo.jpg", "reference-photo.png"):
+        return None
+    try:
+        with Image.open(job_dir / photo["file"]) as src:
+            if src.width * src.height > 32_000_000:
+                return None
+            image = ImageOps.exif_transpose(src).convert("RGB")
+            image.thumbnail((1200,1200), Image.Resampling.LANCZOS)
+            return image
+    except (OSError, ValueError, Image.DecompressionBombError):
+        return None
+
+
+def render(story, output, folder, job_dir):
     width, height = SIZES[story["aspect"]]
     scenes = story["scenes"]
     duration = story["duration"]
     audio = folder / "voice.wav" if story["narration"] else None
     if audio:
-        starts, _ = synthesize(audio, "moka", [scene["caption"] for scene in scenes])
+        starts, _ = synthesize(audio, "moka", [scene["caption"] for scene in scenes], tone=story.get("tone") or "story")
         duration = media_duration(audio)
     else:
         starts = [i * duration / len(scenes) for i in range(len(scenes))]
     background, accent, muted = THEMES.get(story["category"], THEMES["art"])
     titles_width = round(width * .81)
+    reference = reference_photo(story.get("photo"), job_dir)
+    still = None
     bases = []
     for i, scene in enumerate(scenes):
         frame = Image.new("RGB", (width, height), background)
@@ -110,20 +126,33 @@ def render(story, output, folder):
             draw.rounded_rectangle((left, height*.61, left+19, height*.61+7),
                                    radius=3, fill=accent if dot <= i else muted)
         bases.append(frame)
+        if i == 0 and reference:
+            still = frame.copy()
+            fitted = ImageOps.contain(reference, (round(width*.69), round(height*.36)), Image.Resampling.LANCZOS)
+            still.paste(fitted, ((width-fitted.width)//2, round(height*.37-fitted.height/2)))
+            credit = f'ภาพถ่าย: {story["photo"]["author"]} · {story["photo"]["license"]}'
+            place(still, credit, titles_width, 26, "#deebe9", height*.56, height*.043)
     cmd = ["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
            "-s", f"{width}x{height}", "-r", str(FPS), "-i", "pipe:0"]
     if audio:
         cmd += ["-i", str(audio), "-map", "0:v:0", "-map", "1:a:0", "-c:a", "aac", "-b:a", "160k"]
     cmd += ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "veryfast", "-movflags", "+faststart", str(output)]
+    if reference:
+        source = story["photo"]
+        cmd[-1:-1] = ["-metadata", f'comment=Photo: {source["title"]} — {source["author"]}. '
+                                   f'{source["license"]} {source["licenseUrl"]} {source["source"]} (resized).']
     encode_duration = math.ceil(duration * FPS)
     with subprocess.Popen(cmd, stdin=subprocess.PIPE) as ffmpeg:
         try:
             for index in range(encode_duration):
                 time = index / FPS
                 scene = max(0, bisect.bisect_right(starts, time) - 1)
-                frame = bases[scene].copy()
-                animated(ImageDraw.Draw(frame), (width/2, height*.39), min(width*.31, height*.18),
-                         scenes[scene]["visual"], time - starts[scene], accent, muted)
+                if still is not None and scene == 0 and time < min(4.5, max(2.5, starts[1] * .70)):
+                    frame = still
+                else:
+                    frame = bases[scene].copy()
+                    animated(ImageDraw.Draw(frame), (width/2, height*.39), min(width*.31, height*.18),
+                             scenes[scene]["visual"], time - starts[scene], accent, muted)
                 ffmpeg.stdin.write(frame.tobytes())
         finally:
             ffmpeg.stdin.close()
@@ -138,7 +167,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="aihub-storyboard-") as d:
-        render(json.loads(args.storyboard.read_text(encoding="utf-8")), args.output, Path(d))
+        render(json.loads(args.storyboard.read_text(encoding="utf-8")), args.output, Path(d), args.storyboard.parent)
 
 
 if __name__ == "__main__":

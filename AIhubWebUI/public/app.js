@@ -167,7 +167,7 @@ function choose(skill) {
   if (runner === 'agent') {
     advanced(target, field('ชื่อโมเดล', 'model', { maxLength: 100, placeholder: 'ใช้ค่าเริ่มต้นของผู้ช่วย AI' }));
     const route = select('geminiRoute', [
-      ['auto', 'เลือกอัตโนมัติ'], ['storyboard', 'สตอรีบอร์ดและแอนิเมชันในตัว'], ['cli', 'ใช้เทมเพลตผ่าน Gemini CLI'],
+      ['auto', 'เลือกอัตโนมัติ'], ...(skill.requiresAgent ? [] : [['storyboard', 'สตอรีบอร์ดและแอนิเมชันในตัว']]), ['cli', 'ใช้เทมเพลตผ่าน Gemini CLI'],
     ]);
     advanced(target, labeled('วิธีใช้ Gemini', route));
     route.addEventListener('change', updateMode);
@@ -200,7 +200,7 @@ function updateMode() {
     const custom = control.name !== 'watermark' || fields.watermarkMode.value === 'custom';
     const geminiOnly = ['geminiRoute', 'storyboardVoice'].includes(control.name);
     const forGemini = !geminiOnly || fields.provider?.value === 'gemini';
-    const forStoryboard = control.name !== 'storyboardVoice' || fields.geminiRoute.value !== 'cli';
+    const forStoryboard = control.name !== 'storyboardVoice' || (!state.selected?.requiresAgent && fields.geminiRoute.value !== 'cli');
     row.hidden = state.mode !== 'advanced' || !custom || !forGemini || !forStoryboard;
     control.disabled = row.hidden;
     if (control.name === 'watermark') control.required = !row.hidden;

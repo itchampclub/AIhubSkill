@@ -1,12 +1,12 @@
 # AIhubSkill
 
-38 สกิลสำหรับให้ AI ช่วยทำวิดีโอจากหัวข้อ รูปภาพ เสียง หรือ MIDI มีทั้งคลิปอธิบาย การ์ตูน แอนิเมชัน และเปียโน รองรับโจทย์ภาษาไทยและอังกฤษ
+39 สกิลสำหรับให้ AI ช่วยทำวิดีโอจากหัวข้อ รูปภาพ เสียง หรือ MIDI มีทั้งคลิปอธิบาย การ์ตูน แอนิเมชัน และเปียโน รองรับโจทย์ภาษาไทยและอังกฤษ
 
 **เริ่มจาก [คู่มือติดตั้ง](docs/install.md)** สำหรับ Codex, Claude Code, Claude.ai, Gemini CLI, Antigravity, Cursor, GitHub Copilot และ ChatGPT
 
 ## ใช้ผ่าน AIhubWebUI
 
-ติดตั้งเว็บบนเครื่องเพื่อเลือกสกิลทั้ง 38 ตัวจากหน้าจอเดียว มีโหมด Quick และ Advanced, หน้าทดสอบการเชื่อม Gemini, Claude Code และ ChatGPT ผ่าน Codex, คิวงาน และดาวน์โหลด MP4 [ติดตั้ง AIhubWebUI](AIhubWebUI/README.md)
+ติดตั้งเว็บบนเครื่องเพื่อเลือกสกิลทั้ง 39 ตัวจากหน้าจอเดียว มีโหมด Quick และ Advanced, หน้าทดสอบการเชื่อม Gemini, Claude Code และ ChatGPT ผ่าน Codex, คิวงาน และดาวน์โหลด MP4 [ติดตั้ง AIhubWebUI](AIhubWebUI/README.md)
 
 ## เลือกสกิลตามงาน
 

@@ -1,6 +1,5 @@
 """Generate and time one continuous Gemini 2.5 Flash TTS narration."""
 import base64
-import itertools
 import json
 import os
 import re
@@ -11,21 +10,26 @@ import wave
 
 MODEL = "gemini-2.5-flash-preview-tts"
 VOICE = "Kore"
-STYLE = (
-    "คุณเป็นผู้บรรยายภาษาไทยกลางเจ้าของภาษา เล่าเรื่องเทคโนโลยีด้วยโทนอบอุ่น "
-    "ออกเสียงชัด ใช้ความเร็วพูดธรรมชาติ โทนและระดับเสียงคงที่ "
-    "ให้อ่านเฉพาะข้อความใต้คำว่าบทพากย์ตามตัวอักษรครบทุกประโยค "
-    "หยุดเงียบประมาณหนึ่งวินาทีระหว่างแต่ละย่อหน้า ห้ามอ่านคำสั่งนี้\n\nบทพากย์\n"
-)
+STYLES = {
+    "moka": "Warm, unhurried, and inviting, like a morning coffee demonstration.",
+    "storage": "Curious, precise, and conversational, with clear technical comparisons.",
+    "technical": "Focused and curious, with gentle suspense and clear technical terms.",
+    "documentary": "Warm and reflective, like a short documentary told to a friend.",
+    "blueprint": "Calm and measured, with a clear progression between ideas.",
+    "workshop": "Practical and attentive, like an experienced workshop demonstrator.",
+    "investigative": "Quietly investigative, with crisp transitions and restrained emphasis.",
+    "story": "Warm and curious, with natural pauses and restrained emphasis.",
+}
+STYLE = "Read the Thai transcript verbatim as audio. {} Keep one steady native Central Thai voice, natural speaking speed, and a brief pause between paragraphs.\n\n"
 
 SCRIPTS = {
     "storage": [
-        "ถ้าข้อมูลอยู่ติดกัน ฮาร์ดดิสก์อ่านต่อเนื่องได้ เพราะหัวอ่านไม่ต้องย้ายตำแหน่งบ่อย",
+        "ฮาร์ดดิสก์กับเอสเอสดี อ่านไฟล์ต่างกันยังไง ถ้าข้อมูลอยู่ติดกัน ฮาร์ดดิสก์อ่านต่อเนื่องได้ เพราะหัวอ่านไม่ต้องย้ายตำแหน่งบ่อย",
         "ถ้าข้อมูลกระจาย หัวอ่านต้องเลื่อนไปอีกแทร็ก และรอให้จานหมุนมาถึงตำแหน่งที่ต้องการ",
         "เอส เอส ดี ไม่มีจานหมุนหรือหัวอ่านที่ต้องเคลื่อนที่ เวลาอ่านไฟล์ชิ้นเล็กแบบสุ่มจึงมักตอบสนองได้เร็วกว่า",
     ],
     "moka": [
-        "เมื่อหม้อโมก้าร้อนขึ้น ไอน้ำสะสมเหนือผิวน้ำในห้องล่าง แล้วเพิ่มแรงดันภายใน",
+        "กาแฟขึ้นมาได้ยังไง เมื่อหม้อโมก้าร้อนขึ้น ไอน้ำสะสมเหนือผิวน้ำในห้องล่าง แล้วเพิ่มแรงดันภายใน",
         "แรงดันดันน้ำร้อนขึ้นทางกรวย ผ่านผงกาแฟในตะกร้ากรอง",
         "น้ำกาแฟไหลออกจากปลายท่อตรงกลาง แล้วค่อยค่อยสะสมในห้องด้านบน",
     ],
@@ -47,36 +51,52 @@ def pause_bounds(path, paragraphs, duration):
     gaps = [(float(e) - float(d), float(e), float(d)) for e, d in re.findall(
         r"silence_end: ([\d.]+)\s+\|\s+silence_duration: ([\d.]+)", run.stderr
     )]
-    active_start = next((end for start, end, _ in gaps if start < .03), 0)
-    active_end = next((start for start, end, _ in reversed(gaps) if end > duration - .06), duration)
+    merged = []
+    for start, end, _ in gaps:
+        # Short noise spikes in a pause can split it into multiple detections.
+        if merged and start - merged[-1][1] < .035:
+            merged[-1] = (merged[-1][0], end)
+        else:
+            merged.append((start, end))
+    active_start = next((end for start, end in merged if start < .03), 0)
+    active_end = next((start for start, end in reversed(merged) if end > duration - .06), duration)
     if active_end - active_start < 4:
         raise RuntimeError("Gemini TTS returned insufficient speech")
-    if any(length > 3.0 and start > active_start and end < active_end for start, end, length in gaps):
-        raise RuntimeError("พบช่วงเงียบยาวผิดปกติกลางเสียงพากย์")
-    internal = [(end - .06, length) for start, end, length in gaps
+    internal = [(end - .06, end-start) for start, end in merged
                 if start > active_start + 1.2 and end < active_end - 1.2]
     total_chars = sum(map(len, paragraphs))
     expected = [active_start + (active_end-active_start) * sum(map(len, paragraphs[:i])) / total_chars
                 for i in range(1, len(paragraphs))]
-    valid = []
-    for group in itertools.combinations(internal, len(expected)):
-        times = [t for t, _ in group]
-        if (all(abs(t-e) < 2.6 for t, e in zip(times, expected))
-                and all(b-a > 1.15 for a, b in zip([active_start, *times], [*times, active_end]))):
-            score = sum(abs(t-e) * .35 - min(gap, 1.2) for (t,gap),e in zip(group,expected))
-            valid.append((score, times))
-    if not valid:
+    tolerance = max(2.6, (active_end-active_start) * .072)
+    required = {t for t, gap in internal if gap > 2.8}
+    paths = {active_start: (0, [])}
+    for pos in expected:
+        next_paths = {}
+        for t, gap in internal:
+            if abs(t-pos) >= tolerance:
+                continue
+            for previous, (score, cuts) in paths.items():
+                if t - previous <= 1.5 or any(previous < cut < t for cut in required):
+                    continue
+                candidate = (score + abs(t-pos)*.32-min(gap, 3), [*cuts, t])
+                if t not in next_paths or candidate[0] < next_paths[t][0]:
+                    next_paths[t] = candidate
+        paths = next_paths
+    finished = [result for t, result in paths.items()
+                if active_end-t > 1.5 and not any(cut > t for cut in required)]
+    if not finished:
         raise RuntimeError("Could not verify narration paragraph boundaries from the recorded pauses")
-    return active_start, active_end, min(valid)[1]
+    return active_start, active_end, min(finished)[1]
 
 
-def synthesize_take(destination, paragraphs):
+
+def synthesize_take(destination, paragraphs, tone):
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         raise RuntimeError("กรุณาตั้งค่า GEMINI_API_KEY สำหรับเสียงพากย์")
     endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
     request = Request(endpoint, data=json.dumps({
-        "contents": [{"parts": [{"text": STYLE + "\n\n".join(paragraphs)}]}],
+        "contents": [{"parts": [{"text": STYLE.format(STYLES[tone]) + "\n\n".join(paragraphs)}]}],
         "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {
             "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": VOICE}}
         }},
@@ -102,11 +122,11 @@ def synthesize_take(destination, paragraphs):
     return [0, *[round(t-lead, 3) for t in cuts]], paragraphs
 
 
-def synthesize(destination, kind, paragraphs=None):
+def synthesize(destination, kind, paragraphs=None, *, tone=None):
     paragraphs = speech_paragraphs(kind, paragraphs)
     for attempt in range(2):
         try:
-            return synthesize_take(destination, paragraphs)
+            return synthesize_take(destination, paragraphs, tone or kind)
         except (RuntimeError, StopIteration, KeyError, IndexError) as error:
             if "HTTP " in str(error) or "GEMINI_API_KEY" in str(error):
                 raise

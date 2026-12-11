@@ -3,6 +3,7 @@ import math
 from PIL import Image, ImageDraw
 import numpy as np
 
+from photo_card import reference_card
 from core import C,H,W,TAU,RATE,box,dot,footer,heading,point,text,tone,add
 
 
@@ -17,6 +18,7 @@ def machine(rng, handle, drill=False):
         detail = ("เม็ดเต็มรออยู่ในช่องเก็บ","แกนกลางพาฟันบดด้านในหมุน","ผงละเอียดลอดช่องแคบ","พร้อมโรยบนอาหาร")
         main = "เครื่องบดพริกไทย"
         bg, ink, accent = "#101f1c","#f6f0cd","#7be1be"
+    photo = reference_card(588, 613, ink, bg, accent) if drill is False else None
     dust = [(rng.random(),rng.random(),rng.random()) for _ in range(85)]
 
     def frame(t):
@@ -88,14 +90,25 @@ def machine(rng, handle, drill=False):
                     dot(d,x,y,1+s*1.9,("#eac87e" if s>.4 else "#a8784b"))
             if act in (1,2):
                 d.ellipse((270,662,447,797),outline=accent,width=4)
+        if photo is not None and t < 2.6:
+            im.paste(photo, (66, 322))
         for i in range(4):
             box(d,(210+i*78,300,265+i*78,309),accent if i<=act else "#536662",radius=4)
         footer(im,detail[act],handle,ink,accent,phase/4)
         return im
 
-    events = [(i*4,"chime",.20,0) for i in range(4)]
-    events += [(4+i*(.40 if drill else .55),"click",.11,(-1)**i*.24) for i in range(20)]
-    return 16,frame,events,None
+    events = [(i*4, "chime" if drill else 523.25, .13 if drill else .085, 0) for i in range(4)]
+    events += [(4+i*(.40 if drill else .55), "click", .09 if drill else .065, (-1)**i*.24)
+               for i in range(20)]
+
+    def atmosphere(track):
+        # Cool pulses for the motor and softer, woody harmonics for the hand grinder.
+        base = (82.41, 110, 123.47) if drill else (130.81, 164.81, 196)
+        for beat in range(12):
+            note = tone(base[beat % len(base)], .91, decay=3.2 if drill else 4.5, color=.12)
+            add(track, beat * 1.39, note, .045 if drill else .038, (-1)**beat*.16)
+
+    return 16,frame,events,atmosphere
 
 
 def cochlea(rng, handle):
