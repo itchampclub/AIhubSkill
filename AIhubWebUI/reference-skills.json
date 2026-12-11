@@ -1,0 +1,114 @@
+[
+  {
+    "id": "pepper-grinder-cutaway-reel",
+    "name": "เครื่องบดพริกไทยภาพตัดข้าง",
+    "seeded": false,
+    "runner": "thai",
+    "description": "แยกช่องเก็บเม็ด ฟันบดคู่ และเกล็ดพริกไทยในภาพตัดข้าง",
+    "category": "explainer"
+  },
+  {
+    "id": "cochlea-frequency-reel",
+    "name": "ได้ยินเสียงสูงแค่ไหน",
+    "seeded": false,
+    "runner": "thai",
+    "description": "แผนภาพคอเคลียและเสียงจริง 8–16 กิโลเฮิรตซ์ ปรับเสียงไว้เบา",
+    "category": "music"
+  },
+  {
+    "id": "hand-coordination-lanes-reel",
+    "name": "กำมือ–แบมือสองเลน",
+    "seeded": true,
+    "runner": "thai",
+    "description": "ทำท่าตามแถบที่วิ่งลงมาถึงเส้น มือซ้ายกับขวาแยกสี เล่นสามด่าน",
+    "category": "puzzle"
+  },
+  {
+    "id": "cordless-drill-cutaway-reel",
+    "name": "ข้างในสว่านไร้สาย",
+    "seeded": false,
+    "runner": "thai",
+    "description": "ภาพตัดข้างมอเตอร์ ชุดเฟือง คลัตช์ และหัวจับดอกสว่านสี่ช่วง",
+    "category": "explainer"
+  },
+  {
+    "id": "breath-along-lungs-reel",
+    "name": "หายใจตามปอดการ์ตูน",
+    "seeded": false,
+    "runner": "thai",
+    "description": "ติดตามภาพปอดและจังหวะเข้า พัก ออก พัก ช่วงละสามวินาที",
+    "category": "explainer"
+  },
+  {
+    "id": "five-round-number-hunt-reel",
+    "name": "หาเลขซ่อน 5 รอบ",
+    "seeded": true,
+    "runner": "thai",
+    "description": "สุ่มเลขและตำแหน่ง รอบละสิบวินาที พร้อมเฉลยรอบละสองวินาที",
+    "category": "puzzle"
+  },
+  {
+    "id": "reactor-decay-heat-sonification-reel",
+    "name": "แปลงกราฟความร้อนหลังดับเตาเป็นเสียง",
+    "seeded": false,
+    "runner": "thai",
+    "description": "กราฟจำลองบนจอซีอาร์ทีและเสียงดนตรีที่สร้างจากสมการ",
+    "category": "explainer"
+  },
+  {
+    "id": "eight-rhythm-switch-reel",
+    "name": "เปลี่ยนจังหวะ 8 แบบ",
+    "seeded": false,
+    "runner": "thai",
+    "description": "ฝึกตบมือหรือเคาะตามวงกลม แปดรูปแบบบนจังหวะหลักคงที่",
+    "category": "music"
+  },
+  {
+    "id": "spatial-grid-memory-reel",
+    "name": "เกมจำตำแหน่งช่องสี",
+    "seeded": true,
+    "runner": "thai",
+    "description": "จำช่องสี เลือกจากสามตาราง แล้วดูเฉลย สุ่มห้ารอบ",
+    "category": "puzzle"
+  },
+  {
+    "id": "layered-orbit-audio-reel",
+    "name": "วงโคจรเสียง 7 ชั้น",
+    "seeded": false,
+    "runner": "thai",
+    "description": "จุดวิ่งผ่านโน้ตบนวงแหวน เพิ่มชั้นเสียงทีละชั้นและแพนตามตำแหน่ง",
+    "category": "music"
+  },
+  {
+    "id": "hand-foot-six-challenge-reel",
+    "name": "หมุนเท้าแล้ววาดเลข 6",
+    "seeded": false,
+    "runner": "thai",
+    "description": "ภาพมุมมองผู้เล่นสำหรับลองประสานเท้าขวากับมือขวา",
+    "category": "puzzle"
+  },
+  {
+    "id": "civilian-fission-pixel-reel",
+    "name": "ฟิชชันในโรงไฟฟ้า",
+    "seeded": false,
+    "runner": "thai",
+    "description": "ภาพจำลองระดับอะตอม อธิบายการแตกตัวและการนำความร้อนไปใช้ในโรงไฟฟ้า",
+    "category": "explainer"
+  },
+  {
+    "id": "thai-afterimage-illusion-reel",
+    "name": "ภาพติดตา สีในภาพขาวดำ",
+    "seeded": false,
+    "runner": "thai",
+    "description": "มองจุดบนภาพสีแล้วสลับเป็นภาพเทาเพื่อสังเกตภาพติดตา",
+    "category": "puzzle"
+  },
+  {
+    "id": "drum-groove-building-reel",
+    "name": "ฝึกกลองชุดทีละชั้น",
+    "seeded": false,
+    "runner": "thai",
+    "description": "เล่นจังหวะต้นฉบับ 90 จังหวะต่อนาที เพิ่มกระเดื่อง สแนร์ และไฮแฮตตามลำดับ",
+    "category": "music"
+  }
+]

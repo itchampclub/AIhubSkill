@@ -1,8 +1,12 @@
 # AIhubSkill
 
-24 สกิลสำหรับให้ AI ช่วยทำวิดีโอจากหัวข้อ รูปภาพ เสียง หรือ MIDI มีทั้งคลิปอธิบาย การ์ตูน แอนิเมชัน และเปียโน รองรับโจทย์ภาษาไทยและอังกฤษ
+38 สกิลสำหรับให้ AI ช่วยทำวิดีโอจากหัวข้อ รูปภาพ เสียง หรือ MIDI มีทั้งคลิปอธิบาย การ์ตูน แอนิเมชัน และเปียโน รองรับโจทย์ภาษาไทยและอังกฤษ
 
 **เริ่มจาก [คู่มือติดตั้ง](docs/install.md)** สำหรับ Codex, Claude Code, Claude.ai, Gemini CLI, Antigravity, Cursor, GitHub Copilot และ ChatGPT
+
+## ใช้ผ่าน AIhubWebUI
+
+ติดตั้งเว็บบนเครื่องเพื่อเลือกสกิลทั้ง 38 ตัวจากหน้าจอเดียว มีโหมด Quick และ Advanced, หน้าตั้งค่า Gemini API Key และผู้ช่วย AI, คิวงาน และดาวน์โหลด MP4 [ติดตั้ง AIhubWebUI](AIhubWebUI/README.md)
 
 ## เลือกสกิลตามงาน
 
@@ -17,6 +21,12 @@
 | คลิปอธิบายกลไกพร้อมเสียงพากย์ไทย | [ฮาร์ดดิสก์กับเอสเอสดี](.agents/skills/storage-read-comparison-reel), [หม้อโมก้าภาพพิกเซล](.agents/skills/moka-pixel-cutaway-reel) |
 | ทดสอบหูฟัง | [กลองรอบศีรษะ 9 ตำแหน่ง](.agents/skills/spatial-drum-challenge-reel) |
 | เปียโนและภาพตามจังหวะโน้ต | [Orbit Melody](.agents/skills/orbit-melody-reel), [Piano Aurora Highway](.agents/skills/piano-aurora-highway-reel), [Piano Neon Pedal](.agents/skills/piano-neon-ped-reel), [Piano Sheet Virtuoso](.agents/skills/piano-sheet-virtuoso-reel) |
+
+สกิลภาษาไทยเพิ่มเติม 14 ตัว
+
+- **เกมและแบบฝึก** [กำมือ–แบมือสองเลน](.agents/skills/hand-coordination-lanes-reel), [หมุนเท้าแล้ววาดเลข 6](.agents/skills/hand-foot-six-challenge-reel), [หาเลขซ่อน 5 รอบ](.agents/skills/five-round-number-hunt-reel), [เกมจำตำแหน่งช่องสี](.agents/skills/spatial-grid-memory-reel), [ภาพติดตา](.agents/skills/thai-afterimage-illusion-reel)
+- **กลไกและวิทยาศาสตร์** [เครื่องบดพริกไทย](.agents/skills/pepper-grinder-cutaway-reel), [สว่านไร้สาย](.agents/skills/cordless-drill-cutaway-reel), [หายใจตามปอดการ์ตูน](.agents/skills/breath-along-lungs-reel), [ฟิชชันในโรงไฟฟ้า](.agents/skills/civilian-fission-pixel-reel)
+- **เสียงและจังหวะ** [คอเคลียและเสียงสูง](.agents/skills/cochlea-frequency-reel), [แปลงกราฟความร้อนเป็นเสียง](.agents/skills/reactor-decay-heat-sonification-reel), [เปลี่ยนจังหวะ 8 แบบ](.agents/skills/eight-rhythm-switch-reel), [วงโคจรเสียง 7 ชั้น](.agents/skills/layered-orbit-audio-reel), [ฝึกกลองชุดทีละชั้น](.agents/skills/drum-groove-building-reel)
 
 ## ลองสั่งงาน
 

@@ -15,6 +15,8 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+from thai_text import thai_bitmap
+
 PALETTES = {
     'lavender': np.array([
         [246, 232, 250],
@@ -228,12 +230,17 @@ def render_watermark_overlay(width: int, height: int, handle: str = ''):
                 pass
     if font is None:
         font = ImageFont.load_default()
-    bbox = draw.textbbox((0, 0), handle, font=font)
-    tw = bbox[2] - bbox[0]
-    th = bbox[3] - bbox[1]
-    x = width - tw - 42
-    y = height - th - 38
-    draw.text((x, y), handle, font=font, fill=(235, 224, 245, 145))
+    if handle:
+        bitmap = thai_bitmap(handle, 28 if height >= 1200 else 24, "#ebe0f5", 145, width - 84)
+        if bitmap is not None:
+            img.alpha_composite(bitmap, (width - bitmap.width - 42, height - bitmap.height - 38))
+        else:
+            bbox = draw.textbbox((0, 0), handle, font=font)
+            text_width = bbox[2] - bbox[0]
+            text_height = bbox[3] - bbox[1]
+            draw.text((width - text_width - 42, height - text_height - 38), handle,
+                      font=font, fill=(235, 224, 245, 145))
+
     arr = np.array(img, dtype=np.float32)
     return arr[:, :, :3], arr[:, :, 3:4] / 255.0
 

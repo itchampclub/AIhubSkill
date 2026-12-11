@@ -16,6 +16,8 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+from thai_text import thai_bitmap
+
 ASSETS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets")
 SF2_PATH = os.environ.get("PIANO_SOUNDFONT", "")
 MELODY_LIB_PATH = os.path.join(ASSETS_DIR, "demo-melodies.json")
@@ -216,14 +218,22 @@ def make_static_overlay(width: int, height: int, title: str, handle: str = ''):
 
     # Centered clean title above the orbital wheel (reference position)
     if title:
-        bbox = draw.textbbox((0, 0), title, font=font_title)
-        tw = bbox[2] - bbox[0]
-        draw.text(((width - tw) // 2, 235), title, font=font_title, fill=(248, 240, 246, 245))
+        bitmap = thai_bitmap(title, 56, "#f8f0f6", 245, width - 80)
+        if bitmap is not None:
+            img.alpha_composite(bitmap, ((width - bitmap.width) // 2, 235))
+        else:
+            bbox = draw.textbbox((0, 0), title, font=font_title)
+            title_width = bbox[2] - bbox[0]
+            draw.text(((width - title_width) // 2, 235), title, font=font_title, fill=(248, 240, 246, 245))
 
-    # Optional creator credit right under the orbital wheel
-    bbox_w = draw.textbbox((0, 0), handle, font=font_wm)
-    ww = bbox_w[2] - bbox_w[0]
-    draw.text(((width - ww) // 2, 1495), handle, font=font_wm, fill=(224, 198, 214, 165))
+    if handle:
+        bitmap = thai_bitmap(handle, 28, "#e0c6d6", 165, width - 80)
+        if bitmap is not None:
+            img.alpha_composite(bitmap, ((width - bitmap.width) // 2, 1495))
+        else:
+            bbox = draw.textbbox((0, 0), handle, font=font_wm)
+            handle_width = bbox[2] - bbox[0]
+            draw.text(((width - handle_width) // 2, 1495), handle, font=font_wm, fill=(224, 198, 214, 165))
 
     arr = np.array(img, dtype=np.float32)
     return arr[:, :, :3], arr[:, :, 3:4] / 255.0

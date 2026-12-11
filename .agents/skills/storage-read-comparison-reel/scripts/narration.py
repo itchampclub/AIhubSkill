@@ -37,9 +37,12 @@ def speech_paragraphs(kind, paragraphs):
 
 
 def pause_bounds(path, paragraphs, duration):
-    # Real acoustic gaps, scored against the rough relative lengths of paragraphs.
+    max_take = max(30, sum(map(len, paragraphs)) * .17 + 7)
+    if not 4 <= duration <= max_take:
+        raise RuntimeError("ความยาวเสียงพากย์ผิดปกติ")
+    # Score pauses against the rough relative lengths of paragraphs, then cut at recorded pauses.
     run = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-af",
-                          "silencedetect=n=-37dB:d=0.26", "-f", "null", "-"],
+                          "silencedetect=n=-37dB:d=0.18", "-f", "null", "-"],
                          text=True, capture_output=True, check=True)
     gaps = [(float(e) - float(d), float(e), float(d)) for e, d in re.findall(
         r"silence_end: ([\d.]+)\s+\|\s+silence_duration: ([\d.]+)", run.stderr
@@ -48,6 +51,8 @@ def pause_bounds(path, paragraphs, duration):
     active_end = next((start for start, end, _ in reversed(gaps) if end > duration - .06), duration)
     if active_end - active_start < 4:
         raise RuntimeError("Gemini TTS returned insufficient speech")
+    if any(length > 3.0 and start > active_start and end < active_end for start, end, length in gaps):
+        raise RuntimeError("พบช่วงเงียบยาวผิดปกติกลางเสียงพากย์")
     internal = [(end - .06, length) for start, end, length in gaps
                 if start > active_start + 1.2 and end < active_end - 1.2]
     total_chars = sum(map(len, paragraphs))
@@ -56,7 +61,7 @@ def pause_bounds(path, paragraphs, duration):
     valid = []
     for group in itertools.combinations(internal, len(expected)):
         times = [t for t, _ in group]
-        if (all(abs(t-e) < 2 for t, e in zip(times, expected))
+        if (all(abs(t-e) < 2.6 for t, e in zip(times, expected))
                 and all(b-a > 1.15 for a, b in zip([active_start, *times], [*times, active_end]))):
             score = sum(abs(t-e) * .35 - min(gap, 1.2) for (t,gap),e in zip(group,expected))
             valid.append((score, times))
@@ -65,8 +70,7 @@ def pause_bounds(path, paragraphs, duration):
     return active_start, active_end, min(valid)[1]
 
 
-def synthesize(destination, kind, paragraphs=None):
-    paragraphs = speech_paragraphs(kind, paragraphs)
+def synthesize_take(destination, paragraphs):
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         raise RuntimeError("กรุณาตั้งค่า GEMINI_API_KEY สำหรับเสียงพากย์")
@@ -96,3 +100,15 @@ def synthesize(destination, kind, paragraphs=None):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(lead), "-to", str(tail),
                     "-i", str(raw), "-ar", "48000", str(destination)], check=True)
     return [0, *[round(t-lead, 3) for t in cuts]], paragraphs
+
+
+def synthesize(destination, kind, paragraphs=None):
+    paragraphs = speech_paragraphs(kind, paragraphs)
+    for attempt in range(2):
+        try:
+            return synthesize_take(destination, paragraphs)
+        except (RuntimeError, StopIteration, KeyError, IndexError) as error:
+            if "HTTP " in str(error) or "GEMINI_API_KEY" in str(error):
+                raise
+            if attempt == 1:
+                raise RuntimeError(f"ตรวจเสียงพากย์ไม่ผ่านหลังลองทั้งบทสองครั้ง: {error}") from None

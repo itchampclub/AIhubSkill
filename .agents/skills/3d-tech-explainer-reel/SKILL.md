@@ -15,7 +15,7 @@ End-to-end autonomous pipeline that turns a short tech, hardware, or science top
 - **Top-Zone Kinetic Captions (top 10%–24%):** Short 3–6 word phrases synced to narration; inactive words stay muted grey (`#75706a`), active words blur-reveal into crisp white (`#f6f4f0`), and key technical terms highlight in **engineering gold** (`#f5c842`).
 - **Center 3D Cutaway Stage (Three.js WebGL):** Deterministic `hf-seek` multi-act 3D scene with metallic copper/gold/slate/PCB PBR materials, animated cutaway cross-sections, and glowing **emerald-cyan (`#4df2b8`)** particle fields visualizing invisible physics (sound waves, electrons, ions, photons, airflow, or RF fields).
 - **Technical HUD Overlays:** Hairline leader lines (`1px`) with tracked uppercase labels (`CAPACITOR`, `MEMBRANE`, `ANODE`), clean physics equations (`C = ε₀A / g`), micro-footnotes (`Not to scale`), and live glowing emerald oscilloscope/waveform graphs.
-- **Audio:** Clear narration voiceover (Gemini TTS, Kokoro TTS, or local TTS) ducked over a subtle dark-minimal tech pulse soundtrack (`scripts/generate_tech_bgm.py`), normalized to `-15 LUFS`.
+- **Audio:** Clear narration voiceover (Gemini 2.5 Flash TTS) ducked over a subtle dark-minimal tech pulse soundtrack (`scripts/generate_tech_bgm.py`), normalized to `-15 LUFS`.
 
 ## Prerequisites
 

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#122620">
+  <title>AIhubWebUI · สตูดิโอวิดีโอ</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="frame topbar">
+      <a class="wordmark" href="/" aria-label="AIhubWebUI"><span class="brand-mark" aria-hidden="true">▷</span> AIhub<span>WebUI</span></a>
+      <nav aria-label="เมนูหลัก">
+        <button type="button" data-page="studio" aria-current="page">สร้างคลิป</button>
+        <button type="button" data-page="history">คิวงาน <span id="job-count" hidden></span></button>
+        <button type="button" data-page="settings">ตั้งค่า</button>
+      </nav>
+    </div>
+    <div class="frame hero">
+      <div>
+        <p class="eyebrow">สตูดิโอวิดีโอบนเครื่อง</p>
+        <h1>สร้างคลิปด้วยสกิล</h1>
+        <p>เลือกสกิล แล้วสร้างวิดีโอจากเทมเพลตหรือให้ AI ทำตามโจทย์</p>
+      </div>
+      <a href="#catalog" class="hero-link">ดูสกิลทั้งหมด <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+
+  <main class="frame">
+    <p id="notice" class="notice" role="status" hidden></p>
+
+    <section id="studio" class="studio">
+      <div id="catalog" class="catalog">
+        <div class="section-title">
+          <div><h2>คลังสกิล</h2><p id="skill-count"></p></div>
+          <label class="search"><span class="sr-only">ค้นหาสกิล</span><input id="search" type="search" placeholder="ค้นหาสกิล…"></label>
+        </div>
+        <div id="filters" class="filters" aria-label="หมวดสกิล"></div>
+        <div id="cards" class="cards"></div>
+        <p id="empty" class="empty" hidden>ไม่พบสกิลที่ตรงกับคำค้น</p>
+      </div>
+
+      <aside class="composer">
+        <form id="job-form" class="panel">
+          <p class="eyebrow">สร้างคลิป</p>
+          <h2 id="chosen">เลือกสกิล</h2>
+          <p id="chosen-description" class="description"></p>
+          <div class="segments" aria-label="โหมดการสร้าง">
+            <button type="button" data-mode="quick" aria-pressed="true">Quick <small>ใช้งานด่วน</small></button>
+            <button type="button" data-mode="advanced" aria-pressed="false">Advanced <small>ตั้งค่าเพิ่ม</small></button>
+          </div>
+          <div id="job-fields"></div>
+          <p id="setup-hint" class="hint" hidden></p>
+          <button id="render" class="primary" type="submit" disabled>สร้างคลิป <span aria-hidden="true">→</span></button>
+          <p id="job-message" class="form-message" aria-live="polite"></p>
+        </form>
+      </aside>
+    </section>
+
+    <section id="history" hidden>
+      <div class="section-title"><div><h2>คิวงาน</h2><p>ดูสถานะ เปิดวิดีโอ หรือดาวน์โหลดคลิปที่เสร็จแล้ว</p></div>
+        <button id="refresh-jobs" class="secondary" type="button">รีเฟรช</button>
+      </div>
+      <div id="jobs" class="jobs"></div>
+      <p id="empty-jobs" class="empty" hidden>ยังไม่มีงานสร้างคลิป</p>
+    </section>
+
+    <section id="settings" hidden>
+      <div class="section-title"><div><h2>ตั้งค่า</h2><p>ตั้งค่าบัญชี เครื่องมือ และค่าเริ่มต้นสำหรับเครื่องนี้</p></div></div>
+      <div class="settings-layout">
+        <form id="settings-form" class="panel settings-form">
+          <h3>บริการและการเรนเดอร์</h3>
+          <label>Gemini API Key<input type="password" id="gemini-key" name="geminiKey" autocomplete="off" spellcheck="false" placeholder="กรอกคีย์เพื่อเปิดใช้เสียงพากย์"></label>
+          <p id="key-state" class="hint"></p>
+          <label id="remove-key-row" class="check" hidden><input type="checkbox" id="remove-key"> ลบคีย์ที่บันทึกในเว็บ</label>
+          <label>ผู้ช่วย AI เริ่มต้น<select name="provider" id="default-provider"></select></label>
+          <p class="hint">Codex และ Claude Code ใช้บัญชีหรือการตั้งค่าที่มีในเครื่อง</p>
+          <label>ลายน้ำเริ่มต้น<input name="watermark" maxlength="80" placeholder="@ชื่อช่องของคุณ"></label>
+          <label>ฟอนต์สำหรับเทมเพลตไทย<input name="thaiFont" maxlength="120" placeholder="Noto Sans Thai หรือ Thonburi"></label>
+          <label>ไฟล์เสียงเปียโน (.sf2)<input name="soundfont" placeholder="/path/to/piano.sf2"></label>
+          <label>พาธ Python<input name="python" placeholder="ใช้ Python จาก npm run setup"></label>
+          <button class="primary" type="submit">บันทึกการตั้งค่า</button>
+          <p id="settings-message" class="form-message" aria-live="polite"></p>
+        </form>
+        <div class="panel diagnostics">
+          <h3>เครื่องมือในเครื่อง</h3>
+          <p>เช็กก่อนเรนเดอร์ โหมดที่ใช้ AI ต้องเข้าสู่ระบบใน Terminal ด้วย</p>
+          <button id="check-tools" class="secondary" type="button">ตรวจการติดตั้ง</button>
+          <ul id="tool-results" aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="frame footer"><span>AIhubWebUI</span><span>ไฟล์งานอยู่ในเครื่องของคุณ</span></footer>
+</body>
+</html>
