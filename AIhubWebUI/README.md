@@ -41,7 +41,7 @@ npm start
 | ละอองดาว | แนบ PNG, JPG หรือ WebP |
 | วงโคจรทำนองเปียโน | เลือกทำนองตัวอย่างหรือแนบ MIDI และตั้งค่า SoundFont |
 | เปียโนแป้นนีออน เปียโนทางช้างเผือก หรือเปียโนพร้อมโน้ตเพลง | แนบ MIDI ตั้งค่า SoundFont และติดตั้ง HyperFrames |
-| สกิลที่มีป้าย **ใช้ผู้ช่วย AI** | พิมพ์โจทย์ ตั้ง Codex หรือ Claude Code และเข้าสู่ระบบผ่าน Terminal ติดตั้งเครื่องมือที่สกิลเลือกใช้ เช่น HyperFrames |
+| สกิลที่มีป้าย **ใช้ผู้ช่วย AI** | พิมพ์โจทย์ เลือก ChatGPT (Codex), Claude Code หรือ Gemini และติดตั้งเครื่องมือที่สกิลใช้ เช่น HyperFrames |
 
 - **Quick** เลือกสกิล กรอกเฉพาะโจทย์หรือแนบไฟล์ตามที่ขึ้น แล้วกด **สร้างคลิป**
 - **Advanced** แสดงตัวเลือกที่สกิลใช้จริง เช่น Seed สำหรับสุ่มซ้ำ ชุดสีของละอองดาว ช่วงเวลาใน MIDI, AI และโมเดล หรือปิดลายน้ำเฉพาะคลิป
@@ -49,8 +49,21 @@ npm start
 
 ## ตั้งค่า
 
+### เชื่อมผู้ช่วย AI ครั้งแรก
+
+ติดตั้งเฉพาะผู้ช่วยที่ต้องการบนเครื่องที่รันเว็บ จากนั้นไปที่ **ตั้งค่า → เชื่อมผู้ช่วย AI** แล้วกด **ทดสอบการเชื่อมต่อ** เพื่อส่งข้อความทดสอบสั้น ๆ เมื่อเชื่อมได้แล้ว เลือกผู้ช่วยใน Quick หรือเลือกโมเดลเพิ่มเติมใน Advanced
+
+| ผู้ช่วย | ตั้งค่าบนเครื่องที่รันเว็บ |
+| --- | --- |
+| ChatGPT (Codex) | รัน `npm install -g @openai/codex` และ `codex login` แล้วเข้าสู่ระบบด้วยบัญชี ChatGPT [คู่มือ Codex CLI](https://learn.chatgpt.com/docs/cli) |
+| Claude Code | ติดตั้งตามคู่มือแล้วรัน `claude auth login` [คู่มือ Claude Code](https://code.claude.com/docs/en/overview) |
+| Gemini | รัน `npm install -g @google/gemini-cli` จากนั้นบันทึก Gemini API Key ในหน้าตั้งค่า หรือเปิด `gemini` แล้วเลือกเข้าสู่ระบบด้วย Google [คู่มือ Gemini CLI](https://geminicli.com/docs/get-started/authentication/) |
+
+งาน AI ใช้โควตาของบัญชีหรือคีย์ที่เลือก โจทย์และไฟล์ที่ผู้ช่วยอ่านอาจถูกส่งไปยังบริการนั้น สำหรับ Gemini บน Linux/WSL2 ให้ตั้งค่า sandbox ของ CLI พร้อมเครื่องมือเรนเดอร์ที่สกิลต้องใช้ [คู่มือ Sandbox ของ Gemini CLI](https://geminicli.com/docs/cli/sandbox/)
+
+บน Mac ชิป Apple Silicon ให้เปิดเวอร์ชัน Node.js แบบ arm64 เพื่อให้ Gemini CLI เริ่ม sandbox ได้ ตรวจด้วย `node -p process.arch` ก่อนเปิดเว็บ
+
 - **เสียง Gemini** สร้างคีย์ใน [Google AI Studio](https://aistudio.google.com/apikey) แล้วกรอกในหน้าตั้งค่า หรือส่ง `GEMINI_API_KEY` ผ่านสภาพแวดล้อมตอนเปิดเว็บ ระบบใช้ `gemini-2.5-flash-preview-tts` และจัดเวลาฉากตามเสียงพากย์จริง
-- **Codex และ Claude Code** ติดตั้ง CLI รุ่นปัจจุบันแล้วใช้ `codex login` หรือ `claude auth login` ตามตัวที่เลือก เว็บใช้การเข้าสู่ระบบของ CLI และเปิดให้เลือกโมเดลเฉพาะงานได้ งาน AI จะใช้โควตาบัญชี และโจทย์กับไฟล์ที่ผู้ช่วยอ่านอาจถูกส่งไปยังบริการที่เลือก เช็กการล็อกอินก่อนเริ่มงานยาว [คู่มือ Codex CLI](https://learn.chatgpt.com/docs/cli) · [คู่มือ Claude Code](https://code.claude.com/docs/en/overview)
 - **Claude Code บน Linux/WSL2** ต้องให้ sandbox ของ Claude ทำงานได้ ติดตั้ง `bubblewrap` และ `socat` ตามคู่มือของ Claude ส่วนงานที่ต้องเข้าถึงเว็บไซต์ภายนอกให้ตรวจตัวเลือกเครือข่ายและสิทธิ์ของ CLI ด้วย [คู่มือ Sandbox ของ Claude Code](https://code.claude.com/docs/en/sandboxing)
 - **เปียโน** ติดตั้ง FluidSynth (`brew install fluid-synth` หรือ `sudo apt install fluidsynth`) แล้วตั้งพาธเต็มของ [Salamander Grand Piano SoundFont](https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html) ที่แตกเป็นไฟล์ `.sf2` ในหน้าตั้งค่า หรือส่ง `PIANO_SOUNDFONT` ผ่านสภาพแวดล้อม ตัวไฟล์เสียงเปียโนแจกแยกจาก repo
 - **HyperFrames** สำหรับสกิลเปียโนสามตัวและสกิล AI ที่ใช้เทมเพลต HTML ให้ติดตั้งด้วย `npm install -g hyperframes` แล้วรัน `hyperframes doctor` หากยังไม่มีเบราว์เซอร์สำหรับเรนเดอร์ให้รัน `hyperframes browser ensure` [HyperFrames](https://github.com/heygen-com/hyperframes)

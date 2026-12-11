@@ -7,6 +7,7 @@ import Busboy from 'busboy';
 import { instruments, melodies, palettes, providers, root, skills } from './catalog.mjs';
 import { cancelJob, enqueue, getJob, initializeJobs, jobsDir, listJobs, newJobId, shutdownJobs, validateJob, videoFile } from './jobs.mjs';
 import { checkTools, publicSettings, readSettings, saveSettings, settingError } from './settings.mjs';
+import { checkProvider } from './providers.mjs';
 
 const port = Number(process.env.PORT || 8787);
 if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('PORT ต้องอยู่ระหว่าง 1–65535');
@@ -161,6 +162,10 @@ const server = createServer(async (req, res) => {
       json(res, 200, await saveSettings(await jsonBody(req)));
     } else if (req.method === 'GET' && pathname === '/api/tools') {
       json(res, 200, await checkTools(await readSettings()));
+    } else if (req.method === 'POST' && pathname === '/api/providers/check') {
+      const { provider } = await jsonBody(req);
+      if (typeof provider !== 'string' || !Object.hasOwn(providers, provider)) throw settingError('เลือกผู้ช่วย AI ที่ต้องการทดสอบ');
+      json(res, 200, await checkProvider(provider));
     } else if (req.method === 'GET' && pathname === '/api/jobs') {
       json(res, 200, listJobs());
     } else if (req.method === 'POST' && pathname === '/api/jobs') {

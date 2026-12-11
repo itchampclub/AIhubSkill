@@ -4,6 +4,7 @@ import { cp, lstat, mkdir, readdir, readFile, realpath, writeFile } from 'node:f
 import { basename, delimiter, dirname, isAbsolute, join } from 'node:path';
 import { byId, instruments, melodies, palettes, providers, skillsRoot } from './catalog.mjs';
 import { executable, processEnv, pythonFor, readSettings, settingError, store, textField, writeJson } from './settings.mjs';
+import { geminiArgs, geminiEnv } from './providers.mjs';
 
 export const jobsDir = join(store, 'jobs');
 const ids = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/;
@@ -233,6 +234,7 @@ async function agentRender(options, config, cwd, localSkill, run) {
     'Use Thai text and Thai-capable typography by default. Draw the requested watermark literally; leave the watermark empty when the value is empty. Do not display raw timestamps.',
     'For voiceover, use only gemini-2.5-flash-preview-tts. Synthesize one continuous take at natural 1.0× with one voice and style (one voice per character in a skit). Use default temperature. Measure the real audio and fit the visuals to it.',
     hasVoiceKey ? 'The Gemini key is available as GEMINI_API_KEY. Never print it or write it to a file.' : 'There is no Gemini key in this job. If narration is necessary, report that requirement without substituting a different voice engine.',
+    options.network ? 'Use network resources only if needed for this brief.' : 'Use local resources and do not fetch external files for this brief.',
     'Use the installed Python and other local tools. Check the finished output with ffprobe and report any unresolved issue.',
     JSON.stringify(jobInput, null, 2),
   ].join('\n');
@@ -241,6 +243,12 @@ async function agentRender(options, config, cwd, localSkill, run) {
   });
   const opts = { input: instructions, timeout: 900000 };
   const modelArgs = model ? ['--model', model] : [];
+  if (provider === 'gemini') {
+    return run('gemini', [
+      ...geminiArgs, '--approval-mode', 'auto_edit', '--allowed-tools', 'run_shell_command',
+      ...modelArgs, '--prompt', 'Follow the video production brief supplied on stdin.',
+    ], opts);
+  }
   if (provider === 'codex') {
     const args = [
       '--ask-for-approval', 'never', 'exec', '--ephemeral', '--ignore-user-config',
@@ -338,7 +346,8 @@ async function next() {
     secret = config.geminiKey || process.env.GEMINI_API_KEY;
     const cwd = join(jobsDir, job.id, 'work');
     const voice = (options.skill.voiced && !options.silent) || (options.skill.runner === 'agent' && options.network);
-    const env = processEnv(config, { voice, provider: options.provider });
+    let env = processEnv(config, { voice, provider: options.provider });
+    if (options.provider === 'gemini') env = await geminiEnv(config, env);
     env.AIHUB_PYTHON = executable(pythonFor(config)) || pythonFor(config);
     if (isAbsolute(env.AIHUB_PYTHON)) env.PATH = dirname(env.AIHUB_PYTHON) + delimiter + env.PATH;
     const stage = (message) => update(job, { status: 'running', message });

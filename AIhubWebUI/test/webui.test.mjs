@@ -66,10 +66,14 @@ if (args.includes('--seed') && args[args.indexOf('--seed') + 1] === '99') {
   fs.writeFileSync(file, Buffer.alloc(2048, 65));
 }
 `);
-  for (const [provider, flag] of [['codex', 'workspace-write'], ['claude', 'acceptEdits']]) {
+  for (const [provider, flag] of [['codex', 'workspace-write'], ['claude', 'acceptEdits'], ['gemini', 'auto_edit']]) {
     await writeFile(join(bin, provider), shell + `exec ${node} "$0.cjs" "$@"\n`, { mode: 0o700 });
     await writeFile(join(bin, provider + '.cjs'), data + `
 let prompt = '';
+if (process.argv.some((arg) => arg.includes('AIHUB_CONNECTION_OK'))) {
+  console.log('AIHUB_CONNECTION_OK');
+  process.exit(0);
+}
 process.stdin.setEncoding('utf8').on('data', (chunk) => { prompt += chunk; }).on('end', () => {
   if (!process.argv.includes('${flag}') || prompt.includes('${fakeKey}') ||
       !prompt.includes('result.mp4') || !fs.existsSync('skill/SKILL.md')) process.exit(9);
@@ -134,7 +138,10 @@ process.stdin.setEncoding('utf8').on('data', (chunk) => { prompt += chunk; }).on
   assert.equal(media.status, 206);
   assert.equal(media.headers.get('content-range'), 'bytes 0-31/2048');
   assert.equal((await media.arrayBuffer()).byteLength, 32);
-  for (const provider of ['codex', 'claude']) {
+  for (const provider of ['codex', 'claude', 'gemini']) {
+    const check = await post('/api/providers/check', { provider });
+    assert.equal(check.status, 200);
+    assert.deepEqual(await check.json(), { status: 'ready' });
     const [code, aiJob] = await queue({ skill: 'ascii-code-art-reel', prompt: 'แอนิเมชันตัวอย่าง', provider });
     assert.equal(code, 202);
     await waitFor(async () => (await getJob(aiJob.id)).status === 'done');

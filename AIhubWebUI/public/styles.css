@@ -116,6 +116,9 @@ input[type="file"] { font-size: .86rem; }
 .settings-form .hint { margin-top: -8px; }
 .diagnostics p { margin-bottom: 10px; color: var(--body); }
 .diagnostics ul { padding-left: 18px; overflow-wrap: anywhere; }
+.setup-panels { display: grid; gap: 14px; min-width: 0; }
+.provider-setup { border-top: 1px solid var(--line); padding: 10px 0 4px; margin-top: 10px; overflow-wrap: anywhere; }
+.provider-setup h4 { margin: 0 0 4px; }
 .jobs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 315px), 1fr)); gap: 13px; }
 .job { padding: 15px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); min-width: 0; }
 .job header { display: flex; justify-content: space-between; align-items: start; gap: 6px; margin-bottom: 5px; }

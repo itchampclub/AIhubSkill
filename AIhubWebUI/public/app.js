@@ -123,6 +123,7 @@ function choose(skill) {
   if (runner === 'agent') {
     target.append(labeled('โจทย์คลิป', el('textarea', { name: 'prompt', required: true, maxLength: 6000,
       placeholder: 'เช่น อธิบายว่าสิ่งนี้ทำงานอย่างไร ในคลิปภาษาไทยประมาณ 30 วินาที' })));
+    target.append(labeled('ผู้ช่วย AI', select('provider', Object.entries(state.catalog.providers), state.settings.provider)));
   }
   if (skill.input || runner === 'agent') {
     const image = skill.input === 'image';
@@ -162,9 +163,8 @@ function choose(skill) {
     advanced(target, labeled('เครื่องดนตรี', select('instrument', state.catalog.instruments.map((name) => [name, instrumentsLabels[name]]))));
   }
   if (runner === 'agent') {
-    advanced(target, labeled('ผู้ช่วย AI', select('provider', Object.entries(state.catalog.providers), state.settings.provider)));
     advanced(target, field('ชื่อโมเดล', 'model', { maxLength: 100, placeholder: 'ใช้ค่าเริ่มต้นของผู้ช่วย AI' }));
-    const network = toggle('อนุญาตให้ผู้ช่วยใช้เครือข่ายสำหรับเสียงพากย์และแหล่งอ้างอิง', 'network');
+    const network = toggle('ให้ผู้ช่วยใช้แหล่งข้อมูลภายนอกและเรียกเสียงพากย์', 'network');
     network.querySelector('input').checked = Boolean(skill.narration && state.settings.geminiKeyConfigured);
     advanced(target, network);
     target.append(el('p', { text: 'โจทย์และไฟล์ที่ผู้ช่วยอ่านอาจถูกส่งไปยังบริการ AI ที่เลือก', className: 'hint' }));
@@ -262,7 +262,7 @@ function applySettings(settings) {
   $('#remove-key-row').hidden = !settings.geminiKeyStored;
   $('#key-state').textContent = settings.geminiKeyStored
     ? 'บันทึกคีย์ไว้แล้ว เว้นว่างเพื่อใช้คีย์เดิม'
-    : settings.geminiKeyConfigured ? 'กำลังใช้คีย์จากสภาพแวดล้อมของเครื่อง' : 'คีย์นี้ใช้สำหรับ Gemini TTS';
+    : settings.geminiKeyConfigured ? 'กำลังใช้คีย์จากสภาพแวดล้อมของเครื่อง' : 'ใช้คีย์เดียวกันสำหรับสั่งงาน Gemini และสร้างเสียงพากย์';
   updateHint();
 }
 
@@ -309,6 +309,53 @@ $('#check-tools').addEventListener('click', async (event) => {
     trigger.disabled = false;
   }
 });
+
+function setupProviders(providers) {
+  const instructions = {
+    codex: ['npm install -g @openai/codex', 'codex login', 'เลือกเข้าสู่ระบบด้วยบัญชี ChatGPT'],
+    claude: ['ติดตั้ง Claude Code ตามคู่มือ', 'claude auth login', 'เข้าสู่ระบบบัญชี Claude ของคุณ'],
+    gemini: ['npm install -g @google/gemini-cli', 'gemini', 'บันทึก Gemini API Key ในหน้านี้ หรือเปิด Gemini CLI แล้วเลือก Sign in with Google'],
+  };
+  const docs = {
+    codex: 'https://learn.chatgpt.com/docs/cli',
+    claude: 'https://code.claude.com/docs/en/overview',
+    gemini: 'https://geminicli.com/docs/get-started/authentication/',
+  };
+  const messages = {
+    ready: 'เชื่อมต่อได้ ผู้ช่วยตอบกลับแล้ว',
+    missing: 'ยังไม่พบโปรแกรมในเครื่องที่รันเว็บ',
+    auth: 'ยืนยันบัญชีหรือคีย์ไม่ได้ ตรวจวิธีเข้าสู่ระบบด้านบน',
+    quota: 'ถึงขีดจำกัดของบัญชีหรือคีย์',
+    runtime: 'โปรแกรมหรือ sandbox เริ่มทำงานไม่ได้ ตรวจการติดตั้งใน Terminal',
+    timeout: 'ผู้ช่วยตอบเกินเวลาที่กำหนด ลองอีกครั้ง',
+    failed: 'ผู้ช่วยไม่ตอบตามที่คาดไว้ ตรวจการตั้งค่าใน Terminal',
+  };
+  $('#provider-setup').replaceChildren(...Object.entries(providers).map(([id, name]) => {
+    const [install, login, help] = instructions[id];
+    const message = el('p', { className: 'form-message', 'aria-live': 'polite' });
+    const verify = button('ทดสอบการเชื่อมต่อ', async (event) => {
+      const trigger = event.currentTarget;
+      trigger.disabled = true;
+      status(message, 'กำลังส่งข้อความทดสอบ…');
+      try {
+        const result = await api('/api/providers/check', { method: 'POST', body: { provider: id } });
+        status(message, messages[result.status] || messages.failed, result.status !== 'ready');
+      } catch (error) {
+        status(message, error.message, true);
+      } finally {
+        trigger.disabled = false;
+      }
+    });
+    return el('section', { className: 'provider-setup' }, [
+      el('h4', { text: name }), el('p', {}, [
+        el('code', { text: install }), document.createTextNode(' · '), el('code', { text: login }),
+      ]),
+      el('p', { text: help }),
+      el('p', {}, [el('a', { href: docs[id], text: 'คู่มือผู้ให้บริการ', target: '_blank', rel: 'noopener noreferrer' })]),
+      verify, message,
+    ]);
+  }));
+}
 
 function jobCard(job) {
   const date = new Date(job.createdAt);
@@ -410,6 +457,7 @@ async function start() {
     [state.catalog, state.settings] = await Promise.all([api('/api/catalog'), api('/api/settings')]);
     const provider = $('#default-provider');
     provider.replaceChildren(...Object.entries(state.catalog.providers).map(([value, text]) => el('option', { value, text })));
+    setupProviders(state.catalog.providers);
     applySettings(state.settings);
     const target = $('#filters');
     for (const [id, [label]] of Object.entries(categories)) {

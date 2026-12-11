@@ -72,11 +72,11 @@
       <div class="settings-layout">
         <form id="settings-form" class="panel settings-form">
           <h3>บริการและการเรนเดอร์</h3>
-          <label>Gemini API Key<input type="password" id="gemini-key" name="geminiKey" autocomplete="off" spellcheck="false" placeholder="กรอกคีย์เพื่อเปิดใช้เสียงพากย์"></label>
+          <label>Gemini API Key<input type="password" id="gemini-key" name="geminiKey" autocomplete="off" spellcheck="false" placeholder="กรอกคีย์สำหรับ Gemini และเสียงพากย์"></label>
           <p id="key-state" class="hint"></p>
           <label id="remove-key-row" class="check" hidden><input type="checkbox" id="remove-key"> ลบคีย์ที่บันทึกในเว็บ</label>
           <label>ผู้ช่วย AI เริ่มต้น<select name="provider" id="default-provider"></select></label>
-          <p class="hint">Codex และ Claude Code ใช้บัญชีหรือการตั้งค่าที่มีในเครื่อง</p>
+          <p class="hint">ตั้งค่าและทดสอบบัญชีในหัวข้อเชื่อมผู้ช่วย AI</p>
           <label>ลายน้ำเริ่มต้น<input name="watermark" maxlength="80" placeholder="@ชื่อช่องของคุณ"></label>
           <label>ฟอนต์สำหรับเทมเพลตไทย<input name="thaiFont" maxlength="120" placeholder="Noto Sans Thai หรือ Thonburi"></label>
           <label>ไฟล์เสียงเปียโน (.sf2)<input name="soundfont" placeholder="/path/to/piano.sf2"></label>
@@ -84,11 +84,18 @@
           <button class="primary" type="submit">บันทึกการตั้งค่า</button>
           <p id="settings-message" class="form-message" aria-live="polite"></p>
         </form>
-        <div class="panel diagnostics">
-          <h3>เครื่องมือในเครื่อง</h3>
-          <p>เช็กก่อนเรนเดอร์ โหมดที่ใช้ AI ต้องเข้าสู่ระบบใน Terminal ด้วย</p>
-          <button id="check-tools" class="secondary" type="button">ตรวจการติดตั้ง</button>
-          <ul id="tool-results" aria-live="polite"></ul>
+        <div class="setup-panels">
+          <div class="panel diagnostics">
+            <h3>เชื่อมผู้ช่วย AI</h3>
+            <p>ติดตั้งและเข้าบัญชีใน Terminal ของเครื่องที่รันเว็บ แล้วกดทดสอบการเชื่อมต่อ</p>
+            <div id="provider-setup"></div>
+          </div>
+          <div class="panel diagnostics">
+            <h3>เครื่องมือในเครื่อง</h3>
+            <p>ตรวจโปรแกรมที่ใช้เรนเดอร์และเรียกผู้ช่วย AI</p>
+            <button id="check-tools" class="secondary" type="button">ตรวจการติดตั้ง</button>
+            <ul id="tool-results" aria-live="polite"></ul>
+          </div>
         </div>
       </div>
     </section>

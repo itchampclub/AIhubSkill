@@ -55,7 +55,7 @@ export const skills = readdirSync(skillsRoot, { withFileTypes: true })
     a.name.localeCompare(b.name, 'th'));
 
 export const byId = new Map(skills.map((skill) => [skill.id, skill]));
-export const providers = { codex: 'Codex', claude: 'Claude Code' };
+export const providers = { codex: 'ChatGPT (Codex)', claude: 'Claude Code', gemini: 'Gemini' };
 export const palettes = {
   stardust: ['lavender', 'original', 'cyan', 'gold', 'emerald'],
   orbit: ['rose_gold', 'aurora_cyan', 'sunset_amber', 'violet_dream'],
