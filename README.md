@@ -2,7 +2,13 @@
 
 39 สกิลสำหรับให้ AI ช่วยทำวิดีโอจากหัวข้อ รูปภาพ เสียง หรือ MIDI มีทั้งคลิปอธิบาย การ์ตูน แอนิเมชัน และเปียโน รองรับโจทย์ภาษาไทยและอังกฤษ
 
-**เริ่มจาก [คู่มือติดตั้ง](docs/install.md)** สำหรับ Codex, Claude Code, Claude.ai, Gemini CLI, Antigravity, Cursor, GitHub Copilot และ ChatGPT
+## เริ่มใช้งาน
+
+**ใช้กับ AI** วางลิงก์ `https://github.com/itchampclub/AIhubSkill` ในแชตได้เลย ผู้ช่วยที่อ่าน repo ได้ให้เปิด [คู่มือสำหรับผู้ช่วย AI](AGENTS.md) แล้วถามก่อนว่า **ต้องการอ่านและลองใช้สกิลในแชต ติดตั้งเฉพาะสกิล หรือติดตั้งพร้อม AIhubWebUI?** ถ้าบอกงานที่อยากทำมาด้วย AI จะช่วยเลือกสกิลให้ได้
+
+> เปิด https://github.com/itchampclub/AIhubSkill แล้วอ่าน AGENTS.md ช่วยเลือกสกิลที่เหมาะกับงานของฉัน แล้วถามว่าฉันต้องการลองใช้ในแชต ติดตั้งเฉพาะสกิล หรือเพิ่ม WebUI ด้วย
+
+**ติดตั้งเอง** [ดาวน์โหลดชุดติดตั้ง ZIP](https://github.com/itchampclub/AIhubSkill/archive/refs/heads/main.zip) แล้วแตกไฟล์ เปิด `Install.command` บน macOS, `Install.cmd` บน Windows หรือรัน `python3 install.py` บน Linux เมนูให้เลือกติดตั้งสกิล เปิด WebUI หรือสร้าง ZIP สำหรับอัปโหลดสกิล [วิธีติดตั้งและสิ่งที่ต้องมี](docs/install.md)
 
 ## ใช้ผ่าน AIhubWebUI
 

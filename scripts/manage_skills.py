@@ -23,7 +23,7 @@ USER_FOLDERS = {
 }
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("list")
@@ -36,7 +36,7 @@ def main():
     package.add_argument("--output", type=Path, required=True)
     for command in (install, package):
         command.add_argument("--skill", action="append", help="Repeat to select several skills. Defaults to all.")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     available = sorted(path.name for path in SOURCE.iterdir() if (path / "SKILL.md").is_file())
     if args.command == "list":
         print("\n".join(available))

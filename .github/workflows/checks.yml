@@ -8,6 +8,44 @@ permissions:
   contents: read
 
 jobs:
+  skill-installer:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run the Windows launcher
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path "demo project"
+          .\Install.cmd install claude --project "demo project" --skill stardust-particle-image
+      - name: Install a skill through the platform launcher
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          mkdir "demo project"
+          if [[ "$RUNNER_OS" == "macOS" ]]; then
+            ./Install.command install claude --project "demo project" --skill stardust-particle-image
+          else
+            python install.py install claude --project "demo project" --skill stardust-particle-image
+          fi
+      - name: Verify installation and export a skill ZIP
+        shell: bash
+        run: |
+          python install.py list
+          test -f "demo project/.claude/skills/stardust-particle-image/SKILL.md"
+          if python install.py install claude --project "demo project" --skill stardust-particle-image; then
+            echo "Expected duplicate installation to be refused"
+            exit 1
+          fi
+          python install.py zip --output dist --skill stardust-particle-image
+          python -m zipfile -t dist/stardust-particle-image.zip
+
   web-and-packages:
     strategy:
       matrix:

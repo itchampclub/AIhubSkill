@@ -1,14 +1,24 @@
 # ติดตั้ง AIhubSkill
 
-ดาวน์โหลดผ่าน **Code → Download ZIP** บน GitHub แล้วแตกไฟล์ หรือคัดลอก URL จากเมนู **Code** เพื่อ clone เปิด Terminal ในโฟลเดอร์ที่มี `README.md` และใช้ Python 3.9 ขึ้นไป
+ส่ง [ลิงก์ repo](https://github.com/itchampclub/AIhubSkill) ให้ผู้ช่วย AI ที่อ่าน GitHub ได้ แล้วให้เปิด [คู่มือสำหรับผู้ช่วย AI](../AGENTS.md) ตัวช่วยที่เข้าถึงเครื่องหรือโปรเจกต์ของคุณสามารถรันตัวติดตั้งให้ได้ ส่วนแชตบนเว็บที่เข้าถึงเครื่องไม่ได้ใช้สกิลในแชตหรือเตรียม ZIP สำหรับอัปโหลดได้ตามที่แอปรองรับ
 
-ถ้าต้องการเรียกสกิลผ่านเว็บ ใช้ [คู่มือติดตั้ง AIhubWebUI](../AIhubWebUI/README.md)
+<a id="installer"></a>
+
+## ตัวติดตั้งแบบเมนู
+
+[ดาวน์โหลดชุดติดตั้ง ZIP](https://github.com/itchampclub/AIhubSkill/archive/refs/heads/main.zip) แล้วแตกทั้งโฟลเดอร์ หรือ clone จากเมนู **Code** ต้องมี [Python](https://www.python.org/downloads/) 3.9 ขึ้นไปสำหรับสกิล
+
+- **macOS** ดับเบิลคลิก `Install.command` หรือเปิด Terminal ในโฟลเดอร์ที่แตกแล้วรัน `python3 install.py`
+- **Windows** ดับเบิลคลิก `Install.cmd` หรือรัน `py -3 install.py` สำหรับติดตั้งและสร้าง ZIP สกิล หากต้องการ WebUI ให้ใช้ Linux ผ่าน WSL2
+- **Linux หรือ WSL2** เปิด Terminal ในโฟลเดอร์ที่มี `install.py` แล้วรัน `python3 install.py`
+
+เมนูให้เลือกติดตั้งสกิลตาม AI ที่ใช้ ติดตั้ง WebUI ติดตั้งทั้งสองอย่าง สร้าง ZIP ในโฟลเดอร์ `dist` หรือเปิด WebUI ที่ติดตั้งแล้ว การตั้งค่า WebUI ต้องมี Python 3.10 ขึ้นไปและ Node.js 22 ขึ้นไป ส่วน FFmpeg และเครื่องมือเรนเดอร์อื่นดูจาก [คู่มือ AIhubWebUI](../AIhubWebUI/README.md) การติดตั้งสกิลอย่างเดียวไม่ต้องมี Node.js
 
 ## ติดตั้งบนเครื่อง
 
 ```bash
-python3 scripts/manage_skills.py list
-python3 scripts/manage_skills.py install codex --project /path/to/project --skill stardust-particle-image
+python3 install.py list
+python3 install.py install codex --project "/path/to/project" --skill stardust-particle-image
 ```
 
 เปลี่ยน `codex` เป็นคำสั่งในตาราง หากต้องการติดตั้งทั้งชุดให้เอา `--skill stardust-particle-image` ออก หากต้องการติดตั้งสำหรับบัญชีบนเครื่องให้ใช้ `--user` แทน `--project /path/to/project` โปรแกรมจะหยุดเมื่อพบสกิลชื่อเดียวกันที่ปลายทาง
@@ -31,7 +41,7 @@ python3 scripts/manage_skills.py install codex --project /path/to/project --skil
 **Claude.ai** สร้าง ZIP แยกต่อสกิลด้วยคำสั่งด้านล่าง เปิดความสามารถสร้างและแก้ไขไฟล์ตามที่บัญชีรองรับ จากนั้นเข้า **Customize → Skills** และใช้เมนูอัปโหลดสกิล ZIP มีโฟลเดอร์ของสกิลอยู่ที่ชั้นบนสุด ดู [คู่มือ Claude.ai](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills)
 
 ```bash
-python3 scripts/manage_skills.py zip --output dist --skill stardust-particle-image
+python3 install.py zip --output dist --skill stardust-particle-image
 ```
 
 **ChatGPT** หากบัญชีมีหน้า **Plugins → Skills** ให้เลือก **Add → Upload from your computer** และเลือกแพ็กเกจของสกิลตามชนิดไฟล์ที่หน้าจอรองรับ หรือสร้างผ่านตัวแก้ไขแล้วนำเนื้อหาจาก `SKILL.md` ไปใส่ ฟีเจอร์นี้ขึ้นอยู่กับแพ็กเกจและการตั้งค่าของเวิร์กสเปซ ดู [คู่มือ ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)

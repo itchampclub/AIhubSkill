@@ -21,16 +21,14 @@ sudo apt install ffmpeg pango1.0-tools fontconfig fonts-thai-tlwg python3-venv
 
 ติดตั้ง [Noto Sans Thai](https://fonts.google.com/noto/specimen/Noto+Sans+Thai) เพิ่มหากต้องการใช้ฟอนต์นี้ บน macOS ใช้ Thonburi ที่มากับเครื่องได้
 
-ดาวน์โหลดหรือ clone **ทั้ง repo** เพราะเว็บใช้โฟลเดอร์สกิลข้าง ๆ เปิด Terminal ที่โฟลเดอร์หลักของ repo แล้วรัน
+ดาวน์โหลดหรือ clone **ทั้ง repo** เพราะเว็บใช้โฟลเดอร์สกิลข้าง ๆ เปิด [เมนูติดตั้ง](../docs/install.md#installer) แล้วเลือก **ติดตั้ง WebUI** และ **เปิด WebUI ที่ติดตั้งแล้ว** หรือเปิด Terminal ที่โฟลเดอร์หลักของ repo แล้วรัน
 
 ```bash
-cd AIhubWebUI
-npm ci
-npm run setup
-npm start
+python3 install.py webui
+python3 install.py start
 ```
 
-เปิด [http://127.0.0.1:8787](http://127.0.0.1:8787) แล้วไปที่ **ตั้งค่า → ตรวจการติดตั้ง** หากต้องการให้ setup ใช้ Python ตัวที่ระบุเอง ให้รัน `PYTHON=/path/to/python3 npm run setup` หากพอร์ตชนกับโปรแกรมอื่น ใช้ `PORT=8788 npm start`
+เปิด [http://127.0.0.1:8787](http://127.0.0.1:8787) แล้วไปที่ **ตั้งค่า → ตรวจการติดตั้ง** หากต้องการใช้ Python ตัวอื่น ให้รัน `/path/to/python3 install.py webui` หากพอร์ตชนกับโปรแกรมอื่น ใช้ `PORT=8788 python3 install.py start`
 
 ## เลือกสกิลและเริ่มงาน
 
