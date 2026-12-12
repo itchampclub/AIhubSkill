@@ -73,7 +73,13 @@ function showCatalog() {
     ? `${visible.length} สกิล` : `${visible.length} จาก ${state.catalog.skills.length} สกิล`;
   $('#empty').hidden = visible.length > 0;
   $('#cards').replaceChildren(...visible.map((skill) => {
-    const card = button('', () => {
+    const guide = skill.runner === 'guide';
+    const card = guide ? el('a', {
+      className: 'skill-card',
+      href: `https://github.com/itchampclub/AIhubSkill/blob/main/.agents/skills/${skill.id}/SKILL.md`,
+      target: '_blank',
+      rel: 'noopener noreferrer',
+    }) : button('', () => {
       if (state.selected?.id !== skill.id) choose(skill);
       $('#job-form').scrollIntoView({ block: 'start' });
       $('#chosen').focus({ preventScroll: true });
@@ -83,7 +89,7 @@ function showCatalog() {
       el('span', {}, [
         el('span', { text: skill.name, className: 'skill-name' }),
         el('span', { text: skill.description, className: 'skill-summary' }),
-        el('span', { text: skill.runner === 'agent' ? 'ใช้ผู้ช่วย AI' : 'เรนเดอร์ในเครื่อง', className: 'skill-kind' }),
+        el('span', { text: guide ? 'เปิดคู่มือ' : skill.runner === 'agent' ? 'ใช้ผู้ช่วย AI' : 'เรนเดอร์ในเครื่อง', className: 'skill-kind' }),
       ]),
     );
     return card;

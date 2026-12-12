@@ -1,6 +1,6 @@
 # AIhubSkill
 
-39 สกิลสำหรับให้ AI ช่วยทำวิดีโอจากหัวข้อ รูปภาพ เสียง หรือ MIDI มีทั้งคลิปอธิบาย การ์ตูน แอนิเมชัน และเปียโน รองรับโจทย์ภาษาไทยและอังกฤษ
+[คลังสกิล AIhubSkill](.agents/skills/) สำหรับให้ AI ช่วยทำวิดีโอจากหัวข้อ รูปภาพ เสียง หรือ MIDI มีทั้งคลิปอธิบาย การ์ตูน แอนิเมชัน และเปียโน รองรับโจทย์ภาษาไทยและอังกฤษ
 
 ## เริ่มใช้งาน
 
@@ -12,7 +12,7 @@
 
 ## ใช้ผ่าน AIhubWebUI
 
-ติดตั้งเว็บบนเครื่องเพื่อเลือกสกิลทั้ง 39 ตัวจากหน้าจอเดียว มีโหมด Quick และ Advanced, หน้าทดสอบการเชื่อม Gemini, Claude Code และ ChatGPT ผ่าน Codex, คิวงาน และดาวน์โหลด MP4 [ติดตั้ง AIhubWebUI](AIhubWebUI/README.md)
+ติดตั้งเว็บบนเครื่องเพื่อเลือกสกิลจากคลังเดียวกับตัวติดตั้ง มีโหมด Quick และ Advanced, หน้าทดสอบการเชื่อม Gemini, Claude Code และ ChatGPT ผ่าน Codex, คิวงาน และดาวน์โหลด MP4 [ติดตั้ง AIhubWebUI](AIhubWebUI/README.md)
 
 ## เลือกสกิลตามงาน
 
@@ -22,6 +22,10 @@
 | อธิบายกลไกของอุปกรณ์ | [Cutaway Lab](.agents/skills/cutaway-lab-reel), [Pixel 3D Mechanical](.agents/skills/pixel-3d-mechanical-reel) |
 | เล่าประวัติศาสตร์และภูมิศาสตร์ไทย | [Thai Geo Story](.agents/skills/thai-geo-story-reel) |
 | การ์ตูนและลิปซิงก์ | [Chibi Doodle](.agents/skills/chibi-doodle-comedy-reel), [Cultural Cartoon](.agents/skills/cultural-cartoon-reel), [Vocal Lip-Sync](.agents/skills/vocal-lipsync-reel) |
+| การ์ตูนสั้นเล่าเรื่อง | [Night Shift Cartoon](.agents/skills/night-shift-cartoon-reel) |
+| ธุรกิจ ตัวเลข และการจัดอันดับ | [คำนวณคืนทุน](.agents/skills/business-payback-reel), [จัดอันดับด้วยแท่นสามมิติ](.agents/skills/ranking-podium-reel) |
+| เล่าเรื่องด้วยแผนภาพและการแพทย์ | [Diagram Story](.agents/skills/diagram-story-reel), [คลิปพิกเซลการแพทย์](.agents/skills/medical-pixel-explainer-reel) |
+| วิเคราะห์คลิปอ้างอิงและตรวจงานภาษาไทย | [Thai Reference Reel](.agents/skills/thai-reference-reel) |
 | ภาพเคลื่อนไหวและงานสร้างสรรค์จากโค้ด | [Stardust Particle](.agents/skills/stardust-particle-image), [Ink Neon Cinemagraph](.agents/skills/ink-neon-cinemagraph-reel), [ASCII Code Art](.agents/skills/ascii-code-art-reel), [Live-Code Cozy](.agents/skills/live-code-cozy-reel) |
 | เกมสายตาและความจำ | [หาจุดสีต่าง 20 เลเวล](.agents/skills/odd-color-challenge-reel), [นกตัวไหนไม่ขยับ](.agents/skills/still-bird-puzzle-reel), [สลับแก้วตามลูกบอล](.agents/skills/cup-shuffle-challenge-reel), [เกมจำคำภาษาไทย](.agents/skills/thai-word-memory-reel) |
 | คลิปอธิบายกลไกพร้อมเสียงพากย์ไทย | [ฮาร์ดดิสก์กับเอสเอสดี](.agents/skills/storage-read-comparison-reel), [หม้อโมก้าภาพพิกเซล](.agents/skills/moka-pixel-cutaway-reel) |

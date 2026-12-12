@@ -40,6 +40,7 @@ export function validateJob(body, files, config) {
   const skill = body && byId.get(body.skill);
   if (!skill) throw settingError('เลือกสกิลที่ต้องการ');
   const { runner, input } = skill;
+  if (runner === 'guide') throw settingError('เปิดคู่มือสกิลจากรายการเพื่อใช้กับผู้ช่วย AI');
   const prompt = runner === 'agent' ? textField(body.prompt, 6000, 'โจทย์', { multiline: true }) : '';
   if (runner === 'agent' && !prompt) throw settingError('พิมพ์โจทย์สำหรับ AI');
   if (input === 'image' && (files.length !== 1 || !files[0].image)) {
@@ -83,7 +84,7 @@ export function validateJob(body, files, config) {
     result.network = typeof body.network === 'boolean' ? body.network : Boolean(key && skill.narration);
     if (result.provider === 'gemini') {
       const route = option(body.geminiRoute, ['auto', 'storyboard', 'cli'], 'auto', 'วิธีใช้ Gemini');
-      if (skill.requiresAgent && route === 'storyboard') throw settingError('สกิลนี้ต้องใช้ Gemini CLI เพื่อสร้างฉากสามมิติ');
+      if (skill.requiresAgent && route === 'storyboard') throw settingError('สกิลนี้ต้องใช้ Gemini CLI เพื่อเรียกใช้เทมเพลตและเครื่องมือของสกิล');
       result.storyboard = !skill.requiresAgent && (route === 'storyboard' || (route === 'auto' && Boolean(key) && !files.length));
       if (result.storyboard) {
         if (files.length) throw settingError('งานที่แนบไฟล์ต้องเลือก Gemini CLI');
@@ -260,8 +261,11 @@ async function agentRender(options, config, cwd, localSkill, run, signal) {
     JSON.stringify(jobInput, null, 2),
   ].filter(Boolean).join('\n');
   await cp(localSkill, join(cwd, 'skill'), {
-    recursive: true, filter: (path) => !['__pycache__', '.DS_Store'].includes(basename(path)) && !path.endsWith('.pyc'),
+    recursive: true, filter: (path) => !['node_modules', '__pycache__', '.DS_Store'].includes(basename(path)) && !path.endsWith('.pyc'),
   });
+  if (skill.id === 'night-shift-cartoon-reel') {
+    await cp(join(root, 'node_modules', 'gsap'), join(cwd, 'skill', 'node_modules', 'gsap'), { recursive: true });
+  }
   const opts = { input: instructions, timeout: 900000 };
   const modelArgs = model ? ['--model', model] : [];
   if (provider === 'gemini') {

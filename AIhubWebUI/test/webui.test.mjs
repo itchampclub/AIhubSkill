@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { mkdir, mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import { get } from 'node:http';
 import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
@@ -10,6 +10,11 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 const serverPath = fileURLToPath(new URL('../server.mjs', import.meta.url));
+const skillsPath = fileURLToPath(new URL('../../.agents/skills/', import.meta.url));
+const newPresets = [
+  'business-payback-reel', 'diagram-story-reel', 'medical-pixel-explainer-reel',
+  'night-shift-cartoon-reel', 'ranking-podium-reel',
+];
 
 async function openPort() {
   const server = createServer();
@@ -77,6 +82,7 @@ if (process.argv.some((arg) => arg.includes('AIHUB_CONNECTION_OK'))) {
 process.stdin.setEncoding('utf8').on('data', (chunk) => { prompt += chunk; }).on('end', () => {
   if (!process.argv.includes('${flag}') || prompt.includes('${fakeKey}') ||
       !prompt.includes('result.mp4') || !fs.existsSync('skill/SKILL.md')) process.exit(9);
+  if (prompt.includes('bundled night-shift-cartoon-reel')) require(process.cwd() + '/skill/node_modules/gsap');
   fs.writeFileSync('result.mp4', Buffer.alloc(2048, 65));
 });
 `);
@@ -109,8 +115,16 @@ process.stdin.setEncoding('utf8').on('data', (chunk) => { prompt += chunk; }).on
   const getJob = async (id) => (await (await fetch(base + '/api/jobs')).json()).find((job) => job.id === id);
   await waitFor(async () => (await fetch(base)).ok);
   const catalog = await (await fetch(base + '/api/catalog')).json();
-  assert.equal(catalog.skills.length, 39);
-  assert.equal(catalog.skills.filter((skill) => skill.runner !== 'agent').length, 26);
+  const bundled = [];
+  for (const folder of await readdir(skillsPath, { withFileTypes: true })) {
+    if (folder.isDirectory() && (await readdir(join(skillsPath, folder.name))).includes('SKILL.md')) bundled.push(folder.name);
+  }
+  assert.deepEqual(catalog.skills.map(({ id }) => id).sort(), bundled.sort());
+  for (const id of newPresets) {
+    assert.equal(catalog.skills.find((skill) => skill.id === id)?.runner, 'agent');
+  }
+  assert.equal(catalog.skills.find((skill) => skill.id === 'thai-reference-reel')?.runner, 'guide');
+  assert.equal((await queue({ skill: 'thai-reference-reel' }))[0], 400);
   assert.equal((await post('/api/settings', {}, { Origin: 'https://elsewhere.invalid' })).status, 403);
   const wrongHost = await new Promise((resolve, reject) => {
     get(base + '/api/settings', { headers: { Host: 'elsewhere.invalid' } }, (response) => {
@@ -145,6 +159,11 @@ process.stdin.setEncoding('utf8').on('data', (chunk) => { prompt += chunk; }).on
     const [code, aiJob] = await queue({ skill: 'ascii-code-art-reel', prompt: 'แอนิเมชันตัวอย่าง', provider, geminiRoute: 'cli' });
     assert.equal(code, 202);
     await waitFor(async () => (await getJob(aiJob.id)).status === 'done');
+  }
+  for (const skill of newPresets) {
+    const [status, job] = await queue({ skill, prompt: 'โจทย์ทดสอบ', provider: 'gemini', geminiRoute: 'auto' });
+    assert.equal(status, 202);
+    await waitFor(async () => (await getJob(job.id)).status === 'done');
   }
   const [code, active] = await queue({ skill: 'still-bird-puzzle-reel', seed: 99 });
   assert.equal(code, 202);

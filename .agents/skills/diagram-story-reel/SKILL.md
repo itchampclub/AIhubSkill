@@ -1,0 +1,12 @@
+---
+name: diagram-story-reel
+description: Make Thai vertical explainer videos with dotted-paper diagrams, plain-language analogies, a real decision or everyday mystery, progressive visual cues, and a clear takeaway.
+---
+
+# Diagram Story Reel
+
+1. Start with a small event the audience recognizes. Identify the one mechanism that answers the opening question. Check primary sources and distinguish reported facts from a simplified analogy or example. End with a decision that follows from the mechanism.
+2. Plan each diagram with one action per visual beat. Use a short heading, up to three labels, and a single caption. Keep mechanics and evidence separate, and use units wherever numbers appear. Use arrows for a process and aligned cards for a comparison.
+3. Write a continuous Central Thai narration with one paragraph per scene. Speak numbers and technical terms naturally. Use one Gemini 2.5 Flash TTS voice and constant mood prompt at 1.0x. Check the paragraph starts against the actual sound, then sync the animation and keep a short hold for the ending.
+4. Adapt the worked visual template in example/story.json. Each scene includes title, caption, type, items and voice. Use file and contrast with two items, and flow with three. Use a source note like example/sources.md for every research-backed episode.
+5. Use Python with Pillow, pango-view and FFmpeg/ffprobe. Extract the voice values from story JSON into a separate JSON array and run scripts/narrate.py with that array and a WAV output path. Then run scripts/render.py with the story path, WAV path and final MP4 path. The WAV must have an adjacent .marks.json. Set GEMINI_API_KEY in the environment for synthesis. Inspect the final MP4, including Thai script, timing and the watermark.

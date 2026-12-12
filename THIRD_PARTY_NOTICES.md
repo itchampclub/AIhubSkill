@@ -15,3 +15,7 @@
 ## ภาพถ่ายอ้างอิง
 
 ภาพถ่ายใช้เงื่อนไขของต้นฉบับแยกจาก MIT ของซอฟต์แวร์ ภาพถูกย่อและจัดกรอบสำหรับวิดีโอ รายละเอียดผู้ถ่าย ลิงก์ภาพ และลิงก์สัญญาอนุญาตอยู่ใน `assets/reference-photo.json` ของสกิลฮาร์ดดิสก์/เอสเอสดี หม้อโมก้า เครื่องบดพริกไทย และสว่านไร้สาย ส่วนตัวอย่าง AirTag ระบุที่มาภาพ CC BY-SA 4.0 ของ KKPCW (Kyu3) และสัญญาอนุญาตของ Three.js, Noto Sans Thai และ GSAP ใน `cinematic-3d-tech-story/references/airtag.md`.
+
+ภาพตู้จ่ายน้ำมันใน `business-payback-reel/example/thai-fuel-dispenser.jpg` ถ่ายโดย DSwarthout และถูกย่อขนาด ใช้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) ตาม [ภาพต้นฉบับบน Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vending_machine_for_motor_fuel,_Thailand.jpg) ดูรายละเอียดใน `example/sources.md` ของสกิล
+
+สกิล Business Payback, Diagram Story และ Night Shift มีฟอนต์ Noto Sans Thai พร้อมสัญญาอนุญาต OFL ในโฟลเดอร์ `fonts/` ส่วน Night Shift ติดตั้ง GSAP ผ่าน npm ตาม [เงื่อนไข GSAP](https://gsap.com/standard-license/)

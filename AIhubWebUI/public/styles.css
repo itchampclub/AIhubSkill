@@ -59,7 +59,7 @@ main { padding-top: 24px; min-height: 54vh; }
 .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .skill-card {
   min-height: 108px; display: block;
-  text-align: start; background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  text-align: start; text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
   color: var(--ink); padding: 16px; min-width: 0;
 }
 .skill-card:hover { border-color: var(--green); }

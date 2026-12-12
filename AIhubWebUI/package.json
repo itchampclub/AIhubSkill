@@ -12,7 +12,8 @@
     "test": "node --test"
   },
   "dependencies": {
-    "busboy": "1.6.0"
+    "busboy": "1.6.0",
+    "gsap": "3.14.2"
   },
   "license": "MIT"
 }
