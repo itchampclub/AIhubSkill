@@ -4,6 +4,16 @@
 
 **English:** Modern local browser studio for all 67 AIhubSkill video skills. Features an instant **TH | EN** interface toggle, a **Video Output Language (`TH` / `EN`)** selector, live 9:16 preview thumbnails on every skill card, **Quick** & **Advanced** modes, render queue, and one-click MP4 downloads.
 
+## ภาพตัวอย่างหน้าจอ / Interface Previews (TH & EN)
+
+### ภาษาไทย (Thai UI)
+
+![AIhubWebUI ภาษาไทย (TH)](../docs/webui/webui-th.png)
+
+### English UI
+
+![AIhubWebUI English Interface (EN)](../docs/webui/webui-en.png)
+
 ## ติดตั้งและเริ่มใช้งาน / Install & Run
 
 Requires **Node.js 22+**, **Python 3.10+**, **FFmpeg**, **Pango**, and **Fontconfig** (macOS, Linux, or Windows WSL2).

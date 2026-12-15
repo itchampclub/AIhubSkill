@@ -16,6 +16,21 @@
 
 สตูดิโอบนเครื่องที่ใช้งานง่ายและทันสมัย มีปุ่มสลับภาษา UI (**ไทย | EN**), ตัวเลือกภาษาคลิป (**TH / EN**), แกลเลอรีภาพตัวอย่างทุกสกิล, โหมด **Quick** และ **Advanced**, เชื่อมต่อ Gemini / Claude Code / ChatGPT (Codex), คิวงาน และดาวน์โหลด MP4 [ดูคู่มือ AIhubWebUI](AIhubWebUI/README.md)
 
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="docs/webui/webui-th.png"><img src="docs/webui/webui-th.png" alt="ตัวอย่างหน้าจอ AIhubWebUI ภาษาไทย (TH)" width="100%" /></a><br />
+      <b>หน้าจอภาษาไทย (TH)</b><br />
+      <sub>เลือกสกิลจากภาพตัวอย่าง พร้อมสลับภาษาคลิป ไทย / อังกฤษ</sub>
+    </td>
+    <td align="center" width="50%">
+      <a href="docs/webui/webui-en.png"><img src="docs/webui/webui-en.png" alt="AIhubWebUI English Interface (EN)" width="100%" /></a><br />
+      <b>หน้าจอภาษาอังกฤษ (EN)</b><br />
+      <sub>สลับภาษา UI ได้ทันทีที่ปุ่ม <code>ไทย | EN</code> มุมขวาบน</sub>
+    </td>
+  </tr>
+</table>
+
 ## เลือกสกิลตามหมวดหมู่ (67 สกิล)
 
 | หมวดหมู่ | สกิล |
