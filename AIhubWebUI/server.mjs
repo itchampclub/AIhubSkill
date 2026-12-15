@@ -4,7 +4,7 @@ import { mkdir, open, readFile, rm } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import Busboy from 'busboy';
-import { instruments, melodies, palettes, providers, root, skills } from './catalog.mjs';
+import { instruments, languages, melodies, palettes, previewsRoot, providers, root, skills } from './catalog.mjs';
 import { cancelJob, enqueue, getJob, initializeJobs, jobsDir, listJobs, newJobId, shutdownJobs, validateJob, videoFile } from './jobs.mjs';
 import { checkTools, publicSettings, readSettings, saveSettings, settingError } from './settings.mjs';
 import { checkProvider } from './providers.mjs';
@@ -155,7 +155,13 @@ const server = createServer(async (req, res) => {
       res.writeHead(200, { 'Content-Type': mime });
       res.end(data);
     } else if (req.method === 'GET' && pathname === '/api/catalog') {
-      json(res, 200, { skills, providers, melodies, palettes, instruments });
+      json(res, 200, { skills, providers, melodies, palettes, instruments, languages });
+    } else if (req.method === 'GET' && /^\/previews\/([a-z0-9-]+)\.jpg$/.test(pathname)) {
+      const id = pathname.slice('/previews/'.length, -'.jpg'.length);
+      const img = await readFile(join(previewsRoot, `${id}.jpg`)).catch(() => null);
+      if (!img) return json(res, 404, { error: 'Preview not found' });
+      res.writeHead(200, { 'Content-Type': 'image/jpeg', 'Cache-Control': 'public, max-age=3600' });
+      res.end(img);
     } else if (req.method === 'GET' && pathname === '/api/settings') {
       json(res, 200, publicSettings(await readSettings()));
     } else if (req.method === 'POST' && pathname === '/api/settings') {

@@ -1,18 +1,312 @@
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
-const categories = {
-  all: 'ทั้งหมด', puzzle: 'เกมและแบบฝึก', explainer: 'อธิบายเรื่อง',
-  music: 'เพลงและเสียง', art: 'ภาพและแอนิเมชัน',
+
+const I18N = {
+  th: {
+    pageTitle: 'AIhubWebUI · สตูดิโอวิดีโอ 2 ภาษา',
+    navStudio: 'สร้างคลิป',
+    navHistory: 'คิวงาน',
+    navSettings: 'ตั้งค่า',
+    heroEyebrow: 'สตูดิโอวิดีโอ 2 ภาษา • ไทย / อังกฤษ',
+    heroTitle: 'สร้างคลิปจากคลังสกิล',
+    heroSubtitle: 'เลือกสกิลจากแกลเลอรีภาพตัวอย่าง เลือกภาษาคลิป TH หรือ EN แล้วเรนเดอร์ในเครื่องหรือให้ผู้ช่วย AI สร้างตามโจทย์',
+    catalogHeading: 'คลังสกิล',
+    searchLabel: 'ค้นหาสกิล',
+    searchPlaceholder: 'ค้นหาสกิล (ไทย / EN)…',
+    emptyCatalog: 'ไม่พบสกิลที่ตรงกับคำค้น',
+    backToCatalog: '← กลับไปที่คลังสกิล',
+    chooseSkill: 'เลือกสกิล',
+    modeQuick: 'ใช้งานด่วน',
+    modeAdvanced: 'ตั้งค่าเพิ่ม',
+    renderButton: 'สร้างคลิป',
+    historyHeading: 'คิวงาน',
+    historySubtitle: 'ดูสถานะ เปิดดูตัวอย่าง หรือดาวน์โหลดไฟล์ MP4 ที่เสร็จแล้ว',
+    refreshJobs: 'รีเฟรช',
+    emptyJobs: 'ยังไม่มีงานสร้างคลิป',
+    settingsHeading: 'ตั้งค่า',
+    settingsSubtitle: 'ตั้งค่าบัญชีผู้ช่วย AI เครื่องมือ และค่าเริ่มต้นสำหรับเครื่องนี้',
+    servicesHeading: 'บริการและการเรนเดอร์',
+    labelGeminiKey: 'Gemini API Key',
+    phGeminiKey: 'กรอกคีย์สำหรับ Gemini และเสียงพากย์',
+    labelRemoveKey: 'ลบคีย์ที่บันทึกในเว็บ',
+    labelDefaultProvider: 'ผู้ช่วย AI เริ่มต้น',
+    providerHint: 'ตั้งค่าและทดสอบบัญชีในหัวข้อเชื่อมผู้ช่วย AI',
+    labelDefaultWatermark: 'ลายน้ำเริ่มต้น',
+    phWatermark: '@ชื่อช่องของคุณ (เว้นว่างได้)',
+    labelThaiFont: 'ฟอนต์สำหรับเทมเพลตไทย',
+    phThaiFont: 'Noto Sans Thai หรือ Thonburi',
+    labelSoundfont: 'ไฟล์เสียงเปียโน (.sf2)',
+    labelPython: 'พาธ Python',
+    phPython: 'ใช้ Python จาก npm run setup',
+    saveSettings: 'บันทึกการตั้งค่า',
+    connectProvidersHeading: 'เชื่อมผู้ช่วย AI',
+    connectProvidersDesc: 'ติดตั้งและเข้าบัญชีใน Terminal ของเครื่องที่รันเว็บ แล้วกดทดสอบการเชื่อมต่อ',
+    localToolsHeading: 'เครื่องมือในเครื่อง',
+    localToolsDesc: 'ตรวจโปรแกรมที่ใช้เรนเดอร์และเรียกผู้ช่วย AI',
+    checkTools: 'ตรวจการติดตั้ง',
+    footerNote: 'ไฟล์งานและคีย์ทั้งหมดเก็บอยู่ในเครื่องของคุณ',
+    categories: { all: 'ทั้งหมด', explainer: 'อธิบายเรื่อง', puzzle: 'เกมและแบบฝึก', music: 'เพลงและเสียง', art: 'ภาพและแอนิเมชัน' },
+    kinds: { guide: 'เปิดคู่มือ', agent: 'ใช้ผู้ช่วย AI', direct: 'เรนเดอร์ในเครื่อง' },
+    statuses: { queued: 'รอคิว', running: 'กำลังสร้าง', done: 'เสร็จแล้ว', failed: 'ไม่สำเร็จ', canceled: 'ยกเลิก', interrupted: 'หยุดระหว่างงาน' },
+    palettes: {
+      lavender: 'ลาเวนเดอร์', original: 'สีเดิมของภาพ', cyan: 'ฟ้า', gold: 'ทอง', emerald: 'เขียว',
+      rose_gold: 'โรสโกลด์', aurora_cyan: 'ออโรราสีฟ้า', sunset_amber: 'อำพันยามเย็น', violet_dream: 'ม่วง',
+    },
+    instruments: { felt_piano: 'เปียโนเสียงนุ่ม', concert_grand: 'แกรนด์เปียโน', dreamy_celesta: 'เซเลสตา', lofi_rhodes: 'เปียโนไฟฟ้าโลไฟ' },
+    skillCountAll: (n) => `${n} สกิล • รองรับ TH / EN`,
+    skillCountFiltered: (v, t) => `แสดง ${v} จาก ${t} สกิล`,
+    outputLangLabel: 'ภาษาของคลิป (Output Language)',
+    outputLangTh: '🇹🇭 ภาษาไทย (TH)',
+    outputLangEn: '🇬🇧 English (EN)',
+    promptLabel: 'โจทย์คลิป',
+    promptPlaceholderTh: 'เช่น ทำคลิปเปรียบเทียบด้วยภาพจริง 4 คู่เมนูกาแฟยอดฮิต พากย์ไทยเข้าใจง่าย',
+    promptPlaceholderEn: 'e.g. Create an English real-photo comparison Reel of 4 lookalike animals',
+    providerLabel: 'ผู้ช่วย AI',
+    fileImage: 'ไฟล์รูป',
+    fileMidi: 'ไฟล์ MIDI',
+    fileAttach: 'ไฟล์ประกอบ (ถ้ามี)',
+    melodyLabel: 'ทำนองตัวอย่าง',
+    melodyHint: 'ถ้าแนบ MIDI ระบบจะเล่นทำนองจากไฟล์นั้น',
+    seedLabel: 'ค่า Seed สำหรับสุ่มซ้ำ',
+    seedPlaceholder: 'สุ่มใหม่ทุกครั้ง',
+    silentLabel: 'ทำคลิปแบบไม่ใช้เสียงพากย์',
+    aspectLabel: 'สัดส่วนภาพ',
+    aspect916: 'แนวตั้ง 9:16',
+    aspect169: 'แนวนอน 16:9',
+    aspect11: 'สี่เหลี่ยม 1:1',
+    paletteLabel: 'ชุดสี',
+    durationPiano: 'ช่วงเล่นเพลง (วินาที)',
+    durationLabel: 'ความยาว (วินาที)',
+    durationPlaceholder: 'ตามสกิล',
+    fpsLabel: 'เฟรมต่อวินาที',
+    titleLabel: 'ชื่อคลิป',
+    startLabel: 'เริ่มจากวินาทีที่',
+    instrumentLabel: 'เครื่องดนตรี',
+    modelLabel: 'ชื่อโมเดล',
+    modelPlaceholder: 'ใช้ค่าเริ่มต้นของผู้ช่วย AI',
+    geminiRouteLabel: 'วิธีใช้ Gemini',
+    routeAuto: 'เลือกอัตโนมัติ',
+    routeStoryboard: 'สตอรีบอร์ดและแอนิเมชันในตัว',
+    routeCli: 'ใช้เทมเพลตผ่าน Gemini CLI',
+    storyboardVoiceLabel: 'ใส่เสียงพากย์ในสตอรีบอร์ด Gemini',
+    networkLabel: 'ให้ผู้ช่วยใช้แหล่งข้อมูลภายนอกและเรียกเสียงพากย์',
+    privacyHint: 'โจทย์และไฟล์ที่ผู้ช่วยอ่านอาจถูกส่งไปยังบริการ AI ที่เลือก',
+    watermarkModeLabel: 'ลายน้ำ',
+    wmDefault: 'ใช้จากหน้าตั้งค่า',
+    wmCustom: 'ตั้งสำหรับคลิปนี้',
+    wmOff: 'ไม่ใส่ลายน้ำ',
+    watermarkTextLabel: 'ข้อความลายน้ำ',
+    hintVoiceA: 'คลิปพร้อมเสียงพากย์ต้องใช้ ',
+    hintVoiceB: ' หรือเลือกทำคลิปแบบไม่ใช้เสียงพากย์ใน “ตั้งค่าเพิ่ม”',
+    hintSoundfontA: 'สกิลเปียโนต้องใช้ ',
+    hintSoundfontBtn: 'ไฟล์ SoundFont (.sf2)',
+    hintGemini: 'Gemini ใช้แอนิเมชันสตอรีบอร์ดในตัวเมื่อมี API Key และไม่ได้แนบไฟล์ งานที่แนบไฟล์ใช้ Gemini CLI',
+    errMaxFiles: 'แนบไฟล์ได้สูงสุด 4 ไฟล์',
+    errFileSize: 'ไฟล์แต่ละไฟล์ต้องไม่เกิน 40 MB',
+    errNetwork: 'ติดต่อเว็บไม่สำเร็จ',
+    submitting: 'กำลังส่งงาน…',
+    saved: 'บันทึกแล้ว',
+    keyStored: 'บันทึกคีย์ไว้แล้ว เว้นว่างเพื่อใช้คีย์เดิม',
+    keyEnv: 'กำลังใช้คีย์จากสภาพแวดล้อมของเครื่อง',
+    keyEmpty: 'ใช้คีย์เดียวกันสำหรับสั่งงาน Gemini และสร้างเสียงพากย์',
+    checking: 'กำลังตรวจ…',
+    found: 'พบ',
+    missing: 'ยังไม่พบ',
+    noPython: 'ยังไม่พบ Python',
+    missingPkgs: (list) => `แพ็กเกจที่ยังขาด · ${list}`,
+    pkgsReady: 'แพ็กเกจ Python พร้อม',
+    providerDocs: 'คู่มือผู้ให้บริการ',
+    testConnection: 'ทดสอบการเชื่อมต่อ',
+    testingConnection: 'กำลังส่งข้อความทดสอบ…',
+    providerMsg: {
+      ready: 'เชื่อมต่อได้ ผู้ช่วยตอบกลับแล้ว',
+      missing: 'ยังไม่พบโปรแกรมในเครื่องที่รันเว็บ',
+      auth: 'ยืนยันบัญชีหรือคีย์ไม่ได้ ตรวจวิธีเข้าสู่ระบบด้านบน',
+      quota: 'ถึงขีดจำกัดของบัญชีหรือคีย์',
+      runtime: 'โปรแกรมหรือ sandbox เริ่มทำงานไม่ได้ ตรวจการติดตั้งใน Terminal',
+      timeout: 'ผู้ช่วยตอบเกินเวลาที่กำหนด ลองอีกครั้ง',
+      failed: 'ผู้ช่วยไม่ตอบตามที่คาดไว้ ตรวจการตั้งค่าใน Terminal',
+    },
+    providerHelp: {
+      codex: ['npm install -g @openai/codex', 'codex login', 'เลือกเข้าสู่ระบบด้วยบัญชี ChatGPT'],
+      claude: ['ติดตั้ง Claude Code ตามคู่มือ', 'claude auth login', 'เข้าสู่ระบบบัญชี Claude ของคุณ'],
+      gemini: ['Gemini API Key', 'Gemini CLI (เสริม)', 'บันทึกคีย์ในหน้านี้เพื่อสร้างสตอรีบอร์ด ใช้ Gemini CLI หากต้องแนบไฟล์หรือใช้เทมเพลตเฉพาะ'],
+    },
+    secondsUnit: 'วินาที',
+    watchVideo: 'ดูวิดีโอ',
+    hideVideo: 'ซ่อนวิดีโอ',
+    downloadMp4: 'ดาวน์โหลด MP4',
+    cancel: 'ยกเลิก',
+    viewLog: 'ดูบันทึกงาน',
+    noLog: 'ไม่มีบันทึกเพิ่มเติม',
+  },
+  en: {
+    pageTitle: 'AIhubWebUI · Bilingual Video Studio',
+    navStudio: 'Create',
+    navHistory: 'Queue',
+    navSettings: 'Settings',
+    heroEyebrow: 'Bilingual Video Studio • Thai & English',
+    heroTitle: 'Create Videos from Skills',
+    heroSubtitle: 'Browse visual skill previews, choose Thai (TH) or English (EN) output, and render locally or with your AI assistant.',
+    catalogHeading: 'Skill Library',
+    searchLabel: 'Search skills',
+    searchPlaceholder: 'Search skills (EN / TH)…',
+    emptyCatalog: 'No skills match your search.',
+    backToCatalog: '← Back to skill library',
+    chooseSkill: 'Choose a skill',
+    modeQuick: 'Quick',
+    modeAdvanced: 'Advanced',
+    renderButton: 'Generate Video',
+    historyHeading: 'Render Queue',
+    historySubtitle: 'Track progress, preview completed clips, or download MP4 files.',
+    refreshJobs: 'Refresh',
+    emptyJobs: 'No video jobs yet.',
+    settingsHeading: 'Settings',
+    settingsSubtitle: 'Configure AI providers, local rendering tools, and defaults for this machine.',
+    servicesHeading: 'Services & Rendering',
+    labelGeminiKey: 'Gemini API Key',
+    phGeminiKey: 'API key for Gemini & TTS voiceover',
+    labelRemoveKey: 'Remove stored key',
+    labelDefaultProvider: 'Default AI Provider',
+    providerHint: 'Verify your account under Connect AI Providers on the right.',
+    labelDefaultWatermark: 'Default Watermark',
+    phWatermark: '@yourhandle (optional)',
+    labelThaiFont: 'Thai Template Font',
+    phThaiFont: 'Noto Sans Thai or Thonburi',
+    labelSoundfont: 'Piano SoundFont (.sf2)',
+    labelPython: 'Python Path',
+    phPython: 'Uses Python from npm run setup',
+    saveSettings: 'Save Settings',
+    connectProvidersHeading: 'Connect AI Providers',
+    connectProvidersDesc: 'Install and sign in via Terminal on this machine, then run a quick connection check.',
+    localToolsHeading: 'Local Tools',
+    localToolsDesc: 'Check FFmpeg, Python, and rendering tools installed on this machine.',
+    checkTools: 'Check Installation',
+    footerNote: 'All jobs, outputs, and keys stay locally on your computer.',
+    categories: { all: 'All', explainer: 'Explainer', puzzle: 'Puzzles', music: 'Music & Audio', art: 'Art & Animation' },
+    kinds: { guide: 'Guide', agent: 'AI Studio', direct: 'Instant Render' },
+    statuses: { queued: 'Queued', running: 'Rendering', done: 'Ready', failed: 'Failed', canceled: 'Canceled', interrupted: 'Interrupted' },
+    palettes: {
+      lavender: 'Lavender', original: 'Original Colors', cyan: 'Cyan', gold: 'Gold', emerald: 'Emerald',
+      rose_gold: 'Rose Gold', aurora_cyan: 'Aurora Cyan', sunset_amber: 'Sunset Amber', violet_dream: 'Violet Dream',
+    },
+    instruments: { felt_piano: 'Warm Felt Piano', concert_grand: 'Concert Grand', dreamy_celesta: 'Dreamy Celesta', lofi_rhodes: 'Lo-Fi Rhodes' },
+    skillCountAll: (n) => `${n} skills • TH / EN supported`,
+    skillCountFiltered: (v, t) => `Showing ${v} of ${t} skills`,
+    outputLangLabel: 'Video Output Language',
+    outputLangTh: '🇹🇭 ไทย (TH)',
+    outputLangEn: '🇬🇧 English (EN)',
+    promptLabel: 'Video Topic / Prompt',
+    promptPlaceholderTh: 'e.g. ทำคลิปเปรียบเทียบภาพจริง 4 คู่เมนูกาแฟยอดฮิต พากย์ไทยเข้าใจง่าย',
+    promptPlaceholderEn: 'e.g. Create an English real-photo comparison Reel of 4 lookalike animals',
+    providerLabel: 'AI Provider',
+    fileImage: 'Image File',
+    fileMidi: 'MIDI File',
+    fileAttach: 'Attachments (optional)',
+    melodyLabel: 'Built-in Melody',
+    melodyHint: 'Uploading a MIDI file overrides the built-in melody.',
+    seedLabel: 'Random Seed',
+    seedPlaceholder: 'Random every render',
+    silentLabel: 'Render without voiceover (silent)',
+    aspectLabel: 'Aspect Ratio',
+    aspect916: 'Vertical 9:16',
+    aspect169: 'Widescreen 16:9',
+    aspect11: 'Square 1:1',
+    paletteLabel: 'Color Palette',
+    durationPiano: 'Playback Length (sec)',
+    durationLabel: 'Duration (sec)',
+    durationPlaceholder: 'Skill default',
+    fpsLabel: 'Frame Rate (FPS)',
+    titleLabel: 'Video Title',
+    startLabel: 'Start Offset (sec)',
+    instrumentLabel: 'Instrument',
+    modelLabel: 'Model Override',
+    modelPlaceholder: 'Provider default',
+    geminiRouteLabel: 'Gemini Mode',
+    routeAuto: 'Auto',
+    routeStoryboard: 'Built-in Storyboard Animator',
+    routeCli: 'Skill Templates via Gemini CLI',
+    storyboardVoiceLabel: 'Enable Gemini TTS voiceover in storyboard',
+    networkLabel: 'Allow external data lookup & Gemini TTS voiceover',
+    privacyHint: 'Your prompt and attached files are sent to the selected AI provider.',
+    watermarkModeLabel: 'Watermark',
+    wmDefault: 'Use Settings Default',
+    wmCustom: 'Custom for This Video',
+    wmOff: 'No Watermark',
+    watermarkTextLabel: 'Watermark Text',
+    hintVoiceA: 'Narrated clips need a ',
+    hintVoiceB: ' or enable silent mode under Advanced.',
+    hintSoundfontA: 'Piano skills require a ',
+    hintSoundfontBtn: 'SoundFont (.sf2) file',
+    hintGemini: 'Gemini uses the built-in storyboard animator when an API key is set with no attachments; attachments use Gemini CLI.',
+    errMaxFiles: 'You can attach at most 4 files.',
+    errFileSize: 'Each file must be 40 MB or smaller.',
+    errNetwork: 'Could not reach AIhubWebUI.',
+    submitting: 'Queuing job…',
+    saved: 'Settings saved.',
+    keyStored: 'Key stored locally. Leave blank to keep the current key.',
+    keyEnv: 'Using GEMINI_API_KEY from environment.',
+    keyEmpty: 'Used for Gemini storyboard generation and Gemini 2.5 Flash TTS voiceover.',
+    checking: 'Checking…',
+    found: 'Found',
+    missing: 'Missing',
+    noPython: 'Python not found',
+    missingPkgs: (list) => `Missing packages · ${list}`,
+    pkgsReady: 'Python packages ready',
+    providerDocs: 'Provider Docs',
+    testConnection: 'Test Connection',
+    testingConnection: 'Testing connection…',
+    providerMsg: {
+      ready: 'Connected — provider responded.',
+      missing: 'CLI not found on this machine.',
+      auth: 'Authentication failed — check sign-in steps above.',
+      quota: 'Account or API key quota reached.',
+      runtime: 'CLI or sandbox failed to start — check Terminal setup.',
+      timeout: 'Provider timed out — please try again.',
+      failed: 'Unexpected provider response — check Terminal configuration.',
+    },
+    providerHelp: {
+      codex: ['npm install -g @openai/codex', 'codex login', 'Sign in with your ChatGPT account'],
+      claude: ['Install Claude Code CLI', 'claude auth login', 'Sign in with your Claude account'],
+      gemini: ['Gemini API Key', 'Gemini CLI (optional)', 'Save a key here for storyboard mode, or install Gemini CLI for full skill templates & attachments'],
+    },
+    secondsUnit: 'sec',
+    watchVideo: 'Preview',
+    hideVideo: 'Hide Video',
+    downloadMp4: 'Download MP4',
+    cancel: 'Cancel',
+    viewLog: 'View Log',
+    noLog: 'No additional log output.',
+  },
 };
-const statuses = { queued: 'รอคิว', running: 'กำลังสร้าง', done: 'เสร็จแล้ว', failed: 'ไม่สำเร็จ', canceled: 'ยกเลิก', interrupted: 'หยุดระหว่างงาน' };
-const paletteLabels = {
-  lavender: 'ลาเวนเดอร์', original: 'สีเดิมของภาพ', cyan: 'ฟ้า', gold: 'ทอง', emerald: 'เขียว',
-  rose_gold: 'โรสโกลด์', aurora_cyan: 'ออโรราสีฟ้า', sunset_amber: 'อำพันยามเย็น', violet_dream: 'ม่วง',
+
+const savedLang = (() => {
+  try { return localStorage.getItem('aihub.uiLang') === 'en' ? 'en' : 'th'; } catch { return 'th'; }
+})();
+
+const state = {
+  uiLang: savedLang,
+  outputLang: savedLang,
+  catalog: null,
+  settings: null,
+  selected: null,
+  category: 'all',
+  mode: 'quick',
+  page: 'studio',
+  signature: '',
+  busy: false,
 };
-const instrumentsLabels = { felt_piano: 'เปียโนเสียงนุ่ม', concert_grand: 'แกรนด์เปียโน', dreamy_celesta: 'เซเลสตา', lofi_rhodes: 'เปียโนไฟฟ้าโลไฟ' };
-const state = { catalog: null, settings: null, selected: null, category: 'all', mode: 'quick', page: 'studio', signature: '', busy: false };
-const numberFormat = new Intl.NumberFormat('th-TH', { maximumFractionDigits: 1 });
-const dateFormat = new Intl.DateTimeFormat('th-TH', { dateStyle: 'short', timeStyle: 'short' });
+
+const t = () => I18N[state.uiLang];
+const skillName = (s) => (state.uiLang === 'en' && s.nameEn ? s.nameEn : s.name);
+const skillDesc = (s) => (state.uiLang === 'en' && s.descriptionEn ? s.descriptionEn : s.description);
+
+function formatNumber(n) {
+  return new Intl.NumberFormat(state.uiLang === 'en' ? 'en-US' : 'th-TH', { maximumFractionDigits: 1 }).format(n);
+}
+function formatDate(d) {
+  return new Intl.DateTimeFormat(state.uiLang === 'en' ? 'en-US' : 'th-TH', { dateStyle: 'short', timeStyle: 'short' }).format(d);
+}
 
 function el(tag, { text, className, ...properties } = {}, children = []) {
   const node = document.createElement(tag);
@@ -41,13 +335,48 @@ async function api(path, { method = 'GET', body } = {}) {
   }
   const response = await fetch(path, { method, body, headers });
   const data = await response.json();
-  if (!response.ok) throw new Error(data.error || 'ติดต่อเว็บไม่สำเร็จ');
+  if (!response.ok) throw new Error(data.error || t().errNetwork);
   return data;
 }
 
 function status(node, message, error = false) {
   node.textContent = message;
   node.classList.toggle('error', error);
+}
+
+function applyUiLanguage() {
+  const dict = t();
+  document.documentElement.lang = state.uiLang;
+  document.title = dict.pageTitle;
+  for (const btn of $$('[data-ui-lang]')) {
+    btn.setAttribute('aria-pressed', String(btn.dataset.uiLang === state.uiLang));
+  }
+  for (const node of $$('[data-i18n]')) {
+    const key = node.dataset.i18n;
+    if (typeof dict[key] === 'string') node.textContent = dict[key];
+  }
+  $('#search').placeholder = dict.searchPlaceholder;
+  $('#gemini-key').placeholder = dict.phGeminiKey;
+  $('#settings-form').elements.watermark.placeholder = dict.phWatermark;
+  $('#settings-form').elements.thaiFont.placeholder = dict.phThaiFont;
+  if (state.settings) applySettings(state.settings);
+  if (state.catalog) {
+    renderFilters();
+    showCatalog();
+    setupProviders(state.catalog.providers);
+    if (state.selected) choose(state.selected);
+  }
+  state.signature = '';
+  if (state.page === 'history') void loadJobs(false);
+}
+
+for (const btn of $$('[data-ui-lang]')) {
+  btn.addEventListener('click', () => {
+    state.uiLang = btn.dataset.uiLang;
+    state.outputLang = state.uiLang;
+    try { localStorage.setItem('aihub.uiLang', state.uiLang); } catch {}
+    applyUiLanguage();
+  });
 }
 
 function changePage(page) {
@@ -64,16 +393,33 @@ function changePage(page) {
 }
 for (const item of $$('nav button')) item.addEventListener('click', () => changePage(item.dataset.page));
 
+function renderFilters() {
+  const target = $('#filters');
+  const dict = t();
+  const counts = { all: state.catalog.skills.length };
+  for (const s of state.catalog.skills) counts[s.category] = (counts[s.category] || 0) + 1;
+  target.replaceChildren(...Object.entries(dict.categories).map(([id, label]) =>
+    button(`${label} (${counts[id] || 0})`, (event) => {
+      state.category = id;
+      for (const item of target.children) item.setAttribute('aria-pressed', String(item === event.currentTarget));
+      showCatalog();
+    }, '', { 'aria-pressed': String(state.category === id) })));
+}
+
 function showCatalog() {
-  const search = $('#search').value.trim().toLocaleLowerCase('th');
-  const visible = state.catalog.skills.filter((skill) =>
-    (state.category === 'all' || state.category === skill.category) &&
-    `${skill.id} ${skill.name} ${skill.description}`.toLocaleLowerCase('th').includes(search));
+  const dict = t();
+  const search = $('#search').value.trim().toLowerCase();
+  const visible = state.catalog.skills.filter((skill) => {
+    const haystack = `${skill.id} ${skill.name} ${skill.nameEn || ''} ${skill.description} ${skill.descriptionEn || ''}`.toLowerCase();
+    return (state.category === 'all' || state.category === skill.category) && haystack.includes(search);
+  });
   $('#skill-count').textContent = visible.length === state.catalog.skills.length
-    ? `${visible.length} สกิล` : `${visible.length} จาก ${state.catalog.skills.length} สกิล`;
+    ? dict.skillCountAll(visible.length)
+    : dict.skillCountFiltered(visible.length, state.catalog.skills.length);
   $('#empty').hidden = visible.length > 0;
   $('#cards').replaceChildren(...visible.map((skill) => {
     const guide = skill.runner === 'guide';
+    const kindKey = guide ? 'guide' : skill.runner === 'agent' ? 'agent' : 'direct';
     const card = guide ? el('a', {
       className: 'skill-card',
       href: `https://github.com/itchampclub/AIhubSkill/blob/main/.agents/skills/${skill.id}/SKILL.md`,
@@ -81,15 +427,24 @@ function showCatalog() {
       rel: 'noopener noreferrer',
     }) : button('', () => {
       if (state.selected?.id !== skill.id) choose(skill);
-      $('#job-form').scrollIntoView({ block: 'start' });
+      if (window.innerWidth <= 820) {
+        $('#job-form').scrollIntoView({ block: 'start', behavior: 'smooth' });
+      }
       $('#chosen').focus({ preventScroll: true });
     }, 'skill-card', { 'aria-pressed': String(state.selected?.id === skill.id) });
     card.dataset.skill = skill.id;
+    const thumb = el('img', {
+      className: 'skill-thumb',
+      src: `/previews/${skill.id}.jpg`,
+      alt: skillName(skill),
+      loading: 'lazy',
+    });
     card.append(
-      el('span', {}, [
-        el('span', { text: skill.name, className: 'skill-name' }),
-        el('span', { text: skill.description, className: 'skill-summary' }),
-        el('span', { text: guide ? 'เปิดคู่มือ' : skill.runner === 'agent' ? 'ใช้ผู้ช่วย AI' : 'เรนเดอร์ในเครื่อง', className: 'skill-kind' }),
+      thumb,
+      el('span', { className: 'skill-body' }, [
+        el('span', { text: skillName(skill), className: 'skill-name' }),
+        el('span', { text: skillDesc(skill), className: 'skill-summary' }),
+        el('span', { text: dict.kinds[kindKey], className: `skill-kind ${kindKey}` }),
       ]),
     );
     return card;
@@ -99,7 +454,7 @@ $('#search').addEventListener('input', () => { if (state.catalog) showCatalog();
 $('#back-to-catalog').addEventListener('click', () => {
   const card = $$('#cards .skill-card').find((item) => item.dataset.skill === state.selected?.id);
   const target = card || $('#search');
-  target.scrollIntoView({ block: 'center' });
+  target.scrollIntoView({ block: 'center', behavior: 'smooth' });
   target.focus({ preventScroll: true });
 });
 
@@ -123,76 +478,111 @@ function toggle(label, name) {
 }
 
 function choose(skill) {
+  const dict = t();
+  const prevPrompt = $('#job-form').elements.prompt?.value || '';
   state.selected = skill;
   for (const card of $$('#cards .skill-card')) card.setAttribute('aria-pressed', String(card.dataset.skill === skill.id));
-  $('#chosen').textContent = skill.name;
-  $('#chosen-description').textContent = skill.description;
+  const thumb = $('#chosen-thumb');
+  thumb.src = `/previews/${skill.id}.jpg`;
+  thumb.alt = skillName(skill);
+  thumb.hidden = false;
+  const kindKey = skill.runner === 'guide' ? 'guide' : skill.runner === 'agent' ? 'agent' : 'direct';
+  const badge = $('#chosen-badge');
+  badge.textContent = dict.kinds[kindKey];
+  badge.className = `skill-kind ${kindKey}`;
+  $('#chosen').textContent = skillName(skill);
+  $('#chosen-description').textContent = skillDesc(skill);
   status($('#job-message'), '');
   const target = $('#job-fields');
   target.replaceChildren();
   const { runner } = skill;
+
+  if (runner === 'agent' || skill.voiced) {
+    const langHidden = el('input', { type: 'hidden', name: 'language', value: state.outputLang });
+    const pillRow = el('div', { className: 'output-lang-pills', role: 'group', 'aria-label': dict.outputLangLabel });
+    const updateLangPills = (lang) => {
+      state.outputLang = lang;
+      langHidden.value = lang;
+      for (const b of pillRow.children) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+      const ta = $('#job-form').elements.prompt;
+      if (ta) ta.placeholder = lang === 'en' ? dict.promptPlaceholderEn : dict.promptPlaceholderTh;
+    };
+    pillRow.append(
+      button(dict.outputLangTh, () => updateLangPills('th'), '', { 'aria-pressed': String(state.outputLang === 'th'), 'data-lang': 'th' }),
+      button(dict.outputLangEn, () => updateLangPills('en'), '', { 'aria-pressed': String(state.outputLang === 'en'), 'data-lang': 'en' }),
+    );
+    target.append(el('div', { className: 'output-lang-group' }, [
+      el('span', { className: 'output-lang-label', text: dict.outputLangLabel }),
+      pillRow,
+      langHidden,
+    ]));
+  }
+
   if (runner === 'agent') {
-    target.append(labeled('โจทย์คลิป', el('textarea', { name: 'prompt', required: true, maxLength: 6000,
-      placeholder: 'เช่น อธิบายว่าสิ่งนี้ทำงานอย่างไร ในคลิปภาษาไทยประมาณ 30 วินาที' })));
+    const ta = el('textarea', {
+      name: 'prompt', required: true, maxLength: 6000, value: prevPrompt,
+      placeholder: state.outputLang === 'en' ? dict.promptPlaceholderEn : dict.promptPlaceholderTh,
+    });
+    target.append(labeled(dict.promptLabel, ta));
     const provider = select('provider', Object.entries(state.catalog.providers), state.settings.provider);
-    target.append(labeled('ผู้ช่วย AI', provider));
+    target.append(labeled(dict.providerLabel, provider));
     provider.addEventListener('change', updateMode);
   }
   if (skill.input || runner === 'agent') {
     const image = skill.input === 'image';
     const midi = skill.input?.includes('midi');
-    target.append(labeled(image ? 'ไฟล์รูป' : midi ? 'ไฟล์ MIDI' : 'ไฟล์ประกอบ (ถ้ามี)', el('input', {
+    target.append(labeled(image ? dict.fileImage : midi ? dict.fileMidi : dict.fileAttach, el('input', {
       type: 'file', name: 'media', required: image || skill.input === 'midi', multiple: runner === 'agent',
       accept: image ? '.png,.jpg,.jpeg,.webp' : midi ? '.mid,.midi' : '.png,.jpg,.jpeg,.webp,.mid,.midi,.mp3,.wav,.m4a,.flac,.mp4,.webm,.mov',
     })));
   }
   if (runner === 'orbit') {
-    target.append(labeled('ทำนองตัวอย่าง', select('melody', state.catalog.melodies.map((item) => [item.id, item.title]), 'demo')));
-    target.append(el('p', { text: 'ถ้าแนบ MIDI ระบบจะเล่นทำนองจากไฟล์นั้น', className: 'hint' }));
+    target.append(labeled(dict.melodyLabel, select('melody', state.catalog.melodies.map((item) => [item.id, item.title]), 'demo')));
+    target.append(el('p', { text: dict.melodyHint, className: 'hint' }));
   }
-  if (skill.seeded) advanced(target, field('ค่า Seed สำหรับสุ่มซ้ำ', 'seed', { type: 'number', min: '0', max: '9007199254740991', placeholder: 'สุ่มใหม่ทุกครั้ง' }));
-  if (skill.voiced) advanced(target, toggle('ทำคลิปแบบไม่ใช้เสียงพากย์', 'silent'));
+  if (skill.seeded) advanced(target, field(dict.seedLabel, 'seed', { type: 'number', min: '0', max: '9007199254740991', placeholder: dict.seedPlaceholder }));
+  if (skill.voiced) advanced(target, toggle(dict.silentLabel, 'silent'));
   if (['stardust', 'agent'].includes(runner)) {
-    const formats = [['9:16', 'แนวตั้ง 9:16'], ['16:9', 'แนวนอน 16:9']];
-    if (runner === 'agent') formats.push(['1:1', 'สี่เหลี่ยม 1:1']);
-    advanced(target, labeled('สัดส่วนภาพ', select('aspect', formats)));
+    const formats = [['9:16', dict.aspect916], ['16:9', dict.aspect169]];
+    if (runner === 'agent') formats.push(['1:1', dict.aspect11]);
+    advanced(target, labeled(dict.aspectLabel, select('aspect', formats)));
   }
   if (state.catalog.palettes[runner]) {
-    const choices = state.catalog.palettes[runner].map((name) => [name, paletteLabels[name]]);
-    advanced(target, labeled('ชุดสี', select('palette', choices)));
+    const choices = state.catalog.palettes[runner].map((name) => [name, dict.palettes[name] || name]);
+    advanced(target, labeled(dict.paletteLabel, select('palette', choices)));
   }
   if (['stardust', 'agent', 'piano'].includes(runner)) {
     const [min, max, fallback] = { stardust: [3, 40, 13], piano: [2, 90, 30], agent: [5, 180, ''] }[runner];
-    const label = runner === 'piano' ? 'ช่วงเล่นเพลง (วินาที)' : 'ความยาว (วินาที)';
-    advanced(target, field(label, 'duration', { type: 'number', min: String(min), max: String(max), value: String(fallback), placeholder: 'ตามสกิล' }));
+    const label = runner === 'piano' ? dict.durationPiano : dict.durationLabel;
+    advanced(target, field(label, 'duration', { type: 'number', min: String(min), max: String(max), value: String(fallback), placeholder: dict.durationPlaceholder }));
   }
   if (runner === 'stardust' || runner === 'orbit') {
     const choices = (runner === 'orbit' ? [30, 60] : [24, 30, 60]).map((num) => [String(num), String(num)]);
-    advanced(target, labeled('เฟรมต่อวินาที', select('fps', choices, runner === 'orbit' ? '60' : '30')));
+    advanced(target, labeled(dict.fpsLabel, select('fps', choices, runner === 'orbit' ? '60' : '30')));
   }
-  if (runner === 'orbit' || runner === 'piano') advanced(target, field('ชื่อคลิป', 'title', { maxLength: 60 }));
-  if (runner === 'piano') advanced(target, field('เริ่มจากวินาทีที่', 'start', { type: 'number', min: '0', max: '3600', step: '.1', value: '0' }));
+  if (runner === 'orbit' || runner === 'piano') advanced(target, field(dict.titleLabel, 'title', { maxLength: 60 }));
+  if (runner === 'piano') advanced(target, field(dict.startLabel, 'start', { type: 'number', min: '0', max: '3600', step: '.1', value: '0' }));
   if (runner === 'orbit') {
-    advanced(target, labeled('เครื่องดนตรี', select('instrument', state.catalog.instruments.map((name) => [name, instrumentsLabels[name]]))));
+    advanced(target, labeled(dict.instrumentLabel, select('instrument', state.catalog.instruments.map((name) => [name, dict.instruments[name] || name]))));
   }
   if (runner === 'agent') {
-    advanced(target, field('ชื่อโมเดล', 'model', { maxLength: 100, placeholder: 'ใช้ค่าเริ่มต้นของผู้ช่วย AI' }));
+    advanced(target, field(dict.modelLabel, 'model', { maxLength: 100, placeholder: dict.modelPlaceholder }));
     const route = select('geminiRoute', [
-      ['auto', 'เลือกอัตโนมัติ'], ...(skill.requiresAgent ? [] : [['storyboard', 'สตอรีบอร์ดและแอนิเมชันในตัว']]), ['cli', 'ใช้เทมเพลตผ่าน Gemini CLI'],
+      ['auto', dict.routeAuto], ...(skill.requiresAgent ? [] : [['storyboard', dict.routeStoryboard]]), ['cli', dict.routeCli],
     ]);
-    advanced(target, labeled('วิธีใช้ Gemini', route));
+    advanced(target, labeled(dict.geminiRouteLabel, route));
     route.addEventListener('change', updateMode);
-    const voice = toggle('ใส่เสียงพากย์ในสตอรีบอร์ด Gemini', 'storyboardVoice');
+    const voice = toggle(dict.storyboardVoiceLabel, 'storyboardVoice');
     voice.querySelector('input').checked = Boolean(skill.narration);
     advanced(target, voice);
-    const network = toggle('ให้ผู้ช่วยใช้แหล่งข้อมูลภายนอกและเรียกเสียงพากย์', 'network');
+    const network = toggle(dict.networkLabel, 'network');
     network.querySelector('input').checked = Boolean(skill.narration && state.settings.geminiKeyConfigured);
     advanced(target, network);
-    target.append(el('p', { text: 'โจทย์และไฟล์ที่ผู้ช่วยอ่านอาจถูกส่งไปยังบริการ AI ที่เลือก', className: 'hint' }));
+    target.append(el('p', { text: dict.privacyHint, className: 'hint' }));
   }
-  const mode = select('watermarkMode', [['default', 'ใช้จากหน้าตั้งค่า'], ['custom', 'ตั้งสำหรับคลิปนี้'], ['off', 'ไม่ใส่ลายน้ำ']]);
-  advanced(target, labeled('ลายน้ำ', mode));
-  advanced(target, field('ข้อความลายน้ำ', 'watermark', { maxLength: 80, placeholder: '@ชื่อช่องของคุณ' }));
+  const mode = select('watermarkMode', [['default', dict.wmDefault], ['custom', dict.wmCustom], ['off', dict.wmOff]]);
+  advanced(target, labeled(dict.watermarkModeLabel, mode));
+  advanced(target, field(dict.watermarkTextLabel, 'watermark', { maxLength: 80, placeholder: dict.phWatermark }));
   mode.addEventListener('change', updateMode);
   updateMode();
   updateHint();
@@ -224,17 +614,18 @@ for (const item of $$('[data-mode]')) item.addEventListener('click', () => {
 });
 
 function updateHint() {
+  const dict = t();
   const skill = state.selected;
   const target = $('#setup-hint');
   target.replaceChildren();
   if (!skill || !state.settings) return;
   const silence = state.mode === 'advanced' && $('#job-form').elements.silent?.checked;
   if (skill.voiced && !silence && !state.settings.geminiKeyConfigured) {
-    target.append('คลิปพร้อมเสียงพากย์ต้องใช้ ', button('Gemini API Key', () => changePage('settings'), ''), ' หรือเลือกทำคลิปแบบไม่ใช้เสียงพากย์ใน “ตั้งค่าเพิ่ม”');
+    target.append(dict.hintVoiceA, button('Gemini API Key', () => changePage('settings'), ''), dict.hintVoiceB);
   } else if (['piano', 'orbit'].includes(skill.runner) && !state.settings.soundfontConfigured) {
-    target.append('สกิลเปียโนต้องใช้ ', button('ไฟล์ SoundFont (.sf2)', () => changePage('settings'), ''));
+    target.append(dict.hintSoundfontA, button(dict.hintSoundfontBtn, () => changePage('settings'), ''));
   } else if ($('#job-form').elements.provider?.value === 'gemini') {
-    target.append('Gemini ใช้แอนิเมชันสตอรีบอร์ดในตัวเมื่อมี API Key และไม่ได้แนบไฟล์ งานที่แนบไฟล์ใช้ Gemini CLI');
+    target.append(dict.hintGemini);
   }
   target.hidden = !target.childNodes.length;
   $('#render').disabled = state.busy;
@@ -244,10 +635,11 @@ $('#job-fields').addEventListener('change', updateHint);
 $('#job-form').addEventListener('submit', async (event) => {
   event.preventDefault();
   if (state.busy || !state.selected) return;
+  const dict = t();
   const form = event.currentTarget;
   const source = new FormData(form);
   const body = new FormData();
-  const spec = { skill: state.selected.id };
+  const spec = { skill: state.selected.id, language: state.outputLang };
   for (const [key, value] of source) {
     if (key === 'media') {
       if (value.size) body.append('media', value);
@@ -261,14 +653,14 @@ $('#job-form').addEventListener('submit', async (event) => {
   if (network && !network.disabled) spec.network = network.checked;
   const storyboardVoice = form.elements.storyboardVoice;
   if (storyboardVoice && !storyboardVoice.disabled) spec.storyboardVoice = storyboardVoice.checked;
-  if (body.getAll('media').length > 4) return status($('#job-message'), 'แนบไฟล์ได้สูงสุด 4 ไฟล์', true);
+  if (body.getAll('media').length > 4) return status($('#job-message'), dict.errMaxFiles, true);
   if (body.getAll('media').some((file) => file.size > 40 * 1024 * 1024)) {
-    return status($('#job-message'), 'ไฟล์แต่ละไฟล์ต้องไม่เกิน 40 MB', true);
+    return status($('#job-message'), dict.errFileSize, true);
   }
   body.append('job', JSON.stringify(spec));
   state.busy = true;
   updateHint();
-  status($('#job-message'), 'กำลังส่งงาน…');
+  status($('#job-message'), dict.submitting);
   try {
     await api('/api/jobs', { method: 'POST', body });
     status($('#job-message'), '');
@@ -282,16 +674,17 @@ $('#job-form').addEventListener('submit', async (event) => {
 });
 
 function applySettings(settings) {
+  const dict = t();
   state.settings = settings;
   const form = $('#settings-form');
   for (const key of ['python', 'soundfont', 'thaiFont', 'watermark', 'provider']) form.elements[key].value = settings[key];
-  form.elements.python.placeholder = settings.pythonDetected || 'ใช้ Python จาก npm run setup';
+  form.elements.python.placeholder = settings.pythonDetected || dict.phPython;
   $('#gemini-key').value = '';
   $('#remove-key').checked = false;
   $('#remove-key-row').hidden = !settings.geminiKeyStored;
   $('#key-state').textContent = settings.geminiKeyStored
-    ? 'บันทึกคีย์ไว้แล้ว เว้นว่างเพื่อใช้คีย์เดิม'
-    : settings.geminiKeyConfigured ? 'กำลังใช้คีย์จากสภาพแวดล้อมของเครื่อง' : 'ใช้คีย์เดียวกันสำหรับสั่งงาน Gemini และสร้างเสียงพากย์';
+    ? dict.keyStored
+    : settings.geminiKeyConfigured ? dict.keyEnv : dict.keyEmpty;
   updateHint();
 }
 
@@ -313,7 +706,7 @@ $('#settings-form').addEventListener('submit', async (event) => {
     applySettings(await api('/api/settings', { method: 'POST', body }));
     if ($('#job-form').elements.provider) $('#job-form').elements.provider.value = state.settings.provider;
     updateMode();
-    status($('#settings-message'), 'บันทึกแล้ว');
+    status($('#settings-message'), t().saved);
   } catch (error) {
     status($('#settings-message'), error.message, true);
   } finally {
@@ -322,16 +715,17 @@ $('#settings-form').addEventListener('submit', async (event) => {
 });
 
 $('#check-tools').addEventListener('click', async (event) => {
+  const dict = t();
   const trigger = event.currentTarget;
   trigger.disabled = true;
   const target = $('#tool-results');
-  target.replaceChildren(el('li', { text: 'กำลังตรวจ…' }));
+  target.replaceChildren(el('li', { text: dict.checking }));
   try {
     const result = await api('/api/tools');
     const tools = Object.entries(result.tools).map(([name, ready]) =>
-      el('li', { text: `${name} · ${ready ? 'พบ' : 'ยังไม่พบ'}`, className: ready ? '' : 'error' }));
-    const python = result.python ? `Python · ${result.python}` : 'ยังไม่พบ Python';
-    const packages = result.missing.length ? `แพ็กเกจที่ยังขาด · ${result.missing.join(', ')}` : 'แพ็กเกจ Python พร้อม';
+      el('li', { text: `${name} · ${ready ? dict.found : dict.missing}`, className: ready ? '' : 'error' }));
+    const python = result.python ? `Python · ${result.python}` : dict.noPython;
+    const packages = result.missing.length ? dict.missingPkgs(result.missing.join(', ')) : dict.pkgsReady;
     target.replaceChildren(el('li', { text: python }), el('li', { text: packages }), ...tools);
   } catch (error) {
     target.replaceChildren(el('li', { text: error.message, className: 'error' }));
@@ -341,35 +735,22 @@ $('#check-tools').addEventListener('click', async (event) => {
 });
 
 function setupProviders(providers) {
-  const instructions = {
-    codex: ['npm install -g @openai/codex', 'codex login', 'เลือกเข้าสู่ระบบด้วยบัญชี ChatGPT'],
-    claude: ['ติดตั้ง Claude Code ตามคู่มือ', 'claude auth login', 'เข้าสู่ระบบบัญชี Claude ของคุณ'],
-    gemini: ['Gemini API Key', 'Gemini CLI (เสริม)', 'บันทึกคีย์ในหน้านี้เพื่อสร้างสตอรีบอร์ด ใช้ Gemini CLI หากต้องแนบไฟล์หรือให้ผู้ช่วยสร้างฉากเอง'],
-  };
+  const dict = t();
   const docs = {
     codex: 'https://learn.chatgpt.com/docs/cli',
     claude: 'https://code.claude.com/docs/en/overview',
     gemini: 'https://geminicli.com/docs/get-started/authentication/',
   };
-  const messages = {
-    ready: 'เชื่อมต่อได้ ผู้ช่วยตอบกลับแล้ว',
-    missing: 'ยังไม่พบโปรแกรมในเครื่องที่รันเว็บ',
-    auth: 'ยืนยันบัญชีหรือคีย์ไม่ได้ ตรวจวิธีเข้าสู่ระบบด้านบน',
-    quota: 'ถึงขีดจำกัดของบัญชีหรือคีย์',
-    runtime: 'โปรแกรมหรือ sandbox เริ่มทำงานไม่ได้ ตรวจการติดตั้งใน Terminal',
-    timeout: 'ผู้ช่วยตอบเกินเวลาที่กำหนด ลองอีกครั้ง',
-    failed: 'ผู้ช่วยไม่ตอบตามที่คาดไว้ ตรวจการตั้งค่าใน Terminal',
-  };
   $('#provider-setup').replaceChildren(...Object.entries(providers).map(([id, name]) => {
-    const [install, login, help] = instructions[id];
+    const [install, login, help] = dict.providerHelp[id];
     const message = el('p', { className: 'form-message', 'aria-live': 'polite' });
-    const verify = button('ทดสอบการเชื่อมต่อ', async (event) => {
+    const verify = button(dict.testConnection, async (event) => {
       const trigger = event.currentTarget;
       trigger.disabled = true;
-      status(message, 'กำลังส่งข้อความทดสอบ…');
+      status(message, dict.testingConnection);
       try {
         const result = await api('/api/providers/check', { method: 'POST', body: { provider: id } });
-        status(message, messages[result.status] || messages.failed, result.status !== 'ready');
+        status(message, dict.providerMsg[result.status] || dict.providerMsg.failed, result.status !== 'ready');
       } catch (error) {
         status(message, error.message, true);
       } finally {
@@ -381,39 +762,46 @@ function setupProviders(providers) {
         el('code', { text: install }), document.createTextNode(' · '), el('code', { text: login }),
       ]),
       el('p', { text: help }),
-      el('p', {}, [el('a', { href: docs[id], text: 'คู่มือผู้ให้บริการ', target: '_blank', rel: 'noopener noreferrer' })]),
+      el('p', {}, [el('a', { href: docs[id], text: dict.providerDocs, target: '_blank', rel: 'noopener noreferrer' })]),
       verify, message,
     ]);
   }));
 }
 
 function jobCard(job) {
+  const dict = t();
   const date = new Date(job.createdAt);
+  const skillObj = state.catalog?.skills.find((s) => s.id === job.skill);
+  const displayTitle = job.title === skillObj?.name ? skillName(skillObj) : job.title;
   const header = el('header', {}, [
-    el('h3', { text: job.title }),
-    el('span', { className: `status ${job.status}`, text: statuses[job.status] || job.status }),
+    el('h3', { text: displayTitle }),
+    el('span', { className: `status ${job.status}`, text: dict.statuses[job.status] || job.status }),
+  ]);
+  const meta = el('div', { className: 'job-meta-row' }, [
+    el('time', { dateTime: job.createdAt, text: formatDate(date) }),
+    ...(job.language ? [el('span', { className: 'job-lang-pill', text: job.language.toUpperCase() })] : []),
   ]);
   const card = el('article', { className: 'job' }, [
-    header, el('time', { dateTime: job.createdAt, text: dateFormat.format(date) }),
+    header, meta,
     el('p', { text: job.message, className: job.status === 'failed' ? 'error' : '' }),
   ]);
   const actions = el('div', { className: 'job-actions' });
   const url = `/api/jobs/${job.id}`;
   if (job.video) {
-    card.append(el('p', { text: `${numberFormat.format(job.video.seconds)} วินาที · ${job.video.width}×${job.video.height}` }));
-    actions.append(button('ดูวิดีโอ', (event) => {
+    card.append(el('p', { text: `${formatNumber(job.video.seconds)} ${dict.secondsUnit} · ${job.video.width}×${job.video.height}` }));
+    actions.append(button(dict.watchVideo, (event) => {
       const video = card.querySelector('video');
       if (video) {
         video.remove();
-        event.currentTarget.textContent = 'ดูวิดีโอ';
+        event.currentTarget.textContent = dict.watchVideo;
       } else {
         card.append(el('video', { controls: true, preload: 'metadata', playsInline: true, src: `${url}/video` }));
-        event.currentTarget.textContent = 'ซ่อนวิดีโอ';
+        event.currentTarget.textContent = dict.hideVideo;
       }
-    }), el('a', { text: 'ดาวน์โหลด MP4', href: `${url}/video?download=1`, className: 'secondary' }));
+    }), el('a', { text: dict.downloadMp4, href: `${url}/video?download=1`, className: 'secondary' }));
   }
   if (['queued', 'running'].includes(job.status)) {
-    actions.append(button('ยกเลิก', async (event) => {
+    actions.append(button(dict.cancel, async (event) => {
       const trigger = event.currentTarget;
       trigger.disabled = true;
       try {
@@ -426,12 +814,12 @@ function jobCard(job) {
     }));
   }
   if (job.status === 'failed') {
-    actions.append(button('ดูบันทึกงาน', async () => {
+    actions.append(button(dict.viewLog, async () => {
       const log = card.querySelector('pre');
       if (log) return log.remove();
       try {
         const { log: text } = await api(`${url}/log`);
-        card.append(el('pre', { text: text || 'ไม่มีบันทึกเพิ่มเติม' }));
+        card.append(el('pre', { text: text || dict.noLog }));
       } catch (error) {
         card.append(el('p', { text: error.message, className: 'error' }));
       }
@@ -456,14 +844,14 @@ async function loadJobs(showError = false) {
     $('#job-count').textContent = count;
     if (state.page !== 'history') return;
     $('#empty-jobs').hidden = jobs.length > 0;
-    const signature = JSON.stringify(jobs);
+    const signature = `${state.uiLang}:${JSON.stringify(jobs)}`;
     if (state.signature === signature) return;
     state.signature = signature;
     const container = $('#jobs');
     const previous = new Map([...container.children].map((card) => [card.dataset.id, card]));
     jobs.forEach((job, index) => {
       let card = previous.get(job.id);
-      const data = JSON.stringify(job);
+      const data = `${state.uiLang}:${JSON.stringify(job)}`;
       if (!card || card.dataset.snapshot !== data) {
         const old = card;
         card = jobCard(job);
@@ -492,18 +880,8 @@ async function start() {
     [state.catalog, state.settings] = await Promise.all([api('/api/catalog'), api('/api/settings')]);
     const provider = $('#default-provider');
     provider.replaceChildren(...Object.entries(state.catalog.providers).map(([value, text]) => el('option', { value, text })));
-    setupProviders(state.catalog.providers);
-    applySettings(state.settings);
-    const target = $('#filters');
-    for (const [id, label] of Object.entries(categories)) {
-      target.append(button(label, (event) => {
-        state.category = id;
-        for (const item of target.children) item.setAttribute('aria-pressed', String(item === event.currentTarget));
-        showCatalog();
-      }, '', { 'aria-pressed': String(id === 'all') }));
-    }
-    choose(state.catalog.skills.find((skill) => skill.id === 'still-bird-puzzle-reel') || state.catalog.skills[0]);
-    showCatalog();
+    state.selected = state.catalog.skills.find((skill) => skill.id === 'photo-compare-guide-reel') || state.catalog.skills[0];
+    applyUiLanguage();
     await loadJobs();
     setInterval(() => { void loadJobs(); }, 1800);
   } catch (error) {

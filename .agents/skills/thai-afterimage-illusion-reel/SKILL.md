@@ -28,3 +28,7 @@ example-prompt: สร้างคลิป ภาพติดตา สีใ�
 - **หมวดหมู่:** ภาพลวงตาและการรับรู้ทางสายตา (Visual Perception & Optical Illusion)
 - **หัวข้อที่รองรับได้กว้างขึ้น:** ภาพติดตาสีตรงข้าม (Negative Afterimage), ภาพลวงตาความสว่างตัดกัน, จุดบอดของดวงตา (Blind Spot), ภาพลวงตาการเคลื่อนไหว (Motion Aftereffect), หรือ Troxler Fading
 - **โมชันกราฟิกตามเนื้อหา:** ปรับภาพทดสอบ ตัวนับถอยหลัง และภาพเฉลยกลไกเซลล์รับแสงในจอประสาทตาให้ตรงกับปรากฏการณ์ที่นำเสนอ
+
+## Bilingual Support (รองรับ 2 ภาษา: ไทย TH / อังกฤษ EN)
+- **Choose Output Language (`TH` or `EN`):** Users may request videos in **Thai (`TH`)** or **English (`EN`)**. Follow the requested language for all on-screen headlines, labels, captions, and voiceover scripts.
+- **Voiceover & Typography:** Synthesize narration in the chosen language in one continuous pass with **Gemini 2.5 Flash TTS** (`gemini-2.5-flash-preview-tts`, natural `1.0x` speed, default temperature). For Thai (`TH`), render text with **Noto Sans Thai** and avoid gendered endings (`ครับ`, `คะ`, `ค่ะ`) unless requested; for English (`EN`), use crisp geometric sans-serif typography and concise 3–6 word caption bursts.

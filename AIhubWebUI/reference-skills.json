@@ -2,113 +2,141 @@
   {
     "id": "pepper-grinder-cutaway-reel",
     "name": "ภาพตัดข้างของใช้กลไกมือ",
+    "nameEn": "Hand-Mechanism Cutaway",
     "seeded": false,
     "runner": "thai",
     "description": "ผ่ากลไกของใช้มือหมุนและอุปกรณ์ใกล้ตัว (เครื่องบดพริกไทย กุญแจ ปากกา ซิป ฯลฯ)",
+    "descriptionEn": "Cutaway diagram of hand-operated tools & everyday gadgets (grinders, locks, pens, zippers)",
     "category": "explainer"
   },
   {
     "id": "cochlea-frequency-reel",
     "name": "ทดสอบการได้ยินและคลื่นเสียง",
+    "nameEn": "Hearing & Frequency Test",
     "seeded": false,
     "runner": "thai",
     "description": "แผนภาพหู คอเคลีย และคลื่นความถี่เสียงจริง รองรับทุกย่านความถี่ (ปรับเสียงเบา)",
+    "descriptionEn": "Interactive cochlea diagram paired with calibrated real-time frequency tones (keep volume low)",
     "category": "music"
   },
   {
     "id": "hand-coordination-lanes-reel",
     "name": "กำมือ–แบมือสองเลน",
+    "nameEn": "Two-Lane Hand Coordination",
     "seeded": true,
     "runner": "thai",
     "description": "ทำท่าตามแถบที่วิ่งลงมาถึงเส้น มือซ้ายกับขวาแยกสี เล่นสามด่าน",
+    "descriptionEn": "3-stage color-coded left/right hand rhythm challenge matching scrolling lane bars",
     "category": "puzzle"
   },
   {
     "id": "cordless-drill-cutaway-reel",
     "name": "ภาพตัดข้างเครื่องมือไฟฟ้าและเฟือง",
+    "nameEn": "Power Tool & Gear Cutaway",
     "seeded": false,
     "runner": "thai",
     "description": "ผ่ามอเตอร์ ชุดเฟือง และกลไกหมุนของเครื่องมือไฟฟ้าและเครื่องใช้บ้าน (สว่าน เครื่องปั่น พัดลม ฯลฯ)",
+    "descriptionEn": "4-stage cutaway showing motor, planetary gears, clutch, and drive inside electric tools",
     "category": "explainer"
   },
   {
     "id": "breath-along-lungs-reel",
     "name": "ฝึกหายใจและผ่อนคลายตามภาพอวัยวะ",
+    "nameEn": "Guided Lung Breathing Exercise",
     "seeded": false,
     "runner": "thai",
     "description": "ภาพปอดและจังหวะหายใจเข้า-พัก-ออก รองรับทุกรูปแบบ (3-3-3-3, Box 4-4-4-4, 4-7-8, 4-6)",
+    "descriptionEn": "Animated lungs pacing inhale-hold-exhale patterns (3-3-3-3, Box 4-4-4-4, 4-7-8, 4-6)",
     "category": "explainer"
   },
   {
     "id": "five-round-number-hunt-reel",
     "name": "หาเลขซ่อน 5 รอบ",
+    "nameEn": "5-Round Hidden Number Hunt",
     "seeded": true,
     "runner": "thai",
     "description": "สุ่มเลขและตำแหน่ง รอบละสิบวินาที พร้อมเฉลยรอบละสองวินาที",
+    "descriptionEn": "Randomized 5-round visual number search with 10-second timer and 2-second reveal",
     "category": "puzzle"
   },
   {
     "id": "reactor-decay-heat-sonification-reel",
     "name": "แปลงกราฟข้อมูลและสมการเป็นเสียง CRT",
+    "nameEn": "CRT Data & Equation Sonification",
     "seeded": false,
     "runner": "thai",
     "description": "กราฟจำลองบนจอซีอาร์ทีและเสียงดนตรีที่สร้างจากสมการวิทยาศาสตร์หรือข้อมูลสถิติ",
+    "descriptionEn": "Retro CRT oscilloscope curves paired with musical sonification driven by scientific equations",
     "category": "explainer"
   },
   {
     "id": "eight-rhythm-switch-reel",
     "name": "เปลี่ยนจังหวะ 8 แบบ",
+    "nameEn": "8-Pattern Rhythm Switch",
     "seeded": false,
     "runner": "thai",
     "description": "ฝึกตบมือหรือเคาะตามวงกลม แปดรูปแบบบนจังหวะหลักคงที่",
+    "descriptionEn": "Clap or tap along to 8 escalating circular rhythm patterns over a steady pulse",
     "category": "music"
   },
   {
     "id": "spatial-grid-memory-reel",
     "name": "เกมจำตำแหน่งช่องสี",
+    "nameEn": "Spatial Color Grid Memory",
     "seeded": true,
     "runner": "thai",
     "description": "จำช่องสี เลือกจากสามตาราง แล้วดูเฉลย สุ่มห้ารอบ",
+    "descriptionEn": "5 randomized rounds: memorize colored grid cells, pick the matching board, and verify",
     "category": "puzzle"
   },
   {
     "id": "layered-orbit-audio-reel",
     "name": "วงโคจรเสียง 7 ชั้น",
+    "nameEn": "7-Layer Orbital Audio Loop",
     "seeded": false,
     "runner": "thai",
     "description": "จุดวิ่งผ่านโน้ตบนวงแหวน เพิ่มชั้นเสียงทีละชั้นและแพนตามตำแหน่ง",
+    "descriptionEn": "Orbiting beads trigger 7 layered musical voices with stereo panning around concentric rings",
     "category": "music"
   },
   {
     "id": "hand-foot-six-challenge-reel",
     "name": "เกมฝึกประสานมือ–เท้าและสมอง",
+    "nameEn": "Hand-Foot Brain Coordination",
     "seeded": false,
     "runner": "thai",
     "description": "ภาพมุมมองผู้เล่นชวนลองทำท่าประสานมือ-เท้าและสมองสองซีกหลายรูปแบบ",
+    "descriptionEn": "First-person brain-teaser guide challenging simultaneous hand and foot coordination moves",
     "category": "puzzle"
   },
   {
     "id": "civilian-fission-pixel-reel",
     "name": "จำลองฟิสิกส์และพลังงานแบบพิกเซล",
+    "nameEn": "Pixel Physics & Energy Simulation",
     "seeded": false,
     "runner": "thai",
     "description": "ภาพพิกเซลระดับอะตอมอธิบายพลังงานและฟิสิกส์ (ฟิชชัน โซลาร์เซลล์ แบตเตอรี่ ลม ฯลฯ)",
+    "descriptionEn": "Atomic-scale pixel simulation illustrating energy conversion (fission, solar, batteries, wind)",
     "category": "explainer"
   },
   {
     "id": "thai-afterimage-illusion-reel",
     "name": "ภาพลวงตาและการรับรู้ทางสายตา",
+    "nameEn": "Optical & Afterimage Illusion",
     "seeded": false,
     "runner": "thai",
     "description": "ทดลองภาพลวงตา (ภาพติดตา สีตัดกัน จุดบอด การเคลื่อนไหว) พร้อมเฉลยกลไกตาและสมอง",
+    "descriptionEn": "Interactive afterimage, contrast, and blind-spot illusions explaining visual perception",
     "category": "puzzle"
   },
   {
     "id": "drum-groove-building-reel",
     "name": "ฝึกกลองชุดทีละชั้น",
+    "nameEn": "Layered Drum Groove Builder",
     "seeded": false,
     "runner": "thai",
     "description": "เล่นจังหวะต้นฉบับ 90 จังหวะต่อนาที เพิ่มกระเดื่อง สแนร์ และไฮแฮตตามลำดับ",
+    "descriptionEn": "Build a 90 BPM drum groove step by step layering kick, snare, and hi-hat visually",
     "category": "music"
   }
 ]

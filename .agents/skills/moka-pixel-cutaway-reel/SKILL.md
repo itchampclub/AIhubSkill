@@ -38,3 +38,7 @@ python3 scripts/render.py --output example.mp4
 - **หมวดหมู่:** กลไกความร้อนและของไหลแบบพิกเซล (Thermal & Fluid Appliance Pixel Cutaway)
 - **หัวข้อที่รองรับได้กว้างขึ้น:** หม้อโมก้า, เครื่องชงเอสเพรสโซ, หม้ออัดแรงดัน, หม้อหุงข้าวไฟฟ้า, กาต้มน้ำตัดไฟอัตโนมัติ, หม้อทอดไร้น้ำมัน, กระติกสุญญากาศ, หรือตู้เย็นระบบคอมเพรสเซอร์
 - **โมชันกราฟิกตามเนื้อหา:** ออกแบบภาพพิกเซลตัดข้างและอนุภาคความร้อน/แรงดัน/ของเหลวให้ตรงกับโครงสร้างจริงของอุปกรณ์นั้น (เช่น น้ำเดือดเป็นไอน้ำ ลมร้อนหมุนเวียน หรือแถบไบเมทัลตัดไฟ)
+
+## Bilingual Support (รองรับ 2 ภาษา: ไทย TH / อังกฤษ EN)
+- **Choose Output Language (`TH` or `EN`):** Users may request videos in **Thai (`TH`)** or **English (`EN`)**. Follow the requested language for all on-screen headlines, labels, captions, and voiceover scripts.
+- **Voiceover & Typography:** Synthesize narration in the chosen language in one continuous pass with **Gemini 2.5 Flash TTS** (`gemini-2.5-flash-preview-tts`, natural `1.0x` speed, default temperature). For Thai (`TH`), render text with **Noto Sans Thai** and avoid gendered endings (`ครับ`, `คะ`, `ค่ะ`) unless requested; for English (`EN`), use crisp geometric sans-serif typography and concise 3–6 word caption bursts.

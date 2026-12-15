@@ -32,3 +32,7 @@ Create lively, shareable 9:16 vertical Thai list-style explainer Reels (`720×12
    - Use deterministic `@napi-rs/canvas` (`scripts/render.cjs`) piping raw RGBA directly to FFmpeg (`libx264`, `yuv420p`, `30fps`) with smooth 10-frame cross-dissolves between acts.
    - Keep `WATERMARK` blank by default (set via `WATERMARK` env var only when requested) and never display raw timestamps (`00:00`).
    - Verify with `verify_flicker.py` (**0 non-transition flicker frames**).
+
+## Bilingual Support (รองรับ 2 ภาษา: ไทย TH / อังกฤษ EN)
+- **Choose Output Language (`TH` or `EN`):** Users may request videos in **Thai (`TH`)** or **English (`EN`)**. Follow the requested language for all on-screen headlines, labels, captions, and voiceover scripts.
+- **Voiceover & Typography:** Synthesize narration in the chosen language in one continuous pass with **Gemini 2.5 Flash TTS** (`gemini-2.5-flash-preview-tts`, natural `1.0x` speed, default temperature). For Thai (`TH`), render text with **Noto Sans Thai** and avoid gendered endings (`ครับ`, `คะ`, `ค่ะ`) unless requested; for English (`EN`), use crisp geometric sans-serif typography and concise 3–6 word caption bursts.

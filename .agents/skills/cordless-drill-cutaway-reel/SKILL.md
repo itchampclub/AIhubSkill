@@ -34,3 +34,7 @@ example-prompt: สร้างคลิป ข้างในสว่านไ
 - **หมวดหมู่:** กลไกเครื่องมือไฟฟ้าและระบบหมุน (Power Tool & Rotary Mechanism Cutaway)
 - **หัวข้อที่รองรับได้กว้างขึ้น:** สว่านไร้สาย, หินเจียร, เครื่องปั่นน้ำผลไม้, แปรงสีฟันไฟฟ้า, พัดลมไร้ใบพัด, มอเตอร์เครื่องซักผ้า, หรือชุดเกียร์ดาวเคราะห์ในจักรยานไฟฟ้า
 - **โมชันกราฟิกตามเนื้อหา:** วาดภาพตัดข้าง 4 ช่วงให้ตรงกับชิ้นส่วนจริงของอุปกรณ์นั้น ๆ (แหล่งพลังงาน → มอเตอร์/ขดลวด → ระบบส่งกำลัง/เฟือง → หัวทำงาน) พร้อมทิศทางการหมุนและป้ายชี้เฉพาะอุปกรณ์
+
+## Bilingual Support (รองรับ 2 ภาษา: ไทย TH / อังกฤษ EN)
+- **Choose Output Language (`TH` or `EN`):** Users may request videos in **Thai (`TH`)** or **English (`EN`)**. Follow the requested language for all on-screen headlines, labels, captions, and voiceover scripts.
+- **Voiceover & Typography:** Synthesize narration in the chosen language in one continuous pass with **Gemini 2.5 Flash TTS** (`gemini-2.5-flash-preview-tts`, natural `1.0x` speed, default temperature). For Thai (`TH`), render text with **Noto Sans Thai** and avoid gendered endings (`ครับ`, `คะ`, `ค่ะ`) unless requested; for English (`EN`), use crisp geometric sans-serif typography and concise 3–6 word caption bursts.

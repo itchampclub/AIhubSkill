@@ -28,3 +28,7 @@ example-prompt: สร้างคลิป แปลงกราฟความ
 - **หมวดหมู่:** แปลงข้อมูลและสมการเป็นเสียง (Data & Equation Sonification CRT)
 - **หัวข้อที่รองรับได้กว้างขึ้น:** กราฟการคายความร้อน, ครึ่งชีวิตกัมมันตรังสี, อุณหภูมิโลกย้อนหลัง, อัตราการเต้นหัวใจและคลื่นสมอง, ดอกเบี้ยทบต้น, หรือสมการคลื่นและฟังก์ชันคณิตศาสตร์
 - **โมชันกราฟิกตามเนื้อหา:** เปลี่ยนแกนกราฟ หน่วยวัด สมการ และโทนเสียงสังเคราะห์ให้สอดคล้องกับพฤติกรรมของข้อมูลจริงในหัวข้อนั้น
+
+## Bilingual Support (รองรับ 2 ภาษา: ไทย TH / อังกฤษ EN)
+- **Choose Output Language (`TH` or `EN`):** Users may request videos in **Thai (`TH`)** or **English (`EN`)**. Follow the requested language for all on-screen headlines, labels, captions, and voiceover scripts.
+- **Voiceover & Typography:** Synthesize narration in the chosen language in one continuous pass with **Gemini 2.5 Flash TTS** (`gemini-2.5-flash-preview-tts`, natural `1.0x` speed, default temperature). For Thai (`TH`), render text with **Noto Sans Thai** and avoid gendered endings (`ครับ`, `คะ`, `ค่ะ`) unless requested; for English (`EN`), use crisp geometric sans-serif typography and concise 3–6 word caption bursts.

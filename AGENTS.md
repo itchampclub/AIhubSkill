@@ -1,34 +1,48 @@
-# AIhubSkill onboarding for AI assistants
+# AIhubSkill Onboarding for AI Assistants (คู่มือสำหรับผู้ช่วย AI • TH / EN)
 
-When a user shares [this repository URL](https://github.com/itchampclub/AIhubSkill) to explore or use AIhubSkill, ask in their language before installing anything:
+AIhubSkill supports **Bilingual Video Creation (`TH` / `EN`)** across all **67 skills** and **AIhubWebUI**.
 
-> ต้องการแบบไหน — (1) ให้ช่วยเลือกและลองใช้สกิลในแชต (2) ติดตั้งเฉพาะสกิล หรือ (3) ติดตั้งสกิลพร้อม AIhubWebUI?
+When a user shares [this repository URL](https://github.com/itchampclub/AIhubSkill) to explore or use AIhubSkill, reply in the user's language (`TH` or `EN`) and ask before installing anything:
 
-Use phrasing appropriate to the user's language. If they already picked a mode, continue with it. If they want just the WebUI, it can use the included skills directly. When they have a topic, recommend relevant skills from the [README](README.md) and the [full catalog](.agents/skills/). Use the confirmed target environment and only ask for choices you cannot infer.
+- **Thai:**
+  > ต้องการแบบไหน — (1) ให้ช่วยเลือกและลองใช้สกิลในแชต (2) ติดตั้งเฉพาะสกิล หรือ (3) ติดตั้งสกิลพร้อม AIhubWebUI? และต้องการทำคลิปเป็น **ภาษาไทย (TH)** หรือ **ภาษาอังกฤษ (EN)**?
+- **English:**
+  > How would you like to get started — (1) pick and run a skill directly in chat, (2) install specific skills, or (3) install skills together with AIhubWebUI? Also let me know whether you want the video in **Thai (TH)** or **English (EN)**.
 
-## Use a skill in this conversation
+If they already picked a mode or language, continue directly. When they share a topic, recommend matching skills from [README.md](README.md) (Thai), [README.en.md](README.en.md) (English), and the [full catalog](.agents/skills/).
 
-Read `.agents/skills/<skill-id>/SKILL.md` and the referenced files needed for the task. Follow that workflow for this conversation. Report which skill you used. This mode does not change any files merely to load a skill. If rendering requires tools you lack, help with the parts you can produce, such as a script or storyboard.
+## Language Policy (นโยบาย 2 ภาษา TH / EN)
 
-## Install in the user's workspace
+- Every skill supports generating videos in **Thai (`TH`)** or **English (`EN`)** based on the user's request or the `language` selector in `AIhubWebUI`.
+- **Voiceover:** Always use **Gemini 2.5 Flash TTS** (`gemini-2.5-flash-preview-tts`, default temperature, natural `1.0x` speed, one continuous pass) in the chosen language. In Thai (`TH`), keep neutral phrasing (avoid `ครับ`, `คะ`, `ค่ะ` unless explicitly requested).
+- **Typography & Watermark:** Use **Noto Sans Thai** for Thai text and clean sans-serif for English. Leave the watermark blank by default unless the user specifies one, and never display raw `00:00` timestamps.
 
-Use this path only if you can run commands and write to the user's intended workspace or machine. Confirm the agent, scope and selected skill IDs. Prefer the project scope unless the user wants global installation. Read [the installer](install.py), [platform instructions](docs/install.md) and the selected skill files before executing anything from the repository.
+## Use a Skill in This Conversation (ลองใช้ในแชต)
 
-Use the GitHub checkout or source ZIP and keep the repository folder separate from the target project. Run the following from the source folder. Replace the project path and skill ID with the confirmed values.
+Read `.agents/skills/<skill-id>/SKILL.md` and the referenced files needed for the task. Follow that workflow for the requested language (`TH` or `EN`). Report which skill you used. This mode does not change any repository files merely to load a skill.
+
+## Install in the User's Workspace (ติดตั้งในเครื่อง)
+
+Use this path only if you can run commands and write to the user's intended workspace. Confirm the agent, scope, and selected skill IDs. Prefer project scope unless the user asks for global scope. Read [install.py](install.py) and [docs/install.md](docs/install.md) first.
 
 ```sh
 python3 install.py list
-python3 install.py install codex --project "/path/to/project" --skill stardust-particle-image
+python3 install.py install codex --project "/path/to/project" --skill photo-compare-guide-reel
 ```
 
-Agent IDs are `codex`, `claude` (Claude Code), `gemini` (Gemini CLI), `antigravity`, `cursor` and `copilot`. Repeat `--skill` for multiple skills. Omit it only when the user explicitly wants all skills. Use `--user` only for global scope. On native Windows use `py -3` if available. Verify the installed `SKILL.md` at each path reported by the installer. Report the covered scope and any existing copies or missing prerequisites. Reload the agent's skill list or start a new session where required by that app.
+Agent IDs: `codex`, `claude` (Claude Code), `gemini` (Gemini CLI), `antigravity`, `cursor`, and `copilot`. Repeat `--skill` for multiple skills; omit it only when installing all skills. Use `--user` only for global scope.
 
-## Add AIhubWebUI
+## Add AIhubWebUI (ติดตั้งเว็บสตูดิโอ 2 ภาษา)
 
-Read [WebUI setup](AIhubWebUI/README.md) first. Keep the whole source folder together because the WebUI reads its adjacent skill catalog. Install in the intended environment using `python3 install.py webui`. This runs the project's locked npm setup and creates a local Python virtual environment. Check the documented rendering tools and handle missing dependencies with the permissions and package manager available on that machine. Ask for any required system permission through the host's normal approval flow.
+Read [AIhubWebUI/README.md](AIhubWebUI/README.md) first. Keep the whole repository folder together so the WebUI reads its adjacent `.agents/skills/` catalog and `docs/previews/` thumbnails.
 
-If the user wants the web app running, use `python3 install.py start` and verify that `http://127.0.0.1:8787/api/catalog` responds (adjust for `PORT`). Report the browser URL only after checking where the web server is running. Provider sign-in and keys use the app's normal secure flow.
+```sh
+python3 install.py webui
+python3 install.py start
+```
 
-## Browser-only or remote AI
+Verify `http://127.0.0.1:8787/api/catalog` responds (adjust for `PORT`). The WebUI provides an instant **TH | EN** interface toggle and a **Video Output Language (`TH` / `EN`)** selector.
 
-If the user wants installation but your environment cannot reach their machine, explain that boundary. Offer to use the skill in the conversation, or prepare the selected skill ZIPs using `python3 install.py zip --output dist --skill <skill-id>` when tools are available. Follow the host's documented import flow and report whether you prepared or actually imported the ZIP. For self-service, link to the [installer menu](docs/install.md#installer) and the [web app import instructions](docs/install.md#ใช้บนเว็บ).
+## Browser-Only or Remote AI
+
+If your environment cannot access the user's machine, explain that boundary and offer to run the workflow directly in chat or export portable skill ZIPs via `python3 install.py zip --output dist --skill <skill-id>`. Link to [docs/install.md](docs/install.md).

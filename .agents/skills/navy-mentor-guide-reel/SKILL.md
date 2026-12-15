@@ -31,3 +31,7 @@ Create authoritative yet approachable 9:16 vertical Thai practical-guide Reels (
 3. **Zero-Flicker 30fps Rendering:**
    - Render deterministically via `@napi-rs/canvas` (`scripts/render.cjs`) piped directly to FFmpeg with 10-frame cross-dissolves.
    - Keep `WATERMARK` blank by default, never show raw timestamps (`00:00`), and confirm **0 non-transition flicker frames** via `verify_flicker.py`.
+
+## Bilingual Support (รองรับ 2 ภาษา: ไทย TH / อังกฤษ EN)
+- **Choose Output Language (`TH` or `EN`):** Users may request videos in **Thai (`TH`)** or **English (`EN`)**. Follow the requested language for all on-screen headlines, labels, captions, and voiceover scripts.
+- **Voiceover & Typography:** Synthesize narration in the chosen language in one continuous pass with **Gemini 2.5 Flash TTS** (`gemini-2.5-flash-preview-tts`, natural `1.0x` speed, default temperature). For Thai (`TH`), render text with **Noto Sans Thai** and avoid gendered endings (`ครับ`, `คะ`, `ค่ะ`) unless requested; for English (`EN`), use crisp geometric sans-serif typography and concise 3–6 word caption bursts.

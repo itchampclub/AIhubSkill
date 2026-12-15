@@ -120,6 +120,12 @@ process.stdin.setEncoding('utf8').on('data', (chunk) => { prompt += chunk; }).on
     if (folder.isDirectory() && (await readdir(join(skillsPath, folder.name))).includes('SKILL.md')) bundled.push(folder.name);
   }
   assert.deepEqual(catalog.skills.map(({ id }) => id).sort(), bundled.sort());
+  assert.deepEqual(Object.keys(catalog.languages).sort(), ['en', 'th']);
+  assert.ok(catalog.skills.every((skill) => skill.nameEn && skill.descriptionEn));
+  const previewRes = await fetch(base + '/previews/photo-compare-guide-reel.jpg');
+  assert.equal(previewRes.status, 200);
+  assert.equal(previewRes.headers.get('content-type'), 'image/jpeg');
+  assert.equal((await fetch(base + '/previews/nonexistent-skill.jpg')).status, 404);
   for (const id of newPresets) {
     assert.equal(catalog.skills.find((skill) => skill.id === id)?.runner, 'agent');
   }
@@ -156,8 +162,9 @@ process.stdin.setEncoding('utf8').on('data', (chunk) => { prompt += chunk; }).on
     const check = await post('/api/providers/check', { provider, route: 'cli' });
     assert.equal(check.status, 200);
     assert.deepEqual(await check.json(), { status: 'ready' });
-    const [code, aiJob] = await queue({ skill: 'ascii-code-art-reel', prompt: 'แอนิเมชันตัวอย่าง', provider, geminiRoute: 'cli' });
+    const [code, aiJob] = await queue({ skill: 'ascii-code-art-reel', prompt: 'Sample animation', language: 'en', provider, geminiRoute: 'cli' });
     assert.equal(code, 202);
+    assert.equal(aiJob.language, 'en');
     await waitFor(async () => (await getJob(aiJob.id)).status === 'done');
   }
   for (const skill of newPresets) {

@@ -29,3 +29,7 @@ example-prompt: สร้างคลิป ฟิชชันในโรงไ
 - **หมวดหมู่:** ฟิสิกส์อนุภาคและพลังงานสะอาดแบบพิกเซล (Pixel Physics & Energy Simulation)
 - **หัวข้อที่รองรับได้กว้างขึ้น:** นิวเคลียร์ฟิชชันในโรงไฟฟ้า, แผงโซลาร์เซลล์เปลี่ยนแสงเป็นไฟฟ้า, กังหันลมและไดนาโม, การไหลของไอออนในแบตเตอรี่ลิเธียม, ปรากฏการณ์เรือนกระจก, หรือการนำและพาความร้อน
 - **โมชันกราฟิกตามเนื้อหา:** ปรับแบบจำลองอนุภาค แหล่งพลังงาน และวงจรส่งต่อพลังงานในสไตล์พิกเซลให้ตรงกับหลักฟิสิกส์ของหัวข้อนั้น ๆ อย่างแม่นยำ
+
+## Bilingual Support (รองรับ 2 ภาษา: ไทย TH / อังกฤษ EN)
+- **Choose Output Language (`TH` or `EN`):** Users may request videos in **Thai (`TH`)** or **English (`EN`)**. Follow the requested language for all on-screen headlines, labels, captions, and voiceover scripts.
+- **Voiceover & Typography:** Synthesize narration in the chosen language in one continuous pass with **Gemini 2.5 Flash TTS** (`gemini-2.5-flash-preview-tts`, natural `1.0x` speed, default temperature). For Thai (`TH`), render text with **Noto Sans Thai** and avoid gendered endings (`ครับ`, `คะ`, `ค่ะ`) unless requested; for English (`EN`), use crisp geometric sans-serif typography and concise 3–6 word caption bursts.

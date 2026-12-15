@@ -28,3 +28,7 @@ example-prompt: สร้างคลิป ได้ยินเสียงส
 - **หมวดหมู่:** เสียง การได้ยิน และอะคูสติก (Audio Frequency & Acoustic Science)
 - **หัวข้อที่รองรับได้กว้างขึ้น:** ทดสอบช่วงความถี่เสียงสูงตามวัย (8–18 kHz), ทดสอบเบสและซับเบสหูฟัง (20–200 Hz), เปรียบเทียบเสียงโมโนกับสเตอริโอ, การแยกโน้ตและฮาร์มอนิกของเครื่องดนตรี, หรือการป้องกันหูเสื่อมจากเสียงดัง (เดซิเบลปลอดภัย)
 - **โมชันกราฟิกตามเนื้อหา:** เปลี่ยนภาพกายวิภาคหรือแผนภาพอะคูสติกให้ตรงกับหัวข้อ (เช่น เยื่อแก้วหู กระดูกหู คอเคลีย สเปกตรัมความถี่ หรือระดับความดันเสียงเดซิเบล) พร้อมคำเตือนลดระดับเสียงทุกครั้งที่มีโทนความถี่สูง
+
+## Bilingual Support (รองรับ 2 ภาษา: ไทย TH / อังกฤษ EN)
+- **Choose Output Language (`TH` or `EN`):** Users may request videos in **Thai (`TH`)** or **English (`EN`)**. Follow the requested language for all on-screen headlines, labels, captions, and voiceover scripts.
+- **Voiceover & Typography:** Synthesize narration in the chosen language in one continuous pass with **Gemini 2.5 Flash TTS** (`gemini-2.5-flash-preview-tts`, natural `1.0x` speed, default temperature). For Thai (`TH`), render text with **Noto Sans Thai** and avoid gendered endings (`ครับ`, `คะ`, `ค่ะ`) unless requested; for English (`EN`), use crisp geometric sans-serif typography and concise 3–6 word caption bursts.

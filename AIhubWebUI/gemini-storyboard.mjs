@@ -70,10 +70,13 @@ export function validateStoryboard(raw) {
   };
 }
 
-export async function createStoryboard({ key, model, skill, brief, seconds, signal, allowReference = false }) {
+export async function createStoryboard({ key, model, skill, brief, seconds, language = 'th', signal, allowReference = false }) {
+  const langLine = language === 'en'
+    ? 'Write ALL titles, headings, and narration captions in crisp, natural English.'
+    : 'Write ALL titles, headings, and narration captions in natural neutral Thai (avoid ครับ/ค่ะ/คะ unless requested).';
   const prompt = [
     'Write a short original video storyboard using the user brief. Return JSON only.',
-    'Use Thai by default; honor an explicitly requested language. Use 3 to 5 scenes with a hook, clear progression, and a takeaway.',
+    `${langLine} Use 3 to 5 scenes with a hook, clear progression, and a takeaway.`,
     'Title at most 65 characters, heading at most 55, caption at most 150. Write captions as short sentences suitable for narration.',
     'Use a visual from the schema: orbit for circular motion, grid for pixels, wave for signals, layers for cross-sections, spark for abstract particles.',
     'Do not include a URL, a file path, code, a raw timestamp, or someone else’s branding. Avoid unverified claims.',

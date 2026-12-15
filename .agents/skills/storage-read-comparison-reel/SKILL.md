@@ -38,3 +38,7 @@ python3 scripts/render.py --output example.mp4
 - **หมวดหมู่:** เปรียบเทียบเทคโนโลยีและระบบคอมพิวเตอร์ (Tech Hardware & System Comparison)
 - **หัวข้อที่รองรับได้กว้างขึ้น:** HDD vs SSD, RAM vs ROM/SSD, Wi-Fi 6 vs 5G, OLED vs LCD, USB-C vs Lightning, CPU vs GPU, หรือชาร์จเร็วแบบสาย vs ไร้สาย
 - **โมชันกราฟิกตามเนื้อหา:** สร้างภาพจำลองการทำงานภายในของทั้งสองฝั่งแบบเคียงข้างกัน (เช่น จานหมุนกับชิปแฟลช หรือพิกเซลเปล่งแสงเองกับไฟแบ็กไลต์) พร้อมเทียบประสิทธิภาพทั้งแบบต่อเนื่องและแบบสุ่ม/ใช้งานจริง
+
+## Bilingual Support (รองรับ 2 ภาษา: ไทย TH / อังกฤษ EN)
+- **Choose Output Language (`TH` or `EN`):** Users may request videos in **Thai (`TH`)** or **English (`EN`)**. Follow the requested language for all on-screen headlines, labels, captions, and voiceover scripts.
+- **Voiceover & Typography:** Synthesize narration in the chosen language in one continuous pass with **Gemini 2.5 Flash TTS** (`gemini-2.5-flash-preview-tts`, natural `1.0x` speed, default temperature). For Thai (`TH`), render text with **Noto Sans Thai** and avoid gendered endings (`ครับ`, `คะ`, `ค่ะ`) unless requested; for English (`EN`), use crisp geometric sans-serif typography and concise 3–6 word caption bursts.

@@ -28,3 +28,7 @@ example-prompt: สร้างคลิป หายใจตามปอดก
 - **หมวดหมู่:** สุขภาพและการผ่อนคลาย (Guided Breathing & Calm Pacing)
 - **หัวข้อที่รองรับได้กว้างขึ้น:** ฝึกหายใจแบบ Box Breathing (4-4-4-4), หายใจหลับง่าย (4-7-8), ผ่อนลมออกยาวลดเครียด (4-6), หายใจสม่ำเสมอ (5-5), หรือฝึกควบคุมจังหวะสำหรับนักวิ่งและนักร้อง
 - **โมชันกราฟิกตามเนื้อหา:** ปรับภาพเคลื่อนไหวอวัยวะ (ปอด กระบังลม ซี่โครง คลื่นอัตราการเต้นหัวใจ หรือแสงนำจังหวะ) สีพื้นหลัง และตัวจับจังหวะให้ตรงกับเป้าหมายของแต่ละแบบฝึก เช่น โทนฟ้าอุ่นสำหรับก่อนนอน หรือโทนเขียวเสจสำหรับคลายเครียดระหว่างวัน
+
+## Bilingual Support (รองรับ 2 ภาษา: ไทย TH / อังกฤษ EN)
+- **Choose Output Language (`TH` or `EN`):** Users may request videos in **Thai (`TH`)** or **English (`EN`)**. Follow the requested language for all on-screen headlines, labels, captions, and voiceover scripts.
+- **Voiceover & Typography:** Synthesize narration in the chosen language in one continuous pass with **Gemini 2.5 Flash TTS** (`gemini-2.5-flash-preview-tts`, natural `1.0x` speed, default temperature). For Thai (`TH`), render text with **Noto Sans Thai** and avoid gendered endings (`ครับ`, `คะ`, `ค่ะ`) unless requested; for English (`EN`), use crisp geometric sans-serif typography and concise 3–6 word caption bursts.

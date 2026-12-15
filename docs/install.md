@@ -1,6 +1,10 @@
-# ติดตั้ง AIhubSkill
+# ติดตั้ง AIhubSkill / Install AIhubSkill (TH · EN)
 
-ส่ง [ลิงก์ repo](https://github.com/itchampclub/AIhubSkill) ให้ผู้ช่วย AI ที่อ่าน GitHub ได้ แล้วให้เปิด [คู่มือสำหรับผู้ช่วย AI](../AGENTS.md) ตัวช่วยที่เข้าถึงเครื่องหรือโปรเจกต์ของคุณสามารถรันตัวติดตั้งให้ได้ ส่วนแชตบนเว็บที่เข้าถึงเครื่องไม่ได้ใช้สกิลในแชตหรือเตรียม ZIP สำหรับอัปโหลดได้ตามที่แอปรองรับ
+> 🌐 รองรับการสร้างวิดีโอทั้ง **ภาษาไทย (TH)** และ **ภาษาอังกฤษ (EN)** • Supports **Thai (TH)** & **English (EN)** video generation across all 67 skills and AIhubWebUI.
+
+**ไทย:** ส่ง [ลิงก์ repo](https://github.com/itchampclub/AIhubSkill) ให้ผู้ช่วย AI ที่อ่าน GitHub ได้ แล้วให้เปิด [คู่มือสำหรับผู้ช่วย AI](../AGENTS.md) ตัวช่วยที่เข้าถึงเครื่องหรือโปรเจกต์ของคุณสามารถรันตัวติดตั้งให้ได้ ส่วนแชตบนเว็บที่เข้าถึงเครื่องไม่ได้ใช้สกิลในแชตหรือเตรียม ZIP สำหรับอัปโหลดได้ตามที่แอปรองรับ
+
+**English:** Share [this repository link](https://github.com/itchampclub/AIhubSkill) with your AI assistant and point it to [AGENTS.md](../AGENTS.md), or run `python3 install.py` locally (`Install.command` on macOS, `Install.cmd` on Windows) to install skills or launch the bilingual **AIhubWebUI** (`python3 install.py webui && python3 install.py start`).
 
 <a id="installer"></a>
 

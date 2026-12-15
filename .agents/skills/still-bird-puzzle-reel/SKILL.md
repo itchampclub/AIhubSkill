@@ -28,3 +28,7 @@ python3 scripts/render.py --output example.mp4
 - **หมวดหมู่:** เกมสังเกตและสายตา (Find-the-Still-Object Sketch Puzzle)
 - **ธีมที่รองรับได้กว้างขึ้น:** ฝูงนก, แมวกระดิกหาง, ปลาว่ายน้ำ, ใบไม้ปลิวลม, ร่มกลางฝน, ถ้วยกาแฟมีควัน, หรือหิ่งห้อยกะพริบแสง
 - **โมชันกราฟิกตามเนื้อหา:** เปลี่ยนรูปวาดสเก็ตช์และการเคลื่อนไหวเฉพาะวัตถุให้เข้ากับธีมที่เลือก พร้อมสุ่มพิกัดเป้าหมายและวงเฉลยท้ายคลิป
+
+## Bilingual Support (รองรับ 2 ภาษา: ไทย TH / อังกฤษ EN)
+- **Choose Output Language (`TH` or `EN`):** Users may request videos in **Thai (`TH`)** or **English (`EN`)**. Follow the requested language for all on-screen headlines, labels, captions, and voiceover scripts.
+- **Voiceover & Typography:** Synthesize narration in the chosen language in one continuous pass with **Gemini 2.5 Flash TTS** (`gemini-2.5-flash-preview-tts`, natural `1.0x` speed, default temperature). For Thai (`TH`), render text with **Noto Sans Thai** and avoid gendered endings (`ครับ`, `คะ`, `ค่ะ`) unless requested; for English (`EN`), use crisp geometric sans-serif typography and concise 3–6 word caption bursts.

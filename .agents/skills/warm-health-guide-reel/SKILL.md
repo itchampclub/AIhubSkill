@@ -35,3 +35,7 @@ example-prompt: ทำคลิปสุขภาพโทนอบอุ่น�
 - ผลตรวจเสียง (`proof.json`) ต้องได้ `errors: "OK"` และ `pacing: "comfortable"` ทุกตอน
 - ไม่พบเฟรมกะพริบนอกช่วงเปลี่ยนฉาก (0 flicker)
 - ข้อความภาษาไทยครบถ้วน สระวรรณยุกต์ไม่ขาด ไม่มีตัวเลขเวลาดิบ และไม่ใส่แฮชแท็กต้องห้ามในแคปชัน
+
+## Bilingual Support (รองรับ 2 ภาษา: ไทย TH / อังกฤษ EN)
+- **Choose Output Language (`TH` or `EN`):** Users may request videos in **Thai (`TH`)** or **English (`EN`)**. Follow the requested language for all on-screen headlines, labels, captions, and voiceover scripts.
+- **Voiceover & Typography:** Synthesize narration in the chosen language in one continuous pass with **Gemini 2.5 Flash TTS** (`gemini-2.5-flash-preview-tts`, natural `1.0x` speed, default temperature). For Thai (`TH`), render text with **Noto Sans Thai** and avoid gendered endings (`ครับ`, `คะ`, `ค่ะ`) unless requested; for English (`EN`), use crisp geometric sans-serif typography and concise 3–6 word caption bursts.

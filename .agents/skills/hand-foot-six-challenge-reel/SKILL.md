@@ -28,3 +28,7 @@ example-prompt: สร้างคลิป หมุนเท้าแล้ว
 - **หมวดหมู่:** เกมฝึกสมองและการประสานร่างกาย (Brain-Body Coordination Challenge)
 - **หัวข้อที่รองรับได้กว้างขึ้น:** หมุนเท้าขวาพร้อมวาดเลข 6, ลูบท้องพร้อมเคาะศีรษะ, จีบแอลสลับสองมือ, หมุนสองมือสวนทางกัน, หรือเคาะจังหวะสลับนิ้วตามสี
 - **โมชันกราฟิกตามเนื้อหา:** วาดภาพมุมมองผู้เล่น ลูกศรทิศทางการเคลื่อนไหว และจังหวะจับเวลาให้ตรงกับท่าทางของแบบฝึกนั้นจริง ๆ
+
+## Bilingual Support (รองรับ 2 ภาษา: ไทย TH / อังกฤษ EN)
+- **Choose Output Language (`TH` or `EN`):** Users may request videos in **Thai (`TH`)** or **English (`EN`)**. Follow the requested language for all on-screen headlines, labels, captions, and voiceover scripts.
+- **Voiceover & Typography:** Synthesize narration in the chosen language in one continuous pass with **Gemini 2.5 Flash TTS** (`gemini-2.5-flash-preview-tts`, natural `1.0x` speed, default temperature). For Thai (`TH`), render text with **Noto Sans Thai** and avoid gendered endings (`ครับ`, `คะ`, `ค่ะ`) unless requested; for English (`EN`), use crisp geometric sans-serif typography and concise 3–6 word caption bursts.

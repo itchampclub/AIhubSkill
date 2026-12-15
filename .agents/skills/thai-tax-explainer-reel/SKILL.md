@@ -56,3 +56,7 @@ npx remotion render ThaiTaxReel out/final.mp4 \
 - **หมวดหมู่:** สิทธิคนไทย กฎหมายใกล้ตัว และการเงินส่วนบุคคล (Thai Civic Rights, Everyday Law & Personal Finance)
 - **หมวดหัวข้อที่รองรับได้ทั้งหมด:** ภาษีเงินได้บุคคลธรรมดา (ภ.ง.ด. 90/91), ประกันสังคม (ม.33/39/40), สิทธิแรงงาน, สิทธิบัตรทอง, บัตรเครดิตและหนี้, บ้านและคอนโด, รถและการเดินทาง, สิทธิผู้บริโภค, ครอบครัวและมรดก, และภัยออนไลน์/PDPA
 - **โมชันกราฟิกตามเนื้อหา:** แยกชุดสี ไอคอน แผนภาพ และการ์ดเปรียบเทียบให้ตรงกับหมวดกฎหมายของตอนนั้น ๆ (เช่น แท่งขั้นบันไดภาษี ใบสลิปเงินเดือน สัญญาเช่าบ้าน หรือผังแบ่งมรดก) ห้ามใช้หน้าตากราฟิกซ้ำแบบเดิมทุกหมวด
+
+## Bilingual Support (รองรับ 2 ภาษา: ไทย TH / อังกฤษ EN)
+- **Choose Output Language (`TH` or `EN`):** Users may request videos in **Thai (`TH`)** or **English (`EN`)**. Follow the requested language for all on-screen headlines, labels, captions, and voiceover scripts.
+- **Voiceover & Typography:** Synthesize narration in the chosen language in one continuous pass with **Gemini 2.5 Flash TTS** (`gemini-2.5-flash-preview-tts`, natural `1.0x` speed, default temperature). For Thai (`TH`), render text with **Noto Sans Thai** and avoid gendered endings (`ครับ`, `คะ`, `ค่ะ`) unless requested; for English (`EN`), use crisp geometric sans-serif typography and concise 3–6 word caption bursts.

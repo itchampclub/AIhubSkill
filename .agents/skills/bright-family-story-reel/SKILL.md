@@ -22,3 +22,7 @@ example-prompt: ทำคลิปบ้านนี้ลองดู เรื
 ## กฎโมชันกราฟิกตามเนื้อหา (Topic-Driven Motion Graphics)
 - **ห้ามใช้ฉากเดิมหรือภาพประกอบทั่วไปซ้ำทุกตอน:** ทุกช่วงของวิดีโอต้องวาดวัตถุ กายวิภาค อุปกรณ์ แผนภาพ หรือกราฟที่สัมพันธ์โดยตรงกับเรื่องที่กำลังเล่า (เช่น หากเล่าเรื่องอวัยวะหรืออาการร่างกาย ต้องแสดงแผนภาพกายวิภาคโทนสุภาพเข้าใจง่ายที่เกี่ยวข้องจริง หากเล่าเรื่องอุปกรณ์หรือคณิตศาสตร์ ต้องแสดงชิ้นส่วนหรือป้ายตัวเลขที่ขยับตามคำอธิบาย)
 - **ช่วงเปรียบเทียบต้องมีภาพจริงประกอบ:** หลีกเลี่ยงการวางแค่ไอคอนเครื่องหมายถูก/ผิดเปล่า ๆ ให้วาดภาพพฤติกรรมหรือกลไกเปรียบเทียบทั้งสองฝั่งอย่างชัดเจน
+
+## Bilingual Support (รองรับ 2 ภาษา: ไทย TH / อังกฤษ EN)
+- **Choose Output Language (`TH` or `EN`):** Users may request videos in **Thai (`TH`)** or **English (`EN`)**. Follow the requested language for all on-screen headlines, labels, captions, and voiceover scripts.
+- **Voiceover & Typography:** Synthesize narration in the chosen language in one continuous pass with **Gemini 2.5 Flash TTS** (`gemini-2.5-flash-preview-tts`, natural `1.0x` speed, default temperature). For Thai (`TH`), render text with **Noto Sans Thai** and avoid gendered endings (`ครับ`, `คะ`, `ค่ะ`) unless requested; for English (`EN`), use crisp geometric sans-serif typography and concise 3–6 word caption bursts.
