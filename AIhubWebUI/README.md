@@ -1,8 +1,8 @@
 # AIhubWebUI (สตูดิโอวิดีโอ 2 ภาษา • Bilingual Video Studio TH / EN)
 
-**ไทย:** หน้าเว็บสตูดิโอในเครื่องสำหรับเรียกใช้สกิลทั้ง 67 ตัวใน AIhubSkill มีปุ่มสลับภาษา UI (**ไทย | EN**), ตัวเลือกภาษาคลิป (**TH / EN**), แกลเลอรีภาพตัวอย่างทุกสกิล, โหมด **Quick** และ **Advanced**, คิวงาน และดาวน์โหลด MP4
+**ไทย:** หน้าเว็บสตูดิโอในเครื่องสำหรับเรียกใช้ทุกสกิลใน AIhubSkill มีปุ่มสลับภาษา UI (**ไทย | EN**), ตัวเลือกภาษาคลิป (**TH / EN**), แกลเลอรีภาพตัวอย่างทุกสกิล, โหมด **Quick** และ **Advanced**, คิวงาน และดาวน์โหลด MP4
 
-**English:** Modern local browser studio for all 67 AIhubSkill video skills. Features an instant **TH | EN** interface toggle, a **Video Output Language (`TH` / `EN`)** selector, live 9:16 preview thumbnails on every skill card, **Quick** & **Advanced** modes, render queue, and one-click MP4 downloads.
+**English:** Modern local browser studio for all AIhubSkill video skills. Features an instant **TH | EN** interface toggle, a **Video Output Language (`TH` / `EN`)** selector, live 9:16 preview thumbnails on every skill card, **Quick** & **Advanced** modes, render queue, and one-click MP4 downloads.
 
 ## ภาพตัวอย่างหน้าจอ / Interface Previews (TH & EN)
 

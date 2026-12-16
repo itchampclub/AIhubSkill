@@ -2,7 +2,7 @@
 
 > 🌐 **ภาษาไทย (Thai)** | [English](README.en.md)
 
-[คลังสกิล AIhubSkill](.agents/skills/) สำหรับให้ AI ช่วยสร้างวิดีโอจากหัวข้อ ภาพถ่ายจริง รูปภาพ เสียง หรือ MIDI ครบ **67 สกิล** แยกตามหมวดหมู่ **รองรับการสร้างคลิปได้ทั้งภาษาไทย (TH) และภาษาอังกฤษ (EN)** ทุกสกิล มาพร้อมหน้าเว็บสตูดิโอ 2 ภาษา ([AIhubWebUI](AIhubWebUI/README.md))
+[คลังสกิล AIhubSkill](.agents/skills/) สำหรับให้ AI ช่วยสร้างวิดีโอจากหัวข้อ ภาพถ่ายจริง รูปภาพ เสียง หรือ MIDI ครบ **68 สกิล** แยกตามหมวดหมู่ **รองรับการสร้างคลิปได้ทั้งภาษาไทย (TH) และภาษาอังกฤษ (EN)** ทุกสกิล มาพร้อมหน้าเว็บสตูดิโอ 2 ภาษา ([AIhubWebUI](AIhubWebUI/README.md))
 
 ## เริ่มใช้งาน (รองรับ TH / EN)
 
@@ -31,19 +31,19 @@
   </tr>
 </table>
 
-## เลือกสกิลตามหมวดหมู่ (67 สกิล)
+## เลือกสกิลตามหมวดหมู่ (68 สกิล)
 
 | หมวดหมู่ | สกิล |
 | --- | --- |
 | สุขภาพ การแพทย์ และร่างกาย | [ดูแลก่อนป่วย — สุขภาพและป้องกันโรค](.agents/skills/warm-health-guide-reel), [อธิบายการแพทย์แบบพิกเซล](.agents/skills/medical-pixel-explainer-reel), [ร่างกายเล่าได้](.agents/skills/skin-ink-reel), [ฝึกหายใจและผ่อนคลายตามภาพอวัยวะ](.agents/skills/breath-along-lungs-reel) |
-| ธุรกิจ กฎหมาย สิทธิใกล้ตัว และตัวเลข | [การ์ตูนธุรกิจ 3D Claymorphism](.agents/skills/clay-cartoon-business-reel), [สิทธิคนไทย กฎหมายใกล้ตัว และภาษี](.agents/skills/thai-tax-explainer-reel), [โค้ชสติกเกอร์กระดานน้ำเงิน](.agents/skills/navy-mentor-guide-reel), [ลายเส้นหมึกเจาะเบื้องหลังธุรกิจ](.agents/skills/ink-story-case-reel), [ธุรกิจนี้คืนทุนเมื่อไหร่](.agents/skills/business-payback-reel), [คณิตคิดเร็วช่องตัวเลข](.agents/skills/mental-math-tiles-reel), [คิดก่อนจ่าย](.agents/skills/price-tag-math-reel), [จัดอันดับด้วยแท่นสามมิติ](.agents/skills/ranking-podium-reel) |
+| ธุรกิจ กฎหมาย สิทธิใกล้ตัว และตัวเลข | [สารคดีกระดาษฉีกเล่าเรื่องลึก](.agents/skills/torn-paper-doc-reel), [การ์ตูนธุรกิจ 3D Claymorphism](.agents/skills/clay-cartoon-business-reel), [สิทธิคนไทย กฎหมายใกล้ตัว และภาษี](.agents/skills/thai-tax-explainer-reel), [โค้ชสติกเกอร์กระดานน้ำเงิน](.agents/skills/navy-mentor-guide-reel), [ลายเส้นหมึกเจาะเบื้องหลังธุรกิจ](.agents/skills/ink-story-case-reel), [ธุรกิจนี้คืนทุนเมื่อไหร่](.agents/skills/business-payback-reel), [คณิตคิดเร็วช่องตัวเลข](.agents/skills/mental-math-tiles-reel), [คิดก่อนจ่าย](.agents/skills/price-tag-math-reel), [จัดอันดับด้วยแท่นสามมิติ](.agents/skills/ranking-podium-reel) |
 | เปรียบเทียบภาพจริง เล่าเรื่องใกล้ตัว และความรู้ทั่วไป | [เทียบภาพจริง แยกของคล้าย](.agents/skills/photo-compare-guide-reel), [คู่หูทายคำและคลายความเข้าใจผิด](.agents/skills/duo-vocab-myth-reel), [เล่าเรื่องด้วยแผนภาพ](.agents/skills/diagram-story-reel), [เรื่องเล่าจังหวัดและท้องถิ่นไทย](.agents/skills/thai-geo-story-reel), [บ้านนี้ลองดู](.agents/skills/bright-family-story-reel), [แกะรหัสใกล้ตัว](.agents/skills/decode-daily-reel), [สงสัยข้างโต๊ะ](.agents/skills/sunny-sketch-science-reel), [ลองกับตา](.agents/skills/try-it-optics-reel), [แกะรอยอุปกรณ์](.agents/skills/gadget-trace-reel), [ที่บ้านเขาว่า](.agents/skills/home-punchline-reel), [สมุดทดลองความจำ](.agents/skills/memory-paper-lab-reel), [สาระเกือบจริง](.agents/skills/straight-face-reel), [วิเคราะห์ Reel อ้างอิง](.agents/skills/thai-reference-reel) |
 | อธิบายเทคโนโลยี วิทยาศาสตร์ และกลไก | [อธิบายเทคโนโลยี 3D](.agents/skills/3d-tech-explainer-reel), [เล่าเทคโนโลยี 3D และภาพถ่ายจริง](.agents/skills/cinematic-3d-tech-story), [เล่าเรื่องแบบพิมพ์เขียว (16:9)](.agents/skills/blueprint-story-explainer), [แกะเทคโนโลยีแสงนีออน](.agents/skills/tech-neon-breakdown-reel), [สารคดีกระบวนการผลิต 3D](.agents/skills/industrial-process-3d-reel), [เปิดกลไกใกล้ตัว](.agents/skills/cutaway-lab-reel), [กลไกสามมิติแบบพิกเซล](.agents/skills/pixel-3d-mechanical-reel), [เครื่องมือวัดผ่านภาพตัด](.agents/skills/measurement-instrument-cutaway-reel), [สอนอ่านขีดสเกลบลูปรินต์](.agents/skills/precision-scale-blueprint-reel), [เปรียบเทียบเทคโนโลยีและฮาร์ดแวร์](.agents/skills/storage-read-comparison-reel), [ภาพพิกเซลตัดข้างเครื่องครัวและแรงดัน](.agents/skills/moka-pixel-cutaway-reel), [ภาพตัดข้างเครื่องมือไฟฟ้าและเฟือง](.agents/skills/cordless-drill-cutaway-reel), [ภาพตัดข้างของใช้กลไกมือ](.agents/skills/pepper-grinder-cutaway-reel), [จำลองฟิสิกส์และพลังงานแบบพิกเซล](.agents/skills/civilian-fission-pixel-reel) |
 | การ์ตูน แอนิเมชัน และงานสร้างสรรค์จากโค้ด | [การ์ตูนจิบิตลก](.agents/skills/chibi-doodle-comedy-reel), [การ์ตูนวัฒนธรรม](.agents/skills/cultural-cartoon-reel), [การ์ตูนสั้นเล่าเรื่อง](.agents/skills/night-shift-cartoon-reel), [การ์ตูนลิปซิงก์](.agents/skills/vocal-lipsync-reel), [แปลงภาพเป็นละอองดาว](.agents/skills/stardust-particle-image), [ภาพหมึกนีออนขยับได้](.agents/skills/ink-neon-cinemagraph-reel), [แอนิเมชันตัวอักษร ASCII](.agents/skills/ascii-code-art-reel), [เขียนโค้ดสร้างฉาก](.agents/skills/live-code-cozy-reel) |
 | เปียโน เสียง อะคูสติก และจังหวะ | [วงโคจรทำนองเปียโน](.agents/skills/orbit-melody-reel), [เปียโนทางช้างเผือก](.agents/skills/piano-aurora-highway-reel), [เปียโนนีออน](.agents/skills/piano-neon-ped-reel), [เปียโนพร้อมโน้ตเพลง](.agents/skills/piano-sheet-virtuoso-reel), [กลองรอบศีรษะ 9 ตำแหน่ง](.agents/skills/spatial-drum-challenge-reel), [ทดสอบการได้ยินและคลื่นเสียง](.agents/skills/cochlea-frequency-reel), [แปลงกราฟข้อมูลและสมการเป็นเสียง CRT](.agents/skills/reactor-decay-heat-sonification-reel), [เปลี่ยนจังหวะ 8 แบบ](.agents/skills/eight-rhythm-switch-reel), [วงโคจรเสียง 7 ชั้น](.agents/skills/layered-orbit-audio-reel), [ฝึกกลองชุดทีละชั้น](.agents/skills/drum-groove-building-reel) |
 | เกมสายตา ความจำ ภาษา และฝึกสมอง | [หาจุดสีต่าง 20 เลเวล](.agents/skills/odd-color-challenge-reel), [หาสิ่งที่ไม่ขยับในภาพสเก็ตช์](.agents/skills/still-bird-puzzle-reel), [สลับแก้วตามลูกบอล](.agents/skills/cup-shuffle-challenge-reel), [เกมจำคำศัพท์ (TH / EN)](.agents/skills/thai-word-memory-reel), [กำมือ–แบมือสองเลน](.agents/skills/hand-coordination-lanes-reel), [เกมฝึกประสานมือ–เท้าและสมอง](.agents/skills/hand-foot-six-challenge-reel), [หาเลขซ่อน 5 รอบ](.agents/skills/five-round-number-hunt-reel), [เกมจำตำแหน่งช่องสี](.agents/skills/spatial-grid-memory-reel), [ภาพลวงตาและการรับรู้ทางสายตา](.agents/skills/thai-afterimage-illusion-reel), [นับเลขไปด้วยกัน](.agents/skills/count-along-reel) |
 
-## แกลเลอรีตัวอย่างผลลัพธ์ (67 สกิล)
+## แกลเลอรีตัวอย่างผลลัพธ์ (68 สกิล)
 
 คลิกที่ภาพหรือชื่อสกิลเพื่อเปิดคู่มือ `SKILL.md` และไฟล์ตัวอย่าง (ภาพตัวอย่างทุกสกิลขนาด `360×640` เท่ากันทั้งหมดและปลอดลายน้ำส่วนตัว รองรับสร้างคลิปได้ทั้ง **ภาษาไทย TH** และ **ภาษาอังกฤษ EN**)
 
@@ -58,20 +58,26 @@
   </tr>
 </table>
 
-### ธุรกิจ กฎหมาย สิทธิใกล้ตัว และตัวเลข (8 สกิล)
+### ธุรกิจ กฎหมาย สิทธิใกล้ตัว และตัวเลข (9 สกิล)
 
 <table>
   <tr>
+    <td align="center" valign="top" width="25%"><a href=".agents/skills/torn-paper-doc-reel"><img src="docs/previews/torn-paper-doc-reel.jpg" width="180" height="320" alt="สารคดีกระดาษฉีกเล่าเรื่องลึก" /><br /><b>สารคดีกระดาษฉีกเล่าเรื่องลึก</b></a><br /><sub>สารคดีกระดาษฉีกขอบขาวบนพื้นหนังสือพิมพ์เข้ม พร้อมโน้ตเหลืองคั่นบท กราฟวงแหวน/แท่ง ภาพถ่ายจริงขาวดำ และบทเรียน 3 ข้อ</sub></td>
     <td align="center" valign="top" width="25%"><a href=".agents/skills/clay-cartoon-business-reel"><img src="docs/previews/clay-cartoon-business-reel.jpg" width="180" height="320" alt="การ์ตูนธุรกิจ 3D Claymorphism" /><br /><b>การ์ตูนธุรกิจ 3D Claymorphism</b></a><br /><sub>เล่าเรื่องธุรกิจและกำไรต่อหน่วยด้วยการ์ตูน 2D ฉากหลัง 3D และป้าย Claymorphism</sub></td>
     <td align="center" valign="top" width="25%"><a href=".agents/skills/thai-tax-explainer-reel"><img src="docs/previews/thai-tax-explainer-reel.jpg" width="180" height="320" alt="สิทธิคนไทย กฎหมายใกล้ตัว และภาษี" /><br /><b>สิทธิคนไทย กฎหมายใกล้ตัว และภาษี</b></a><br /><sub>อธิบายภาษี ประกันสังคม แรงงาน บัตรทอง หนี้ บ้าน รถ ผู้บริโภค ครอบครัว และภัยออนไลน์</sub></td>
     <td align="center" valign="top" width="25%"><a href=".agents/skills/navy-mentor-guide-reel"><img src="docs/previews/navy-mentor-guide-reel.jpg" width="180" height="320" alt="โค้ชสติกเกอร์กระดานน้ำเงิน" /><br /><b>โค้ชสติกเกอร์กระดานน้ำเงิน</b></a><br /><sub>คู่มืออาชีพเสริม ฟรีแลนซ์ การเงิน และกฎหมายใกล้ตัว สไตล์โค้ชสติกเกอร์บนกระดานน้ำเงิน</sub></td>
-    <td align="center" valign="top" width="25%"><a href=".agents/skills/ink-story-case-reel"><img src="docs/previews/ink-story-case-reel.jpg" width="180" height="320" alt="ลายเส้นหมึกเจาะเบื้องหลังธุรกิจ" /><br /><b>ลายเส้นหมึกเจาะเบื้องหลังธุรกิจ</b></a><br /><sub>การ์ตูนลายเส้นหมึกบนกระดาษครีมวินเทจ เจาะเบื้องหลังแบรนด์ โมเดลธุรกิจ และการตลาดพร้อมกราฟแว่นขยาย</sub></td>
   </tr>
   <tr>
+    <td align="center" valign="top" width="25%"><a href=".agents/skills/ink-story-case-reel"><img src="docs/previews/ink-story-case-reel.jpg" width="180" height="320" alt="ลายเส้นหมึกเจาะเบื้องหลังธุรกิจ" /><br /><b>ลายเส้นหมึกเจาะเบื้องหลังธุรกิจ</b></a><br /><sub>การ์ตูนลายเส้นหมึกบนกระดาษครีมวินเทจ เจาะเบื้องหลังแบรนด์ โมเดลธุรกิจ และการตลาดพร้อมกราฟแว่นขยาย</sub></td>
     <td align="center" valign="top" width="25%"><a href=".agents/skills/business-payback-reel"><img src="docs/previews/business-payback-reel.jpg" width="180" height="320" alt="ธุรกิจนี้คืนทุนเมื่อไหร่" /><br /><b>ธุรกิจนี้คืนทุนเมื่อไหร่</b></a><br /><sub>เทียบเงินลงทุน ต้นทุน และกระแสเงินสดหลายกรณี พร้อมภาพและแหล่งอ้างอิง</sub></td>
     <td align="center" valign="top" width="25%"><a href=".agents/skills/mental-math-tiles-reel"><img src="docs/previews/mental-math-tiles-reel.jpg" width="180" height="320" alt="คณิตคิดเร็วช่องตัวเลข" /><br /><b>คณิตคิดเร็วช่องตัวเลข</b></a><br /><sub>สอนคณิตคิดเร็วด้วยช่องตัวเลขแยกสี พร้อมโจทย์ให้คิดก่อนเฉลย</sub></td>
     <td align="center" valign="top" width="25%"><a href=".agents/skills/price-tag-math-reel"><img src="docs/previews/price-tag-math-reel.jpg" width="180" height="320" alt="คิดก่อนจ่าย" /><br /><b>คิดก่อนจ่าย</b></a><br /><sub>พลิกป้ายราคาและแถบสัดส่วนให้เห็นฐานคำนวณแต่ละรอบ</sub></td>
+  </tr>
+  <tr>
     <td align="center" valign="top" width="25%"><a href=".agents/skills/ranking-podium-reel"><img src="docs/previews/ranking-podium-reel.jpg" width="180" height="320" alt="จัดอันดับด้วยแท่นสามมิติ" /><br /><b>จัดอันดับด้วยแท่นสามมิติ</b></a><br /><sub>เปรียบเทียบตัวเลขที่ตรวจที่มาได้ ใช้หน่วยเดียวกัน พร้อมแท่น 3D และแหล่งข้อมูล</sub></td>
+    <td width="25%"></td>
+    <td width="25%"></td>
+    <td width="25%"></td>
   </tr>
 </table>
 

@@ -2,7 +2,7 @@
 
 > 🌐 [ภาษาไทย (Thai)](README.md) | **English**
 
-[AIhubSkill](.agents/skills/) is a curated library of **67 AI video production skills** covering real-photo comparisons, preventive health, business & law, 3D cutaways, cartoons, creative coding, piano visualizers, and brain games. Every skill supports **Bilingual Video Creation (Thai TH & English EN)** and works directly in AI chat or through the modern bilingual local studio [AIhubWebUI](AIhubWebUI/README.md).
+[AIhubSkill](.agents/skills/) is a curated library of **68 AI video production skills** covering editorial documentaries, real-photo comparisons, preventive health, business & law, 3D cutaways, cartoons, creative coding, piano visualizers, and brain games. Every skill supports **Bilingual Video Creation (Thai TH & English EN)** and works directly in AI chat or through the modern bilingual local studio [AIhubWebUI](AIhubWebUI/README.md).
 
 ## Quick Start (TH / EN Bilingual)
 
@@ -14,7 +14,7 @@
 
 ## Modern Bilingual AIhubWebUI
 
-Run a local studio in your browser with an instant **TH | EN** interface switch, a **Video Output Language (`TH` / `EN`)** selector, live visual preview thumbnails for all 67 skills, **Quick** & **Advanced** modes, Gemini / Claude Code / ChatGPT (Codex) integration, live render queue, and one-click MP4 downloads. See [AIhubWebUI/README.md](AIhubWebUI/README.md).
+Run a local studio in your browser with an instant **TH | EN** interface switch, a **Video Output Language (`TH` / `EN`)** selector, live visual preview thumbnails for all skills, **Quick** & **Advanced** modes, Gemini / Claude Code / ChatGPT (Codex) integration, live render queue, and one-click MP4 downloads. See [AIhubWebUI/README.md](AIhubWebUI/README.md).
 
 <table>
   <tr>
@@ -31,19 +31,19 @@ Run a local studio in your browser with an instant **TH | EN** interface switch,
   </tr>
 </table>
 
-## Browse by Category (67 Skills)
+## Browse by Category (68 Skills)
 
 | Category | Skills |
 | --- | --- |
 | Health, Medicine & Human Body | [Warm Health & Prevention Guide](.agents/skills/warm-health-guide-reel), [Medical Pixel Anatomy Explainer](.agents/skills/medical-pixel-explainer-reel), [Body Signals Ink Explainer](.agents/skills/skin-ink-reel), [Guided Lung Breathing Exercise](.agents/skills/breath-along-lungs-reel) |
-| Business, Law, Rights & Numbers | [Clay Cartoon Business Story](.agents/skills/clay-cartoon-business-reel), [Everyday Rights, Law & Tax Guide](.agents/skills/thai-tax-explainer-reel), [Navy Chalkboard Mentor Guide](.agents/skills/navy-mentor-guide-reel), [Ink Story Business Case Study](.agents/skills/ink-story-case-reel), [Business Cash Flow & Payback](.agents/skills/business-payback-reel), [Mental Math Number Tiles](.agents/skills/mental-math-tiles-reel), [Price-Tag Math & Pricing Tricks](.agents/skills/price-tag-math-reel), [3D Ranking Podium Reel](.agents/skills/ranking-podium-reel) |
+| Business, Law, Rights & Numbers | [Torn-Paper Editorial Documentary](.agents/skills/torn-paper-doc-reel), [Clay Cartoon Business Story](.agents/skills/clay-cartoon-business-reel), [Everyday Rights, Law & Tax Guide](.agents/skills/thai-tax-explainer-reel), [Navy Chalkboard Mentor Guide](.agents/skills/navy-mentor-guide-reel), [Ink Story Business Case Study](.agents/skills/ink-story-case-reel), [Business Cash Flow & Payback](.agents/skills/business-payback-reel), [Mental Math Number Tiles](.agents/skills/mental-math-tiles-reel), [Price-Tag Math & Pricing Tricks](.agents/skills/price-tag-math-reel), [3D Ranking Podium Reel](.agents/skills/ranking-podium-reel) |
 | Real-Photo Comparisons, Everyday Stories & General Knowledge | [Real-Photo Side-by-Side Comparison](.agents/skills/photo-compare-guide-reel), [Duo Vocab & Myth-Buster](.agents/skills/duo-vocab-myth-reel), [Dotted-Paper Diagram Story](.agents/skills/diagram-story-reel), [Geo & Local History Story](.agents/skills/thai-geo-story-reel), [Family Parenting Comparison Story](.agents/skills/bright-family-story-reel), [Decode Everyday Codes & Labels](.agents/skills/decode-daily-reel), [Sunny Desk Science Sketch](.agents/skills/sunny-sketch-science-reel), [Interactive Optics & Eye Lab](.agents/skills/try-it-optics-reel), [Everyday Gadget Sensor Trace](.agents/skills/gadget-trace-reel), [Home Myth & Punchline Story](.agents/skills/home-punchline-reel), [Memory & Cognition Paper Lab](.agents/skills/memory-paper-lab-reel), [Deadpan Single-Object Twist](.agents/skills/straight-face-reel), [Reference Reel Analyzer (100-pt Rubric)](.agents/skills/thai-reference-reel) |
 | Technology, Science & Mechanical Cutaways | [3D Tech Cutaway Explainer](.agents/skills/3d-tech-explainer-reel), [Cinematic 3D Tech Story](.agents/skills/cinematic-3d-tech-story), [Blueprint Story Explainer (16:9)](.agents/skills/blueprint-story-explainer), [Tech Neon Architecture Breakdown](.agents/skills/tech-neon-breakdown-reel), [3D Industrial Process Documentary](.agents/skills/industrial-process-3d-reel), [Cutaway Lab Engineering Diagram](.agents/skills/cutaway-lab-reel), [Pixel 3D Mechanical Cutaway](.agents/skills/pixel-3d-mechanical-reel), [Measurement Instrument Cutaway](.agents/skills/measurement-instrument-cutaway-reel), [Precision Scale Blueprint Guide](.agents/skills/precision-scale-blueprint-reel), [Hardware & Tech Comparison](.agents/skills/storage-read-comparison-reel), [Kitchen & Pressure Pixel Cutaway](.agents/skills/moka-pixel-cutaway-reel), [Power Tool & Gear Cutaway](.agents/skills/cordless-drill-cutaway-reel), [Hand-Mechanism Cutaway](.agents/skills/pepper-grinder-cutaway-reel), [Pixel Physics & Energy Simulation](.agents/skills/civilian-fission-pixel-reel) |
 | Cartoons, Animation & Creative Coding | [Chibi Doodle Comedy Skit](.agents/skills/chibi-doodle-comedy-reel), [Cultural Cartoon Music Reel](.agents/skills/cultural-cartoon-reel), [Night Shift Cinematic Cartoon](.agents/skills/night-shift-cartoon-reel), [Vocal Anatomy Lip-Sync Reel](.agents/skills/vocal-lipsync-reel), [Stardust Particle Assembly](.agents/skills/stardust-particle-image), [Ink & Neon Anime Cinemagraph](.agents/skills/ink-neon-cinemagraph-reel), [ASCII Code Art Generative Reel](.agents/skills/ascii-code-art-reel), [Live-Code Cozy Pixel Reel](.agents/skills/live-code-cozy-reel) |
 | Piano, Acoustics & Rhythm | [Orbit Melody Visualizer](.agents/skills/orbit-melody-reel), [Piano Aurora Highway (3D)](.agents/skills/piano-aurora-highway-reel), [Piano Neon Glow & Pedal](.agents/skills/piano-neon-ped-reel), [Piano Virtuoso & Live Sheet Music](.agents/skills/piano-sheet-virtuoso-reel), [Spatial Drum Challenge (9-Point Stereo)](.agents/skills/spatial-drum-challenge-reel), [Hearing & Frequency Test](.agents/skills/cochlea-frequency-reel), [CRT Data & Equation Sonification](.agents/skills/reactor-decay-heat-sonification-reel), [8-Pattern Rhythm Switch](.agents/skills/eight-rhythm-switch-reel), [7-Layer Orbital Audio Loop](.agents/skills/layered-orbit-audio-reel), [Layered Drum Groove Builder](.agents/skills/drum-groove-building-reel) |
 | Visual Puzzles, Memory, Languages & Brain Training | [Odd Color Challenge (20 Levels)](.agents/skills/odd-color-challenge-reel), [Still Object Sketch Puzzle](.agents/skills/still-bird-puzzle-reel), [Cup Shuffle Challenge](.agents/skills/cup-shuffle-challenge-reel), [Word Memory Challenge](.agents/skills/thai-word-memory-reel), [Two-Lane Hand Coordination](.agents/skills/hand-coordination-lanes-reel), [Hand-Foot Brain Coordination](.agents/skills/hand-foot-six-challenge-reel), [5-Round Hidden Number Hunt](.agents/skills/five-round-number-hunt-reel), [Spatial Color Grid Memory](.agents/skills/spatial-grid-memory-reel), [Optical & Afterimage Illusion](.agents/skills/thai-afterimage-illusion-reel), [Count Along Bilingual Lessons](.agents/skills/count-along-reel) |
 
-## Visual Preview Gallery (67 Skills)
+## Visual Preview Gallery (68 Skills)
 
 Click any card to open its `SKILL.md` guide and templates. All preview thumbnails are uniform `360×640` and watermark-free, and every skill supports **Thai (TH)** and **English (EN)** output.
 
@@ -58,20 +58,26 @@ Click any card to open its `SKILL.md` guide and templates. All preview thumbnail
   </tr>
 </table>
 
-### Business, Law, Rights & Numbers (8 Skills)
+### Business, Law, Rights & Numbers (9 Skills)
 
 <table>
   <tr>
+    <td align="center" valign="top" width="25%"><a href=".agents/skills/torn-paper-doc-reel"><img src="docs/previews/torn-paper-doc-reel.jpg" width="180" height="320" alt="Torn-Paper Editorial Documentary" /><br /><b>Torn-Paper Editorial Documentary</b></a><br /><sub>Dark newsprint torn-paper documentary with sticky-note chapters, animated charts, B&W real photos, and 3-point lessons</sub></td>
     <td align="center" valign="top" width="25%"><a href=".agents/skills/clay-cartoon-business-reel"><img src="docs/previews/clay-cartoon-business-reel.jpg" width="180" height="320" alt="Clay Cartoon Business Story" /><br /><b>Clay Cartoon Business Story</b></a><br /><sub>Business & unit-economics storytelling with 2D characters, 3D backdrops, and claymorphic UI</sub></td>
     <td align="center" valign="top" width="25%"><a href=".agents/skills/thai-tax-explainer-reel"><img src="docs/previews/thai-tax-explainer-reel.jpg" width="180" height="320" alt="Everyday Rights, Law & Tax Guide" /><br /><b>Everyday Rights, Law & Tax Guide</b></a><br /><sub>Practical visual explainers for tax, social security, labor rights, contracts, and consumer law</sub></td>
     <td align="center" valign="top" width="25%"><a href=".agents/skills/navy-mentor-guide-reel"><img src="docs/previews/navy-mentor-guide-reel.jpg" width="180" height="320" alt="Navy Chalkboard Mentor Guide" /><br /><b>Navy Chalkboard Mentor Guide</b></a><br /><sub>Practical career, freelance, finance, and legal Q&A with die-cut sticker props on blueprint navy</sub></td>
-    <td align="center" valign="top" width="25%"><a href=".agents/skills/ink-story-case-reel"><img src="docs/previews/ink-story-case-reel.jpg" width="180" height="320" alt="Ink Story Business Case Study" /><br /><b>Ink Story Business Case Study</b></a><br /><sub>Vintage parchment hand-inked cartoon dissecting brand strategies, pricing psychology, and plot twists</sub></td>
   </tr>
   <tr>
+    <td align="center" valign="top" width="25%"><a href=".agents/skills/ink-story-case-reel"><img src="docs/previews/ink-story-case-reel.jpg" width="180" height="320" alt="Ink Story Business Case Study" /><br /><b>Ink Story Business Case Study</b></a><br /><sub>Vintage parchment hand-inked cartoon dissecting brand strategies, pricing psychology, and plot twists</sub></td>
     <td align="center" valign="top" width="25%"><a href=".agents/skills/business-payback-reel"><img src="docs/previews/business-payback-reel.jpg" width="180" height="320" alt="Business Cash Flow & Payback" /><br /><b>Business Cash Flow & Payback</b></a><br /><sub>Unit-economics & payback breakdown comparing real-world small-business scenarios</sub></td>
     <td align="center" valign="top" width="25%"><a href=".agents/skills/mental-math-tiles-reel"><img src="docs/previews/mental-math-tiles-reel.jpg" width="180" height="320" alt="Mental Math Number Tiles" /><br /><b>Mental Math Number Tiles</b></a><br /><sub>Color-coded sliding number tiles teaching fast mental-math shortcuts with a timed challenge</sub></td>
     <td align="center" valign="top" width="25%"><a href=".agents/skills/price-tag-math-reel"><img src="docs/previews/price-tag-math-reel.jpg" width="180" height="320" alt="Price-Tag Math & Pricing Tricks" /><br /><b>Price-Tag Math & Pricing Tricks</b></a><br /><sub>Flip price tags and proportion bars to expose discount math, shrinkflation, and real unit costs</sub></td>
+  </tr>
+  <tr>
     <td align="center" valign="top" width="25%"><a href=".agents/skills/ranking-podium-reel"><img src="docs/previews/ranking-podium-reel.jpg" width="180" height="320" alt="3D Ranking Podium Reel" /><br /><b>3D Ranking Podium Reel</b></a><br /><sub>3D camera-flythrough ranking podiums visualizing verified stats, brands, or sports records</sub></td>
+    <td width="25%"></td>
+    <td width="25%"></td>
+    <td width="25%"></td>
   </tr>
 </table>
 
