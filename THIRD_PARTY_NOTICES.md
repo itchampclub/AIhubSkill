@@ -19,3 +19,6 @@
 ภาพตู้จ่ายน้ำมันใน `business-payback-reel/example/thai-fuel-dispenser.jpg` ถ่ายโดย DSwarthout และถูกย่อขนาด ใช้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) ตาม [ภาพต้นฉบับบน Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vending_machine_for_motor_fuel,_Thailand.jpg) ดูรายละเอียดใน `example/sources.md` ของสกิล
 
 สกิล Business Payback, Diagram Story และ Night Shift มีฟอนต์ Noto Sans Thai พร้อมสัญญาอนุญาต OFL ในโฟลเดอร์ `fonts/` ส่วน Night Shift ติดตั้ง GSAP ผ่าน npm ตาม [เงื่อนไข GSAP](https://gsap.com/standard-license/)
+
+## Bundled Thai Fonts (SIL Open Font License 1.1)
+- **IBM Plex Sans Thai**, **Prompt**, **Kanit**, **Mitr**, and **Chakra Petch** — sourced from Google Fonts (SIL OFL 1.1), bundled per skill for clean Thai vowel and tone-mark rendering.
