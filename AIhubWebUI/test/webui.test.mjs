@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 const serverPath = fileURLToPath(new URL('../server.mjs', import.meta.url));
 const skillsPath = fileURLToPath(new URL('../../.agents/skills/', import.meta.url));
 const newPresets = [
+  'terrain-folk-story-reel', 'travel-wallet-map-reel',
   'business-payback-reel', 'diagram-story-reel', 'medical-pixel-explainer-reel',
   'night-shift-cartoon-reel', 'ranking-podium-reel',
 ];

@@ -2,7 +2,7 @@
 
 > 🌐 **ภาษาไทย (Thai)** | [English](README.en.md)
 
-[คลังสกิล AIhubSkill](.agents/skills/) สำหรับให้ AI ช่วยสร้างวิดีโอจากหัวข้อ ภาพถ่ายจริง รูปภาพ เสียง หรือ MIDI ครบ **81 สกิล** แยกตามหมวดหมู่ **รองรับการสร้างคลิปได้ทั้งภาษาไทย (TH) และภาษาอังกฤษ (EN)** ทุกสกิล พร้อมฟอนต์ไทย SIL OFL เฉพาะแนวและระบบเสียง CC0/CC-BY ธรรมชาติ มาพร้อมหน้าเว็บสตูดิโอ 2 ภาษา ([AIhubWebUI](AIhubWebUI/README.md))
+[คลังสกิล AIhubSkill](.agents/skills/) สำหรับให้ AI ช่วยสร้างวิดีโอจากหัวข้อ ภาพถ่ายจริง รูปภาพ เสียง หรือ MIDI ครบ **83 สกิล** แยกตามหมวดหมู่ **รองรับการสร้างคลิปได้ทั้งภาษาไทย (TH) และภาษาอังกฤษ (EN)** ทุกสกิล พร้อมฟอนต์ไทย SIL OFL เฉพาะแนวและระบบเสียง CC0/CC-BY ธรรมชาติ มาพร้อมหน้าเว็บสตูดิโอ 2 ภาษา ([AIhubWebUI](AIhubWebUI/README.md))
 
 ## เริ่มใช้งาน (รองรับ TH / EN)
 
@@ -31,19 +31,19 @@
   </tr>
 </table>
 
-## เลือกสกิลตามหมวดหมู่ (81 สกิล)
+## เลือกสกิลตามหมวดหมู่ (83 สกิล)
 
 | หมวดหมู่ | สกิล |
 | --- | --- |
 | สุขภาพ การแพทย์ และร่างกาย | [ดูแลก่อนป่วย — สุขภาพและป้องกันโรค](.agents/skills/warm-health-guide-reel), [สารคดีกลไกสมองและร่างกายโทนดาร์ก](.agents/skills/dark-neuro-explainer-reel), [อธิบายการแพทย์แบบพิกเซล](.agents/skills/medical-pixel-explainer-reel), [ร่างกายเล่าได้](.agents/skills/skin-ink-reel), [ฝึกหายใจและผ่อนคลายตามภาพอวัยวะ](.agents/skills/breath-along-lungs-reel) |
 | ธุรกิจ กฎหมาย สิทธิใกล้ตัว และตัวเลข | [สารคดีกระดาษฉีกเล่าเรื่องลึก](.agents/skills/torn-paper-doc-reel), [คู่หูถาม-ตอบการ์ดสรุปความรู้ (2 เสียง)](.agents/skills/duo-card-qa-reel), [พิสูจน์คณิตศาสตร์และอัลกอริทึมด้วยภาพจำลอง](.agents/skills/math-visual-proof-reel), [การ์ตูนธุรกิจ 3D Claymorphism](.agents/skills/clay-cartoon-business-reel), [สิทธิคนไทย กฎหมายใกล้ตัว และภาษี](.agents/skills/thai-tax-explainer-reel), [โค้ชสติกเกอร์กระดานน้ำเงิน](.agents/skills/navy-mentor-guide-reel), [ลายเส้นหมึกเจาะเบื้องหลังธุรกิจ](.agents/skills/ink-story-case-reel), [ธุรกิจนี้คืนทุนเมื่อไหร่](.agents/skills/business-payback-reel), [คณิตคิดเร็วช่องตัวเลข](.agents/skills/mental-math-tiles-reel), [คิดก่อนจ่าย](.agents/skills/price-tag-math-reel), [จัดอันดับด้วยแท่นสามมิติ](.agents/skills/ranking-podium-reel) |
-| เปรียบเทียบภาพจริง เล่าเรื่องใกล้ตัว และความรู้ทั่วไป | [เทียบภาพจริง แยกของคล้าย](.agents/skills/photo-compare-guide-reel), [แผนที่ดาวเทียมเล่าสถิติและภูมิศาสตร์](.agents/skills/satellite-map-data-reel), [ชาเลนจ์วิทยาศาสตร์ชวนลองพร้อมกราฟวิจัย](.agents/skills/interactive-science-challenge-reel), [คู่มือจัดผังพื้นที่มุมสูง (แอนิเมชันย้ายผัง)](.agents/skills/topdown-layout-guide-reel), [ท่องเที่ยวโลก 3D โลว์โพลีอธิบายเรื่องรอบตัว](.agents/skills/lowpoly-3d-journey-reel), [เกร็ดหน้าตายเวกเตอร์มินิมอล](.agents/skills/deadpan-vector-twist-reel), [คู่หูทายคำและคลายความเข้าใจผิด](.agents/skills/duo-vocab-myth-reel), [เล่าเรื่องด้วยแผนภาพ](.agents/skills/diagram-story-reel), [เรื่องเล่าจังหวัดและท้องถิ่นไทย](.agents/skills/thai-geo-story-reel), [บ้านนี้ลองดู](.agents/skills/bright-family-story-reel), [แกะรหัสใกล้ตัว](.agents/skills/decode-daily-reel), [สงสัยข้างโต๊ะ](.agents/skills/sunny-sketch-science-reel), [ลองกับตา](.agents/skills/try-it-optics-reel), [แกะรอยอุปกรณ์](.agents/skills/gadget-trace-reel), [ที่บ้านเขาว่า](.agents/skills/home-punchline-reel), [สมุดทดลองความจำ](.agents/skills/memory-paper-lab-reel), [สาระเกือบจริง](.agents/skills/straight-face-reel), [วิเคราะห์ Reel อ้างอิง](.agents/skills/thai-reference-reel) |
+| เปรียบเทียบภาพจริง เล่าเรื่องใกล้ตัว และความรู้ทั่วไป | [สารคดีท้องถิ่นบนแผนที่ 3 มิติ](.agents/skills/terrain-folk-story-reel), [สรุปงบเที่ยวบนแผนที่ 3 มิติ](.agents/skills/travel-wallet-map-reel), [เทียบภาพจริง แยกของคล้าย](.agents/skills/photo-compare-guide-reel), [แผนที่ดาวเทียมเล่าสถิติและภูมิศาสตร์](.agents/skills/satellite-map-data-reel), [ชาเลนจ์วิทยาศาสตร์ชวนลองพร้อมกราฟวิจัย](.agents/skills/interactive-science-challenge-reel), [คู่มือจัดผังพื้นที่มุมสูง (แอนิเมชันย้ายผัง)](.agents/skills/topdown-layout-guide-reel), [ท่องเที่ยวโลก 3D โลว์โพลีอธิบายเรื่องรอบตัว](.agents/skills/lowpoly-3d-journey-reel), [เกร็ดหน้าตายเวกเตอร์มินิมอล](.agents/skills/deadpan-vector-twist-reel), [คู่หูทายคำและคลายความเข้าใจผิด](.agents/skills/duo-vocab-myth-reel), [เล่าเรื่องด้วยแผนภาพ](.agents/skills/diagram-story-reel), [เรื่องเล่าจังหวัดและท้องถิ่นไทย](.agents/skills/thai-geo-story-reel), [บ้านนี้ลองดู](.agents/skills/bright-family-story-reel), [แกะรหัสใกล้ตัว](.agents/skills/decode-daily-reel), [สงสัยข้างโต๊ะ](.agents/skills/sunny-sketch-science-reel), [ลองกับตา](.agents/skills/try-it-optics-reel), [แกะรอยอุปกรณ์](.agents/skills/gadget-trace-reel), [ที่บ้านเขาว่า](.agents/skills/home-punchline-reel), [สมุดทดลองความจำ](.agents/skills/memory-paper-lab-reel), [สาระเกือบจริง](.agents/skills/straight-face-reel), [วิเคราะห์ Reel อ้างอิง](.agents/skills/thai-reference-reel) |
 | อธิบายเทคโนโลยี วิทยาศาสตร์ และกลไก | [คู่มือเปรียบเทียบของใช้ด้วยภาพอุปมาโทนอุ่น](.agents/skills/warm-analogy-guide-reel), [ไทม์แลปส์วิทยาศาสตร์พิกเซล 16-bit](.agents/skills/pixel-timelapse-science-reel), [อธิบายเทคโนโลยี 3D](.agents/skills/3d-tech-explainer-reel), [เล่าเทคโนโลยี 3D และภาพถ่ายจริง](.agents/skills/cinematic-3d-tech-story), [เล่าเรื่องแบบพิมพ์เขียว (16:9)](.agents/skills/blueprint-story-explainer), [แกะเทคโนโลยีแสงนีออน](.agents/skills/tech-neon-breakdown-reel), [สารคดีกระบวนการผลิต 3D](.agents/skills/industrial-process-3d-reel), [เปิดกลไกใกล้ตัว](.agents/skills/cutaway-lab-reel), [กลไกสามมิติแบบพิกเซล](.agents/skills/pixel-3d-mechanical-reel), [เครื่องมือวัดผ่านภาพตัด](.agents/skills/measurement-instrument-cutaway-reel), [สอนอ่านขีดสเกลบลูปรินต์](.agents/skills/precision-scale-blueprint-reel), [เปรียบเทียบเทคโนโลยีและฮาร์ดแวร์](.agents/skills/storage-read-comparison-reel), [ภาพพิกเซลตัดข้างเครื่องครัวและแรงดัน](.agents/skills/moka-pixel-cutaway-reel), [ภาพตัดข้างเครื่องมือไฟฟ้าและเฟือง](.agents/skills/cordless-drill-cutaway-reel), [ภาพตัดข้างของใช้กลไกมือ](.agents/skills/pepper-grinder-cutaway-reel), [จำลองฟิสิกส์และพลังงานแบบพิกเซล](.agents/skills/civilian-fission-pixel-reel) |
 | การ์ตูน แอนิเมชัน และงานสร้างสรรค์จากโค้ด | [ละครสั้นแอนิเมชัน 2.5D เล่าเรื่องเป็นตอน](.agents/skills/flat25d-drama-series-reel), [การ์ตูนจิบิตลก](.agents/skills/chibi-doodle-comedy-reel), [การ์ตูนวัฒนธรรม](.agents/skills/cultural-cartoon-reel), [การ์ตูนสั้นเล่าเรื่อง](.agents/skills/night-shift-cartoon-reel), [การ์ตูนลิปซิงก์](.agents/skills/vocal-lipsync-reel), [แปลงภาพเป็นละอองดาว](.agents/skills/stardust-particle-image), [ภาพหมึกนีออนขยับได้](.agents/skills/ink-neon-cinemagraph-reel), [แอนิเมชันตัวอักษร ASCII](.agents/skills/ascii-code-art-reel), [เขียนโค้ดสร้างฉาก](.agents/skills/live-code-cozy-reel) |
 | เปียโน เสียง อะคูสติก และจังหวะ | [วงเต้นโครงลวด 3D และกราฟประสานเสียง](.agents/skills/wireframe-chorus-reel), [ห้องทดลองลวงหูและจิตวิทยาการรับรู้](.agents/skills/audio-illusion-lab-reel), [วงโคจรทำนองเปียโน](.agents/skills/orbit-melody-reel), [เปียโนทางช้างเผือก](.agents/skills/piano-aurora-highway-reel), [เปียโนนีออน](.agents/skills/piano-neon-ped-reel), [เปียโนพร้อมโน้ตเพลง](.agents/skills/piano-sheet-virtuoso-reel), [กลองรอบศีรษะ 9 ตำแหน่ง](.agents/skills/spatial-drum-challenge-reel), [ทดสอบการได้ยินและคลื่นเสียง](.agents/skills/cochlea-frequency-reel), [แปลงกราฟข้อมูลและสมการเป็นเสียง CRT](.agents/skills/reactor-decay-heat-sonification-reel), [เปลี่ยนจังหวะ 8 แบบ](.agents/skills/eight-rhythm-switch-reel), [วงโคจรเสียง 7 ชั้น](.agents/skills/layered-orbit-audio-reel), [ฝึกกลองชุดทีละชั้น](.agents/skills/drum-groove-building-reel) |
 | เกมสายตา ความจำ ภาษา และฝึกสมอง | [หาจุดสีต่าง 20 เลเวล](.agents/skills/odd-color-challenge-reel), [หาสิ่งที่ไม่ขยับในภาพสเก็ตช์](.agents/skills/still-bird-puzzle-reel), [สลับแก้วตามลูกบอล](.agents/skills/cup-shuffle-challenge-reel), [เกมจำคำศัพท์ (TH / EN)](.agents/skills/thai-word-memory-reel), [กำมือ–แบมือสองเลน](.agents/skills/hand-coordination-lanes-reel), [เกมฝึกประสานมือ–เท้าและสมอง](.agents/skills/hand-foot-six-challenge-reel), [หาเลขซ่อน 5 รอบ](.agents/skills/five-round-number-hunt-reel), [เกมจำตำแหน่งช่องสี](.agents/skills/spatial-grid-memory-reel), [ภาพลวงตาและการรับรู้ทางสายตา](.agents/skills/thai-afterimage-illusion-reel), [นับเลขไปด้วยกัน](.agents/skills/count-along-reel) |
 
-## แกลเลอรีตัวอย่างผลลัพธ์ (81 สกิล)
+## แกลเลอรีตัวอย่างผลลัพธ์ (83 สกิล)
 
 คลิกที่ภาพหรือชื่อสกิลเพื่อเปิดคู่มือ `SKILL.md` และไฟล์ตัวอย่าง (ภาพตัวอย่างทุกสกิลขนาด `360×640` เท่ากันทั้งหมดและปลอดลายน้ำส่วนตัว รองรับสร้างคลิปได้ทั้ง **ภาษาไทย TH** และ **ภาษาอังกฤษ EN**)
 
@@ -87,38 +87,38 @@
   </tr>
 </table>
 
-### เปรียบเทียบภาพจริง เล่าเรื่องใกล้ตัว และความรู้ทั่วไป (18 สกิล)
+### เปรียบเทียบภาพจริง เล่าเรื่องใกล้ตัว และความรู้ทั่วไป (20 สกิล)
 
 <table>
   <tr>
+    <td align="center" valign="top" width="25%"><a href=".agents/skills/terrain-folk-story-reel"><img src="docs/previews/terrain-folk-story-reel.jpg" width="180" height="320" alt="สารคดีท้องถิ่นบนแผนที่ 3 มิติ" /><br /><b>สารคดีท้องถิ่นบนแผนที่ 3 มิติ</b></a><br /><sub>บินตามถนนสู่บ่อเกลือ จ.น่าน เล่าตำนานผ่านหมู่บ้านสามมิติ แล้วดูน้ำเกลือผุดผ่านชั้นหินและตกผลึกในกระทะ</sub></td>
+    <td align="center" valign="top" width="25%"><a href=".agents/skills/travel-wallet-map-reel"><img src="docs/previews/travel-wallet-map-reel.jpg" width="180" height="320" alt="สรุปงบเที่ยวบนแผนที่ 3 มิติ" /><br /><b>สรุปงบเที่ยวบนแผนที่ 3 มิติ</b></a><br /><sub>ตามเส้นทางพร้อมหมุดภาพสถานที่ หักค่าใช้จ่ายทีละรายการแล้วสรุปเงินเหลือต่อคน มีตัวอย่างสิงคโปร์และบาหลี</sub></td>
     <td align="center" valign="top" width="25%"><a href=".agents/skills/photo-compare-guide-reel"><img src="docs/previews/photo-compare-guide-reel.jpg" width="180" height="320" alt="เทียบภาพจริง แยกของคล้าย" /><br /><b>เทียบภาพจริง แยกของคล้าย</b></a><br /><sub>วางภาพถ่ายจริง 2 ฝั่งเทียบคู่กันบนพื้นกระดาษครีม มีไฮไลต์สีเหลืองสลับฝั่ง ซับปาดไฮไลต์ และตัวละครชี้ภาพ</sub></td>
     <td align="center" valign="top" width="25%"><a href=".agents/skills/satellite-map-data-reel"><img src="docs/previews/satellite-map-data-reel.jpg" width="180" height="320" alt="แผนที่ดาวเทียมเล่าสถิติและภูมิศาสตร์" /><br /><b>แผนที่ดาวเทียมเล่าสถิติและภูมิศาสตร์</b></a><br /><sub>แผนที่ดาวเทียมจริงซ้อนขอบเขต GeoJSON เรืองแสง ซูมกล้องหาจังหวัด/ประเทศ พร้อมเรดาร์ ภาพถ่ายจริงมีเครดิต และซับสีเหลือง-ขาว</sub></td>
+  </tr>
+  <tr>
     <td align="center" valign="top" width="25%"><a href=".agents/skills/interactive-science-challenge-reel"><img src="docs/previews/interactive-science-challenge-reel.jpg" width="180" height="320" alt="ชาเลนจ์วิทยาศาสตร์ชวนลองพร้อมกราฟวิจัย" /><br /><b>ชาเลนจ์วิทยาศาสตร์ชวนลองพร้อมกราฟวิจัย</b></a><br /><sub>ชวนคนดูเล่นชาเลนจ์ตั้งแต่ต้นคลิปพร้อมป้ายนับคะแนนมุมขวาบน ตัดสลับกราฟวิจัย ตราประทับปี ค.ศ. และสไลเดอร์ข้อมูล</sub></td>
     <td align="center" valign="top" width="25%"><a href=".agents/skills/topdown-layout-guide-reel"><img src="docs/previews/topdown-layout-guide-reel.jpg" width="180" height="320" alt="คู่มือจัดผังพื้นที่มุมสูง (แอนิเมชันย้ายผัง)" /><br /><b>คู่มือจัดผังพื้นที่มุมสูง (แอนิเมชันย้ายผัง)</b></a><br /><sub>แปลนมุมสูงสถาปัตยกรรมที่โต๊ะ เก้าอี้ และตัวละครขยับเปลี่ยนผังลื่นไหลทีละแบบ จบด้วยตารางรวมทุกผังให้กดเซฟ</sub></td>
-  </tr>
-  <tr>
     <td align="center" valign="top" width="25%"><a href=".agents/skills/lowpoly-3d-journey-reel"><img src="docs/previews/lowpoly-3d-journey-reel.jpg" width="180" height="320" alt="ท่องเที่ยวโลก 3D โลว์โพลีอธิบายเรื่องรอบตัว" /><br /><b>ท่องเที่ยวโลก 3D โลว์โพลีอธิบายเรื่องรอบตัว</b></a><br /><sub>ฉากถนนและเมือง 3D โลว์โพลีแสงแดดสดใสไล่สู่พระอาทิตย์ตก รถเปิดประทุนพาแล่นผ่านป้ายและจุดสำคัญพร้อมบอลลูนอธิบาย</sub></td>
     <td align="center" valign="top" width="25%"><a href=".agents/skills/deadpan-vector-twist-reel"><img src="docs/previews/deadpan-vector-twist-reel.jpg" width="180" height="320" alt="เกร็ดหน้าตายเวกเตอร์มินิมอล" /><br /><b>เกร็ดหน้าตายเวกเตอร์มินิมอล</b></a><br /><sub>พื้นเขียวเข้มมินิมอล ไอคอนเวกเตอร์กลางจอพร้อมป้ายสลับสถานะ เสียงบรรยายสารคดีหน้าตาย และหักมุมหลอดไฟสว่าง</sub></td>
+  </tr>
+  <tr>
     <td align="center" valign="top" width="25%"><a href=".agents/skills/duo-vocab-myth-reel"><img src="docs/previews/duo-vocab-myth-reel.jpg" width="180" height="320" alt="คู่หูทายคำและคลายความเข้าใจผิด" /><br /><b>คู่หูทายคำและคลายความเข้าใจผิด</b></a><br /><sub>ตัวละครจิบิ 2 ตัวบนพื้นพาสเทล ไล่เฉลยคำศัพท์ ภาษาถิ่น วัฒนธรรม หรือเรื่องที่มักเข้าใจผิดทีละข้อ</sub></td>
     <td align="center" valign="top" width="25%"><a href=".agents/skills/diagram-story-reel"><img src="docs/previews/diagram-story-reel.jpg" width="180" height="320" alt="เล่าเรื่องด้วยแผนภาพ" /><br /><b>เล่าเรื่องด้วยแผนภาพ</b></a><br /><sub>เปิดแผนภาพบนพื้นกระดาษจุดทีละขั้นตามเสียงพากย์</sub></td>
-  </tr>
-  <tr>
     <td align="center" valign="top" width="25%"><a href=".agents/skills/thai-geo-story-reel"><img src="docs/previews/thai-geo-story-reel.jpg" width="180" height="320" alt="เรื่องเล่าจังหวัดและท้องถิ่นไทย" /><br /><b>เรื่องเล่าจังหวัดและท้องถิ่นไทย</b></a><br /><sub>เล่าที่มาของจังหวัด อำเภอ หรือตำบลด้วยแผนที่และเสียงพากย์</sub></td>
     <td align="center" valign="top" width="25%"><a href=".agents/skills/bright-family-story-reel"><img src="docs/previews/bright-family-story-reel.jpg" width="180" height="320" alt="บ้านนี้ลองดู" /><br /><b>บ้านนี้ลองดู</b></a><br /><sub>เปรียบเทียบสองวิธีชวนลูกเรียนรู้ผ่านภาพครอบครัวโทนสดใส</sub></td>
+  </tr>
+  <tr>
     <td align="center" valign="top" width="25%"><a href=".agents/skills/decode-daily-reel"><img src="docs/previews/decode-daily-reel.jpg" width="180" height="320" alt="แกะรหัสใกล้ตัว" /><br /><b>แกะรหัสใกล้ตัว</b></a><br /><sub>ซูมบาร์โค้ด สัญลักษณ์ และตัวเลขบนของใช้ ให้ลองทายก่อนเฉลย</sub></td>
     <td align="center" valign="top" width="25%"><a href=".agents/skills/sunny-sketch-science-reel"><img src="docs/previews/sunny-sketch-science-reel.jpg" width="180" height="320" alt="สงสัยข้างโต๊ะ" /><br /><b>สงสัยข้างโต๊ะ</b></a><br /><sub>อธิบายวิทยาศาสตร์ใกล้ตัวด้วยภาพวาดเคลื่อนไหวบนโต๊ะ</sub></td>
-  </tr>
-  <tr>
     <td align="center" valign="top" width="25%"><a href=".agents/skills/try-it-optics-reel"><img src="docs/previews/try-it-optics-reel.jpg" width="180" height="320" alt="ลองกับตา" /><br /><b>ลองกับตา</b></a><br /><sub>ให้ลองมองภาพนิ่ง แล้วเผยกลไกด้วยภาพตัดดวงตา</sub></td>
     <td align="center" valign="top" width="25%"><a href=".agents/skills/gadget-trace-reel"><img src="docs/previews/gadget-trace-reel.jpg" width="180" height="320" alt="แกะรอยอุปกรณ์" /><br /><b>แกะรอยอุปกรณ์</b></a><br /><sub>ไล่อาการของอุปกรณ์จากภายนอกไปถึงเซ็นเซอร์และวงจร</sub></td>
-    <td align="center" valign="top" width="25%"><a href=".agents/skills/home-punchline-reel"><img src="docs/previews/home-punchline-reel.jpg" width="180" height="320" alt="ที่บ้านเขาว่า" /><br /><b>ที่บ้านเขาว่า</b></a><br /><sub>เล่าเรื่องขำและเกร็ดใกล้ตัวในบ้านผ่านของสามชิ้นและประโยคหักมุม</sub></td>
-    <td align="center" valign="top" width="25%"><a href=".agents/skills/memory-paper-lab-reel"><img src="docs/previews/memory-paper-lab-reel.jpg" width="180" height="320" alt="สมุดทดลองความจำ" /><br /><b>สมุดทดลองความจำ</b></a><br /><sub>สาธิตการทำงานของความจำด้วยบัตรคำและกราฟบนกระดาษ</sub></td>
   </tr>
   <tr>
+    <td align="center" valign="top" width="25%"><a href=".agents/skills/home-punchline-reel"><img src="docs/previews/home-punchline-reel.jpg" width="180" height="320" alt="ที่บ้านเขาว่า" /><br /><b>ที่บ้านเขาว่า</b></a><br /><sub>เล่าเรื่องขำและเกร็ดใกล้ตัวในบ้านผ่านของสามชิ้นและประโยคหักมุม</sub></td>
+    <td align="center" valign="top" width="25%"><a href=".agents/skills/memory-paper-lab-reel"><img src="docs/previews/memory-paper-lab-reel.jpg" width="180" height="320" alt="สมุดทดลองความจำ" /><br /><b>สมุดทดลองความจำ</b></a><br /><sub>สาธิตการทำงานของความจำด้วยบัตรคำและกราฟบนกระดาษ</sub></td>
     <td align="center" valign="top" width="25%"><a href=".agents/skills/straight-face-reel"><img src="docs/previews/straight-face-reel.jpg" width="180" height="320" alt="สาระเกือบจริง" /><br /><b>สาระเกือบจริง</b></a><br /><sub>บรรยายจริงจังกับวัตถุชิ้นเดียวแล้วหักมุมสองครั้ง</sub></td>
     <td align="center" valign="top" width="25%"><a href=".agents/skills/thai-reference-reel"><img src="docs/previews/thai-reference-reel.jpg" width="180" height="320" alt="วิเคราะห์ Reel อ้างอิง" /><br /><b>วิเคราะห์ Reel อ้างอิง</b></a><br /><sub>เก็บหลักฐานรายช็อตและตรวจภาพ โมชัน เสียง ฟอนต์ ภาษา และการเล่าเรื่องด้วยเกณฑ์ 100 คะแนน</sub></td>
-    <td width="25%"></td>
-    <td width="25%"></td>
   </tr>
 </table>
 

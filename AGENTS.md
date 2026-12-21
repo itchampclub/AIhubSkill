@@ -1,6 +1,6 @@
 # AIhubSkill Onboarding for AI Assistants (คู่มือสำหรับผู้ช่วย AI • TH / EN)
 
-AIhubSkill supports **Bilingual Video Creation (`TH` / `EN`)** across all **67 skills** and **AIhubWebUI**.
+AIhubSkill supports **Bilingual Video Creation (`TH` / `EN`)** across all **83 skills** and **AIhubWebUI**.
 
 When a user shares [this repository URL](https://github.com/itchampclub/AIhubSkill) to explore or use AIhubSkill, reply in the user's language (`TH` or `EN`) and ask before installing anything:
 

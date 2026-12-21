@@ -22,3 +22,11 @@
 
 ## Bundled Thai Fonts (SIL Open Font License 1.1)
 - **IBM Plex Sans Thai**, **Prompt**, **Kanit**, **Mitr**, and **Chakra Petch** — sourced from Google Fonts (SIL OFL 1.1), bundled per skill for clean Thai vowel and tone-mark rendering.
+
+## แผนที่ ภาพถ่าย และเสียงตัวอย่าง / Terrain, photography and narration
+
+- [Terrain Folk Story](.agents/skills/terrain-folk-story-reel/CREDITS.md) uses modified Copernicus Sentinel data (2026), Copernicus WorldDEM-90 and a route derived from [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) via OSRM (ODbL).
+- [Travel Wallet Map](.agents/skills/travel-wallet-map-reel/CREDITS.md) uses modified Copernicus Sentinel data (2025–2026), Copernicus WorldDEM-90, public domain [Natural Earth](https://www.naturalearthdata.com/) maps and six [Unsplash](https://unsplash.com/license) photographs. Individual photographers and sources are listed in the skill credits.
+- Both skills include original music and effects code, Thai narration generated with Gemini 2.5 Flash TTS, and IBM Plex Sans Thai and Prompt with their SIL OFL files. Keep each skill’s `CREDITS.md` and font licenses with its assets. The MIT license for the code does not replace third-party asset terms.
+
+Produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA, all rights reserved.
