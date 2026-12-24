@@ -1,6 +1,6 @@
 # ติดตั้ง AIhubSkill / Install AIhubSkill (TH · EN)
 
-> 🌐 รองรับการสร้างวิดีโอทั้ง **ภาษาไทย (TH)** และ **ภาษาอังกฤษ (EN)** • Supports **Thai (TH)** & **English (EN)** video generation across all 83 skills and AIhubWebUI.
+> 🌐 รองรับการสร้างวิดีโอทั้ง **ภาษาไทย (TH)** และ **ภาษาอังกฤษ (EN)** • Supports **Thai (TH)** & **English (EN)** video generation across all 89 skills and AIhubWebUI.
 
 **ไทย:** ส่ง [ลิงก์ repo](https://github.com/itchampclub/AIhubSkill) ให้ผู้ช่วย AI ที่อ่าน GitHub ได้ แล้วให้เปิด [คู่มือสำหรับผู้ช่วย AI](../AGENTS.md) ตัวช่วยที่เข้าถึงเครื่องหรือโปรเจกต์ของคุณสามารถรันตัวติดตั้งให้ได้ ส่วนแชตบนเว็บที่เข้าถึงเครื่องไม่ได้ใช้สกิลในแชตหรือเตรียม ZIP สำหรับอัปโหลดได้ตามที่แอปรองรับ
 

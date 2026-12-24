@@ -30,3 +30,14 @@
 - Both skills include original music and effects code, Thai narration generated with Gemini 2.5 Flash TTS, and IBM Plex Sans Thai and Prompt with their SIL OFL files. Keep each skill’s `CREDITS.md` and font licenses with its assets. The MIT license for the code does not replace third-party asset terms.
 
 Produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA, all rights reserved.
+
+## ภาพจำลองและเสียงตัวอย่าง / Illustrated challenges and explainers
+
+These examples include original OpenAI Sound audio, Gemini 2.5 Flash TTS narration where applicable and SIL OFL fonts. Keep the included notices. The map locator uses public domain Natural Earth data. See the following per-skill credits.
+
+- [Face Rhythm Challenge](.agents/skills/face-cue-rhythm-reel/CREDITS.md)
+- [Chassis Road Lab](.agents/skills/chassis-road-lab-reel/CREDITS.md)
+- [Changing Village Map](.agents/skills/changing-village-map-reel/CREDITS.md)
+- [Workshop Assembly](.agents/skills/workshop-assembly-reel/CREDITS.md)
+- [Wildlife in Motion](.agents/skills/wildlife-motion-cutaway-reel/CREDITS.md)
+- [Behavior Box](.agents/skills/behavior-box-story-reel/CREDITS.md)
